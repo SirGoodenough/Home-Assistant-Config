@@ -1,0 +1,120 @@
+---
+- id: 0f3e7c5b-1a2e-4f8b-9c6e-1d2f3e4b5c6d
+  alias: Cobra Status Discord Notification
+  description: Notify Discord about Cobra printer status and include current images
+  mode: parallel
+  trace:
+    stored_traces: 12
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.cobra_printing
+      from: ["off", "on"]
+      to: ["off", "on"]
+      id: online
+    - trigger: state
+      entity_id: binary_sensor.cobra_paused
+      from: ["off", "on"]
+      to: ["off", "on"]
+      id: paused
+    - trigger: state
+      entity_id: sensor.cobra_print_progress
+      id: progress
+    - trigger: state
+      entity_id: sensor.cobra_error_code
+      from: "unknown"
+      id: error
+  conditions:
+    - condition: template
+      value_template: >-
+        {{ (trigger.id != 'progress' or (trigger.from_state is not none
+            and is_number(trigger.from_state.state)
+            and is_number(trigger.to_state.state)
+            and (trigger.to_state.state | float) > (trigger.from_state.state | float)
+            and (trigger.to_state.state | float) % 11 == 0))
+          and (trigger.id != 'error' or trigger.to_state.state not in ['unknown', 'unavailable', 'none']) }}
+  variables:
+    message: >-
+      {{ ('Online ' ~ trigger.to_state.state) if trigger.id == 'online'
+        else ('Paused' if trigger.to_state.state == 'on' else 'UnPaused') if trigger.id == 'paused'
+        else ('Status ' ~ trigger.to_state.state ~ '% complete.') if trigger.id == 'progress'
+        else ('Error Detected: ' ~ trigger.to_state.state ~ '.') }}
+  actions:
+    - action: camera.snapshot
+      target:
+        entity_id: camera.cobra_camera
+      data:
+        filename: /media/discord/cobra_camera.jpg
+      continue_on_error: true
+    - action: image.snapshot
+      target:
+        entity_id: image.cobra_current_file_thumbnail
+      data:
+        filename: /media/discord/cobra_current_file_thumbnail.jpg
+      continue_on_error: true
+    - action: notify.cobra_status
+      data:
+        message: "{{ message }}"
+        data:
+          images:
+            - /media/discord/cobra_camera.jpg
+            - /media/discord/cobra_current_file_thumbnail.jpg
+- id: 565c235f-bfe5-456c-9cf2-50cfdcd2a5ee
+  alias: BAT Status Discord Notification
+  description: Notify Discord about P1S status and include current images
+  mode: parallel
+  trace:
+    stored_traces: 12
+  triggers:
+    - trigger: state
+      entity_id: sensor.p1s_01p00c4c2100641_print_status
+      id: print_status
+    - trigger: state
+      entity_id: sensor.p1s_01p00c4c2100641_current_stage
+      id: current_stage
+    - trigger: state
+      entity_id: sensor.p1s_01p00c4c2100641_print_progress
+      id: progress
+    - trigger: state
+      entity_id: binary_sensor.p1s_01p00c4c2100641_print_error
+      to: "on"
+      id: print_error
+  conditions:
+    - condition: template
+      value_template: >-
+        {{ (trigger.to_state.state not in ['unknown', 'unavailable', 'none']
+              and (trigger.id != 'print_error'
+                  or states('sensor.p1s_01p00c4c2100641_current_stage') not in ['unknown', 'unavailable', 'none'])
+              and (trigger.id != 'progress'
+                  or (trigger.from_state is not none
+                      and is_number(trigger.from_state.state)
+                      and is_number(trigger.to_state.state)
+                      and (trigger.to_state.state | float) > (trigger.from_state.state | float)
+                    and (trigger.to_state.state | float) % 11 == 0))
+                and (trigger.id != 'current_stage'
+                  or trigger.to_state.state in ['printing', 'idle', 'paused_user'])) }}
+  variables:
+    message: >-
+      {{ ('Print status: ' ~ trigger.to_state.state) if trigger.id == 'print_status'
+        else ('Print progress: ' ~ trigger.to_state.state ~ '% complete.') if trigger.id == 'progress'
+        else ('Current stage: ' ~ trigger.to_state.state) if trigger.id == 'current_stage'
+        else ('Print error detected during ' ~ states('sensor.p1s_01p00c4c2100641_current_stage') ~ '.') }}
+  actions:
+    - action: camera.snapshot
+      target:
+        entity_id: camera.p1s_01p00c4c2100641_camera
+      data:
+        filename: /media/discord/p1s_camera.jpg
+      continue_on_error: true
+    - action: image.snapshot
+      target:
+        entity_id: image.p1s_01p00c4c2100641_cover_image
+      data:
+        filename: /media/discord/p1s_cover_image.jpg
+      continue_on_error: true
+    - action: notify.bat_status
+      data:
+        message: "{{ message }}"
+        data:
+          images:
+            - /media/discord/p1s_camera.jpg
+            - /media/discord/p1s_cover_image.jpg
