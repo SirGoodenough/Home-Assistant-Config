@@ -107,6 +107,18 @@ blueprint:
           default: []
           selector:
             action: {}
+        cooldown_minutes:
+          name: Cool Down Delay
+          description: >
+            Minutes to wait after a message is sent before another message is accepted.
+            Calls made during this delay are ignored.
+          default: 0.0
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: minutes
+              mode: box
     required_inputs:
       name: Required input 👀
       icon: mdi:alert-box
@@ -227,7 +239,7 @@ blueprint:
             Select Language code. [See here for Details](https://www.nabucasa.com/config/tts/)
 
             This defaults to en-US (english/US). However all the languages available on
-            2023-8-17 were put into the pick list. 
+            2023-8-17 were put into the pick list.
 
           default: en-US
           selector:
@@ -378,7 +390,7 @@ blueprint:
               multiple: false
         nabu_azure_voice:
           name: tts_cloud (nabu Casa) Voice
-          description: >  
+          description: >
             ***Here you need to be careful.***
 
             If you are OK with the default voice then just leave this field empty.
@@ -441,7 +453,7 @@ blueprint:
             Language code. [See this.](https://cloud.google.com/text-to-speech/docs/voices) This defaults
             to en-US as english/US. All the languages available on 2023-8-23
             were put into the pick list. 
-            
+
             *NOTE: It is possible that not all Languages will give you both Genders.*
 
           default: en-US
@@ -554,7 +566,7 @@ blueprint:
             The 2 letter lead acronym [example- en for english] is all that is used
             here. The >2 letter ones do not work...]  All the languages available on 2023-7-17
             were put into the pick list.
-            
+
             This defaults to ```en``` [english]
           default: en
           selector:
@@ -692,7 +704,7 @@ blueprint:
       input:
         marytts_language:
           name: Language option for tts.marytts_say
-          description:  >
+          description: >
             Used only on tts.marytts_say. [More Info Here](https://www.home-assistant.io/integrations/marytts)
             All the languages available on 2023-7-17 were put into the pick list.
             Select speaker Language:
@@ -764,7 +776,6 @@ blueprint:
 
 
             {{("en_US-lessac-medium","en_US-amy-low","en_US-amy-medium","en_US-arctic-medium","en_US-danny-low","en_US-joe-medium","en_US-kathleen-low","en_US-kusal-medium","en_US-l2arctic-medium","en_US-lessac-high","en_US-lessac-low","en_US-lessac-medium","en_US-libritts-high","en_US-libritts_r-medium","en_US-ryan-high","en_US-ryan-low","en_US-ryan-medium")|random}}
-
 
           default: en_US-lessac-medium
           selector:
@@ -1049,13 +1060,15 @@ fields:
           domain: media_player
 
 variables:
-# Do something before sending the TTS
+  # Do something before sending the TTS
   my_b4_action: !input "b4_action"
-# Do something after sending the TTS
+  # Do something after sending the TTS
   my_after_action: !input "after_action"
-# Get the Integration for templating
+  # Cooldown after sending a TTS message
+  cooldown_minutes: !input cooldown_minutes
+  # Get the Integration for templating
   my_tts: !input "TTS"
-# Get the message to select from !input or live data
+  # Get the message to select from !input or live data
   announcement_message: !input "announcement_message"
   my_message: >
     {% if live_message | default("") %}
@@ -1065,7 +1078,7 @@ variables:
     {% else %}
       unknown: No message provided. tts_All_Message_Script_Blueprint.yaml
     {% endif %}
-# Get the speaker to select from !input or live data
+  # Get the speaker to select from !input or live data
   speaker_target: !input speaker_target
   my_speaker: >
     {% if live_speaker | default("") %}
@@ -1075,10 +1088,10 @@ variables:
     {% else %}
       unknown: No speaker entity provided. tts_All_Message_Script_Blueprint.yaml
     {% endif %}
-# Get baidu values for templating
+  # Get baidu values for templating
   baidu_person_val: !input "baidu_person"
   my_baidu_person: "{{ baidu_person_val | int(0) }}"
-# Get Piper value for templating
+  # Get Piper value for templating
   piper_voice: !input piper_voice
 
 sequence:
@@ -1182,9 +1195,12 @@ sequence:
           entity_id: "{{ my_speaker }}"
           message: "{{ my_message }}"
           language: !input GTS_language
+  - alias: Cool Down Delay
+    delay:
+      minutes: "{{ cooldown_minutes | float(0) }}"
   - alias: Do something after the TTS Command
     if: "{{ not my_after_action in ('none', 'null', 'unavailable', '') }}"
     then: !input "after_action"
 
-mode: queued
+mode: single
 icon: mdi:message-processing-outline

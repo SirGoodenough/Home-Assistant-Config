@@ -114,7 +114,7 @@
     - action: light.toggle
       metadata: {}
       target:
-        label_id: office
+        label_id: jim_office
       data: {}
   mode: single
 

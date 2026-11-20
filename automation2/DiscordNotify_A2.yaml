@@ -8,9 +8,14 @@
   triggers:
     - trigger: state
       entity_id: binary_sensor.cobra_printing
-      from: ["off", "on"]
-      to: ["off", "on"]
+      from: "off"
+      to: "on"
       id: online
+    - trigger: state
+      entity_id: binary_sensor.cobra_printing
+      from: "on"
+      to: "off"
+      id: print_complete
     - trigger: state
       entity_id: binary_sensor.cobra_paused
       from: ["off", "on"]
@@ -30,11 +35,14 @@
             and is_number(trigger.from_state.state)
             and is_number(trigger.to_state.state)
             and (trigger.to_state.state | float) > (trigger.from_state.state | float)
-            and (trigger.to_state.state | float) % 11 == 0))
+            and ((trigger.to_state.state | float) == 98
+              or ((trigger.to_state.state | float) % 11 == 0
+                and (trigger.to_state.state | float) != 99))))
           and (trigger.id != 'error' or trigger.to_state.state not in ['unknown', 'unavailable', 'none']) }}
   variables:
     message: >-
-      {{ ('Online ' ~ trigger.to_state.state) if trigger.id == 'online'
+      {{ 'Printing is complete' if trigger.id == 'print_complete'
+        else ('Online ' ~ trigger.to_state.state) if trigger.id == 'online'
         else ('Paused' if trigger.to_state.state == 'on' else 'UnPaused') if trigger.id == 'paused'
         else ('Status ' ~ trigger.to_state.state ~ '% complete.') if trigger.id == 'progress'
         else ('Error Detected: ' ~ trigger.to_state.state ~ '.') }}
@@ -66,6 +74,11 @@
     stored_traces: 12
   triggers:
     - trigger: state
+      entity_id: binary_sensor.bambu_running
+      from: "on"
+      to: "off"
+      id: print_complete
+    - trigger: state
       entity_id: sensor.p1s_01p00c4c2100641_print_status
       id: print_status
     - trigger: state
@@ -89,12 +102,15 @@
                       and is_number(trigger.from_state.state)
                       and is_number(trigger.to_state.state)
                       and (trigger.to_state.state | float) > (trigger.from_state.state | float)
-                    and (trigger.to_state.state | float) % 11 == 0))
+                      and ((trigger.to_state.state | float) == 98
+                        or ((trigger.to_state.state | float) % 11 == 0
+                          and (trigger.to_state.state | float) != 99))))
                 and (trigger.id != 'current_stage'
                   or trigger.to_state.state in ['printing', 'idle', 'paused_user'])) }}
   variables:
     message: >-
-      {{ ('Print status: ' ~ trigger.to_state.state) if trigger.id == 'print_status'
+      {{ 'Printing is complete' if trigger.id == 'print_complete'
+        else ('Print status: ' ~ trigger.to_state.state) if trigger.id == 'print_status'
         else ('Print progress: ' ~ trigger.to_state.state ~ '% complete.') if trigger.id == 'progress'
         else ('Current stage: ' ~ trigger.to_state.state) if trigger.id == 'current_stage'
         else ('Print error detected during ' ~ states('sensor.p1s_01p00c4c2100641_current_stage') ~ '.') }}

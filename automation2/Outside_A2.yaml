@@ -213,3 +213,18 @@
     run_mins: "{{ states.input_number.sprinkler_time.state | float(0) }}"
     weekly_rain: "{{ states.sensor.gw2000b_v2_2_4_weekly_rain_rate_piezo.state | float(2.222) }}"
   mode: single
+
+- id: '1762920915393'
+  alias: Notify Aurora
+  description: Voice that you should look for an aurora
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.aurora_visibility_visibility
+    above: 7
+  conditions: []
+  actions:
+  - action: script.tts_aurora
+    metadata: {}
+    data: {}
+  mode: single

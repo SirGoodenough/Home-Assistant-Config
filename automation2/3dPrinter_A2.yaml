@@ -2,6 +2,7 @@
 #####################################################
 # 3D Printer                                        #
 #####################################################
+
 - id: 4ad7d04b-6ec5-4a9a-9457-16a70223a81a
   alias: Tarantula Announcement
   initial_state: on
@@ -9,7 +10,7 @@
     trigger: state
     entity_id:
       - binary_sensor.tarantulapro_printing
-      - binary_sensor.shark_printing
+      - binary_sensor.cobra_printing
       - binary_sensor.bambu_running
     from: "on"
     to: "off"
@@ -25,11 +26,15 @@
       - switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay
       - switch.sonoff_s40lite_switch_2
       - switch.bambino_switch
+      - switch.office_cobra
     from: "on"
     to: "off"
   actions:
     - action: script.tts_tarantula_off
 
+################
+### Tarantula  #
+################
 - id: 29f9fb7d-5421-4746-a66c-961e02f36ee7
   alias: Tarantula Button Blueprint
   description: Additional Buttons for Octoprint
@@ -48,24 +53,9 @@
       fil_feed: 368
       max_y: 240
 
-- id: 42cd7771-5b42-46f3-9bce-46e8a9bb5ba1
-  alias: Shark Button Blueprint
-  description: Additional Buttons for Octoprint
-  use_blueprint:
-    path: SirGoodenough/Octoprint_Additional_Buttons_Helper.yaml
-    input:
-      base_topic: octoPrint/shark/
-      device_id: a85cc9fe-8377-40d8-ad35-6d528bd97bba
-      device_name: Shark
-      print_status: sensor.shark_print_status
-      print_state: binary_sensor.shark_printing
-      printhead_temp: sensor.shark_tool_0_temperature
-      octoprint_shutdown: button.shark_shutdown_system
-      printer_power_switch:
-        - switch.sonoff_s40lite_switch_2
-      max_y: 235
-      fil_feed: 371
-
+################
+### Bambino    #
+################
 - id: 65396760-bcd7-4e5c-a16e-7441635a2784
   alias: Bambino Turn Off
   initial_state: on
@@ -118,3 +108,7 @@
     - alias: Kill the wall plug
       action: homeassistant.turn_off
       entity_id: switch.bambino_switch
+
+################
+### Cobra      #
+################

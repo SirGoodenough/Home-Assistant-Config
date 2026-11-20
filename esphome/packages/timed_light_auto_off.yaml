@@ -39,6 +39,11 @@ sensor:
       then:
         - lambda: |-
             id(delay_minutes_saved) = x;
+        - if:
+            condition:
+              light.is_on: ${this_light}
+            then:
+              - script.execute: light_auto_off
         - logger.log:
             level: INFO
             format: "Delay minutes: %.1f"

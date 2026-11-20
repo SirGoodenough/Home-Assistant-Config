@@ -32,6 +32,7 @@ media_player_back_doorbell_motion:
       speaker_target: 
         - media_player.intercom_group
         - media_player.bedroom_speaker
+      cooldown_minutes: 2.2
   icon: mdi:motion-sensor
 
 tts_back_doorbell:
@@ -94,6 +95,7 @@ media_player_front_doorbell_motion:
         {% else %}
           media-source://media_source/local/mp3/Ring_-_Windchimes.mp3
         {% endif %}
+      cooldown_minutes: 1.1
   icon: mdi:motion-sensor
 
 qotd:

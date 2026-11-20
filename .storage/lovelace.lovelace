@@ -151,6 +151,68 @@
               "type": "conditional",
               "conditions": [
                 {
+                  "condition": "numeric_state",
+                  "entity": "sensor.ood_orb_ultra_battery_level_2",
+                  "below": 40
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "more-info"
+                },
+                "entity": "sensor.ood_orb_ultra_battery_level_2",
+                "icon": "",
+                "show_state": true,
+                "name": "Dads phone"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.mom_s_ultra_battery_level",
+                  "below": 40
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "more-info"
+                },
+                "entity": "sensor.mom_s_ultra_battery_level",
+                "icon": "",
+                "show_state": true,
+                "name": "Moms Phone"
+              }
+            },
+            {
+              "show_name": true,
+              "show_icon": true,
+              "type": "button",
+              "entity": "button.moms_button1_2",
+              "icon": "mdi:sleep",
+              "show_state": true,
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.moms_button1_2"
+                },
+                "data": {}
+              },
+              "icon_height": "30px",
+              "color": "purple"
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
                   "entity": "binary_sensor.basement_smoke_alarm",
                   "state": "on"
                 }
@@ -187,65 +249,6 @@
                 "name": "UpStairs Smoke Alarm",
                 "icon": "mdi:smoke-detector-alert"
               }
-            },
-            {
-              "type": "conditional",
-              "conditions": [
-                {
-                  "condition": "numeric_state",
-                  "entity": "sensor.ood_orb_ultra_battery_level_2",
-                  "below": 40
-                }
-              ],
-              "card": {
-                "show_name": true,
-                "show_icon": true,
-                "type": "button",
-                "tap_action": {
-                  "action": "more-info"
-                },
-                "entity": "sensor.ood_orb_ultra_battery_level_2",
-                "icon": "",
-                "show_state": true,
-                "name": "Dads phone"
-              }
-            },
-            {
-              "show_name": true,
-              "show_icon": true,
-              "type": "button",
-              "entity": "button.moms_button1_2",
-              "icon": "mdi:sleep",
-              "show_state": true,
-              "tap_action": {
-                "action": "perform-action",
-                "perform_action": "button.press",
-                "target": {
-                  "entity_id": "button.moms_button1_2"
-                },
-                "data": {}
-              },
-              "icon_height": "80px"
-            },
-            {
-              "square": false,
-              "columns": 2,
-              "type": "grid",
-              "cards": [
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "entity": "script.reset_nag",
-                  "icon": "mdi:volume-off",
-                  "name": "Door Nag",
-                  "icon_height": "40px",
-                  "theme": "Dark Pink"
-                }
-              ]
             },
             {
               "color": "state",
@@ -295,28 +298,6 @@
                 }
               ],
               "title": "Kitchen Lights"
-            },
-            {
-              "type": "conditional",
-              "conditions": [
-                {
-                  "condition": "numeric_state",
-                  "entity": "sensor.mom_s_ultra_battery_level",
-                  "below": 40
-                }
-              ],
-              "card": {
-                "show_name": true,
-                "show_icon": true,
-                "type": "button",
-                "tap_action": {
-                  "action": "more-info"
-                },
-                "entity": "sensor.mom_s_ultra_battery_level",
-                "icon": "",
-                "show_state": true,
-                "name": "Moms Phone"
-              }
             },
             {
               "type": "conditional",
@@ -485,6 +466,26 @@
                   "condition": "state",
                   "entity": "sensor.aurora_visibility_visibility",
                   "state_not": "0"
+                }
+              ]
+            },
+            {
+              "square": false,
+              "columns": 2,
+              "type": "grid",
+              "cards": [
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "entity": "script.reset_nag",
+                  "icon": "mdi:volume-off",
+                  "name": "Door Nag",
+                  "icon_height": "40px",
+                  "theme": "Dark Pink"
                 }
               ]
             },
@@ -2212,27 +2213,57 @@
           "badges": [],
           "cards": [
             {
-              "entities": [
+              "type": "horizontal-stack",
+              "cards": [
                 {
-                  "entity": "sensor.tarantulapro_bed_temperature"
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace"
+                  },
+                  "theme": "Dark Turqoise",
+                  "icon": "mdi:backburger",
+                  "name": "Back"
                 },
                 {
-                  "entity": "sensor.tarantulapro_tool_0_temperature"
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/tarantula"
+                  },
+                  "name": "Tarantula Tank",
+                  "icon": "mdi:spider",
+                  "theme": "Dark Green"
                 },
                 {
-                  "entity": "sensor.tarantulapro_bed_target"
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/bat"
+                  },
+                  "name": "Bat Cloud",
+                  "icon": "mdi:bat",
+                  "theme": "Dark Orange"
                 },
                 {
-                  "entity": "sensor.tarantulapro_tool_0_target"
-                },
-                {
-                  "entity": "sensor.tarantulapro_soc_temperature"
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/cobra"
+                  },
+                  "name": "Cobra Cluster",
+                  "icon": "mdi:snake",
+                  "theme": "Dark Pink"
                 }
-              ],
-              "refresh_interval": 1,
-              "title": "Tarantula Temps",
-              "type": "history-graph",
-              "hours_to_show": 8
+              ]
             },
             {
               "entities": [
@@ -2256,9 +2287,50 @@
               "logarithmic_scale": false
             },
             {
-              "type": "entity",
-              "entity": "sensor.tarantula_print_file_short",
-              "icon": "mdi:file-check"
+              "type": "history-graph",
+              "entities": [
+                {
+                  "entity": "sensor.cobra_bed_temperature"
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_temperature"
+                },
+                {
+                  "entity": "sensor.cobra_bed_target_temperature"
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_target_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_soc_temperature"
+                }
+              ],
+              "title": "Cobra Temps",
+              "hours_to_show": 8,
+              "refresh_interval": 1
+            },
+            {
+              "entities": [
+                {
+                  "entity": "sensor.tarantulapro_bed_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_bed_target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_soc_temperature"
+                }
+              ],
+              "refresh_interval": 1,
+              "title": "Tarantula Temps",
+              "type": "history-graph",
+              "hours_to_show": 8
             },
             {
               "show_name": true,
@@ -2282,6 +2354,216 @@
             {
               "type": "entities",
               "entities": [
+                {
+                  "type": "section",
+                  "label": "Controls"
+                },
+                {
+                  "entity": "button.cobra_cancel_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.cobra_clear_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "switch.cobra_led",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.cobra_pause_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.cobra_resume_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "camera.cobra_camera",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "section",
+                  "label": "Sensors"
+                },
+                {
+                  "entity": "sensor.cobra_machine_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_print_progress",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.cobra_paused",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_current_file",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.cobra_error",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_bed_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_bed_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                }
+              ],
+              "title": "Cobra Control Panel"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "type": "section",
+                  "label": "Controls"
+                },
+                {
+                  "entity": "input_select.bambino_safe_shutoff_enable"
+                },
+                {
+                  "entity": "fan.p1s_01p00c4c2100641_aux_fan",
+                  "name": "Aux fan"
+                },
+                {
+                  "entity": "number.p1s_01p00c4c2100641_bed_target_temperature",
+                  "name": "Bed target temperature"
+                },
+                {
+                  "entity": "fan.p1s_01p00c4c2100641_chamber_fan",
+                  "name": "Chamber fan"
+                },
+                {
+                  "entity": "light.p1s_01p00c4c2100641_chamber_light",
+                  "name": "Chamber light"
+                },
+                {
+                  "entity": "fan.p1s_01p00c4c2100641_cooling_fan",
+                  "name": "Cooling fan"
+                },
+                {
+                  "entity": "number.p1s_01p00c4c2100641_nozzle_target_temperature",
+                  "name": "Nozzle target temperature"
+                },
+                {
+                  "entity": "switch.p1s_01p00c4c2100641_enable_camera",
+                  "name": "Enable camera"
+                },
+                {
+                  "entity": "button.p1s_01p00c4c2100641_pause_printing",
+                  "name": "Pause printing"
+                },
+                {
+                  "entity": "button.p1s_01p00c4c2100641_resume_printing",
+                  "name": "Resume printing"
+                },
+                {
+                  "entity": "button.p1s_01p00c4c2100641_stop_printing",
+                  "name": "Stop printing"
+                },
+                {
+                  "type": "section",
+                  "label": "Sensors"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_bed_target_temperature",
+                  "name": "Bed target temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_bed_temperature",
+                  "name": "Bed temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_current_layer",
+                  "name": "Current layer"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_current_stage",
+                  "name": "Current stage"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_end_time",
+                  "name": "End time"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_nozzle_target_temperature",
+                  "name": "Nozzle target temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_print_progress",
+                  "name": "Print progress"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_print_status",
+                  "name": "Print status"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_remaining_time",
+                  "name": "Remaining time"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_speed_profile",
+                  "name": "Speed profile"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_start_time",
+                  "name": "Start time"
+                }
+              ],
+              "title": "Bat Control Panel",
+              "theme": "Fluent Orange"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "type": "section",
+                  "label": "Controls"
+                },
                 {
                   "entity": "button.tarantulapro_cancel_print",
                   "name": "Cancel Print"
@@ -2336,494 +2618,23 @@
                 },
                 {
                   "entity": "button.tarantulapro_load_filament"
-                }
-              ],
-              "title": "TarantulaPro Buttons",
-              "show_header_toggle": false
-            },
-            {
-              "type": "horizontal-stack",
-              "cards": [
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace"
-                  },
-                  "theme": "Dark Turqoise",
-                  "icon": "mdi:backburger",
-                  "name": "Back"
-                },
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace/tarantula"
-                  },
-                  "name": "Tarantula Tank",
-                  "icon": "mdi:spider",
-                  "theme": "Dark Green"
-                },
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace/bat"
-                  },
-                  "name": "Bat Cloud",
-                  "icon": "mdi:bat",
-                  "theme": "Dark Orange"
-                },
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace/cobra"
-                  },
-                  "name": "Cobra Cluster",
-                  "icon": "mdi:snake",
-                  "theme": "Dark Pink"
-                }
-              ]
-            },
-            {
-              "hours_to_show": 24,
-              "graph": "none",
-              "entity": "sensor.tarantulapro_bed_temperature",
-              "type": "sensor",
-              "unit": "°C",
-              "detail": 1
-            },
-            {
-              "hours_to_show": 24,
-              "graph": "none",
-              "entity": "sensor.tarantulapro_tool_0_temperature",
-              "type": "sensor",
-              "unit": "°C",
-              "detail": 1,
-              "name": "TarantulaPro Extruder Temperature"
-            },
-            {
-              "type": "entities",
-              "entities": [
-                {
-                  "entity": "input_select.bambino_safe_shutoff_enable"
-                },
-                {
-                  "entity": "fan.p1s_01p00c4c2100641_aux_fan",
-                  "name": "Aux fan"
-                },
-                {
-                  "entity": "number.p1s_01p00c4c2100641_bed_target_temperature",
-                  "name": "Bed target temperature"
-                },
-                {
-                  "entity": "fan.p1s_01p00c4c2100641_chamber_fan",
-                  "name": "Chamber fan"
-                },
-                {
-                  "entity": "light.p1s_01p00c4c2100641_chamber_light",
-                  "name": "Chamber light"
-                },
-                {
-                  "entity": "fan.p1s_01p00c4c2100641_cooling_fan",
-                  "name": "Cooling fan"
-                },
-                {
-                  "entity": "number.p1s_01p00c4c2100641_nozzle_target_temperature",
-                  "name": "Nozzle target temperature"
-                },
-                {
-                  "entity": "switch.p1s_01p00c4c2100641_enable_camera",
-                  "name": "Enable camera"
-                },
-                {
-                  "entity": "button.p1s_01p00c4c2100641_pause_printing",
-                  "name": "Pause printing"
-                },
-                {
-                  "entity": "button.p1s_01p00c4c2100641_resume_printing",
-                  "name": "Resume printing"
-                },
-                {
-                  "entity": "button.p1s_01p00c4c2100641_stop_printing",
-                  "name": "Stop printing"
-                }
-              ],
-              "title": "Bat Control Panel",
-              "theme": "Fluent Orange"
-            },
-            {
-              "type": "grid",
-              "square": false,
-              "columns": 1,
-              "cards": [
-                {
-                  "type": "entities",
-                  "entities": [
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_active_tray",
-                      "name": "Active tray"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_aux_fan_speed",
-                      "name": "Aux fan speed"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_bed_target_temperature",
-                      "name": "Bed target temperature"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_bed_temperature",
-                      "name": "Bed temperature"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_chamber_fan_speed",
-                      "name": "Chamber fan speed"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_cooling_fan_speed",
-                      "name": "Cooling fan speed"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_current_layer",
-                      "name": "Current layer"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_current_stage",
-                      "name": "Current stage"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_end_time",
-                      "name": "End time"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_gcode_filename",
-                      "name": "Gcode filename"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_heatbreak_fan_speed",
-                      "name": "Heatbreak fan speed"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_size",
-                      "name": "Nozzle size"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_target_temperature",
-                      "name": "Nozzle target temperature"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_temperature",
-                      "name": "Nozzle temperature"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_type",
-                      "name": "Nozzle type"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_print_bed_type",
-                      "name": "Print bed type"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_print_length",
-                      "name": "Print length"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_print_progress",
-                      "name": "Print progress"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_print_status",
-                      "name": "Print status"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_print_type",
-                      "name": "Print type"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_print_weight",
-                      "name": "Print weight"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_printable_objects",
-                      "name": "Printable objects"
-                    },
-                    {
-                      "entity": "binary_sensor.p1s_01p00c4c2100641_recording_timelapse",
-                      "name": "Recording timelapse"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_remaining_time",
-                      "name": "Remaining time"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_skipped_objects",
-                      "name": "Skipped objects"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_speed_profile",
-                      "name": "Speed profile"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_start_time",
-                      "name": "Start time"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_task_name",
-                      "name": "Task name"
-                    },
-                    {
-                      "entity": "sensor.p1s_01p00c4c2100641_total_layer_count",
-                      "name": "Total layer count"
-                    }
-                  ],
-                  "title": "Bat Status",
-                  "theme": "Fluent Orange"
-                },
-                {
-                  "type": "picture",
-                  "image_entity": "image.p1s_01p00c4c2100641_cover_image"
-                }
-              ]
-            },
-            {
-              "type": "entities",
-              "entities": [
-                {
-                  "type": "section",
-                  "label": "Controls"
-                },
-                {
-                  "entity": "switch.cobra_camera",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "button.cobra_cancel_print",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "button.cobra_clear_status",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "switch.cobra_led",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "button.cobra_pause_print",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "button.cobra_resume_print",
-                  "name": {
-                    "type": "entity"
-                  }
                 },
                 {
                   "type": "section",
                   "label": "Sensors"
                 },
                 {
-                  "entity": "sensor.cobra_active_material_station_slot",
-                  "name": {
-                    "type": "entity"
-                  }
+                  "entity": "sensor.tarantula_print_file_short"
                 },
                 {
-                  "entity": "sensor.cobra_bed_target_temperature",
-                  "name": {
-                    "type": "entity"
-                  }
+                  "entity": "sensor.tarantulapro_bed_temperature"
                 },
                 {
-                  "entity": "sensor.cobra_bed_temperature",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "camera.cobra_camera",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_cooling_fan_speed",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_current_file",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "image.cobra_current_file_thumbnail",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_current_layer",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_elapsed_time",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "binary_sensor.cobra_error",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_filament_type",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_lifetime_filament_usage",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_lifetime_runtime",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_machine_status",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "image.cobra_material_station_slot_1",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "image.cobra_material_station_slot_2",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "image.cobra_material_station_slot_3",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "image.cobra_material_station_slot_4",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_nozzle_size",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_nozzle_target_temperature",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_nozzle_temperature",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "binary_sensor.cobra_online",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "binary_sensor.cobra_paused",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_print_completion_time",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_print_progress",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_print_speed",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "binary_sensor.cobra_printing",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_remaining_time",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_total_layers",
-                  "name": {
-                    "type": "entity"
-                  }
-                },
-                {
-                  "entity": "sensor.cobra_z_axis_offset",
-                  "name": {
-                    "type": "entity"
-                  }
+                  "entity": "sensor.tarantulapro_tool_0_temperature"
                 }
               ],
-              "title": "Cobra"
+              "title": "TarantulaPro Control Panel",
+              "show_header_toggle": false
             }
           ],
           "path": "3d",
@@ -4632,6 +4443,16 @@
           },
           "cards": [],
           "max_columns": 2
+        },
+        {
+          "type": "panel",
+          "path": "connections",
+          "title": "Connections",
+          "cards": [
+            {
+              "type": "custom:connection-map-card"
+            }
+          ]
         }
       ]
     }

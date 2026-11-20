@@ -39,6 +39,11 @@ sensor:
       then:
         - lambda: |-
             id(delay_minutes_saved) = x;
+        - if:
+            condition:
+              switch.is_on: ${this_switch}
+            then:
+              - script.execute: switch_auto_off
         - logger.log:
             level: INFO
             format: "Delay minutes: %.1f"
