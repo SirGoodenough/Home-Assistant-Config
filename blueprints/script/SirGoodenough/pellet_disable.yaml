@@ -4,7 +4,7 @@ blueprint:
   domain: script
   homeassistant:
     min_version: 2023.8.0
-  # source_url: 
+  # source_url:
   description: >-
     This script was invented to be used with ThermoPI-Furnace, a python script
      for a rasPI set up to monitor and control your furnace. The python has an
@@ -48,19 +48,19 @@ blueprint:
       icon: mdi:alert-octagon-outline
       collapsed: true
       description: >-
-       These inputs set optional parameters that allow you to customize
-        the intended actions.\n  Read the individual descriptions for more details
+        These inputs set optional parameters that allow you to customize
+         the intended actions.\n  Read the individual descriptions for more details
 
-        The Blueprint will work if no changes are made to this section.
+         The Blueprint will work if no changes are made to this section.
       input:
         state_default:
           name: Default state if no data is received when calling script
           description: >-
-           Set this to 0 to default as off and 1 so default as on.
-            This will assume 0 or off if not changed.
+            Set this to 0 to default as off and 1 so default as on.
+             This will assume 0 or off if not changed.
           default: 0
           selector:
-            number: 
+            number:
               min: 0
               max: 1
               step: 1

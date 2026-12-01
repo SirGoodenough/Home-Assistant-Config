@@ -79,9 +79,6 @@
       to: "off"
       id: print_complete
     - trigger: state
-      entity_id: sensor.p1s_01p00c4c2100641_print_status
-      id: print_status
-    - trigger: state
       entity_id: sensor.p1s_01p00c4c2100641_current_stage
       id: current_stage
     - trigger: state
@@ -110,7 +107,6 @@
   variables:
     message: >-
       {{ 'Printing is complete' if trigger.id == 'print_complete'
-        else ('Print status: ' ~ trigger.to_state.state) if trigger.id == 'print_status'
         else ('Print progress: ' ~ trigger.to_state.state ~ '% complete.') if trigger.id == 'progress'
         else ('Current stage: ' ~ trigger.to_state.state) if trigger.id == 'current_stage'
         else ('Print error detected during ' ~ states('sensor.p1s_01p00c4c2100641_current_stage') ~ '.') }}

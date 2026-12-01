@@ -3,267 +3,310 @@
   alias: Pellet Stove Limiter
   description: Stop feeding pellets when the stove is above 500 F
   triggers:
-  - trigger: numeric_state
-    entity_id:
-    - sensor.furnace_pellet_firebox_temperature
-    above: 500
-    id: Hot
-  - trigger: numeric_state
-    entity_id:
-    - sensor.furnace_pellet_firebox_temperature
-    for:
-      minutes: 5
-    below: 480
-    id: Cold
-  - trigger: homeassistant
-    event: start
-    id: HA Start
-  - trigger: homeassistant
-    event: shutdown
-    id: HA Stop
+    - trigger: numeric_state
+      entity_id:
+        - sensor.furnace_pellet_firebox_temperature
+      above: 500
+      id: Hot
+    - trigger: numeric_state
+      entity_id:
+        - sensor.furnace_pellet_firebox_temperature
+      for:
+        minutes: 5
+      below: 480
+      id: Cold
+    - trigger: homeassistant
+      event: start
+      id: HA Start
+    - trigger: homeassistant
+      event: shutdown
+      id: HA Stop
   conditions: []
   actions:
-  - action: timer.cancel
-    metadata: {}
-    target:
-      entity_id:
-      - timer.fire05
-      - timer.fire30
-      - timer.fire45
-      - timer.fire15
-      - timer.fire60
-      - timer.fire360
-    data: {}
-  - delay:
-      hours: 0
-      minutes: 0
-      seconds: 5
-      milliseconds: 0
-  - choose:
-    - conditions:
-      - condition: trigger
-        id:
-        - Hot
-      sequence:
-      - alias: It is Hot so stop feeding fuel
-        action: script.pellet_feed_enable
-        data:
-          control: true
-    - conditions:
-      - condition: trigger
-        id:
-        - Cold
-      sequence:
-      - alias: It is cold so back to normal
-        action: script.pellet_feed_enable
-        data:
-          control: false
-    default:
-    - alias: Stop interfering if you do not know the state
-      action: script.pellet_feed_enable
-      data:
-        control: false
+    - action: timer.cancel
+      metadata: {}
+      target:
+        entity_id:
+          - timer.fire05
+          - timer.fire10
+          - timer.fire30
+          - timer.fire45
+          - timer.fire15
+          - timer.fire60
+          - timer.fire360
+      data: {}
+    - delay:
+        hours: 0
+        minutes: 0
+        seconds: 5
+        milliseconds: 0
+    - choose:
+        - conditions:
+            - condition: trigger
+              id:
+                - Hot
+          sequence:
+            - alias: It is Hot so stop feeding fuel
+              action: script.pellet_feed_enable
+              data:
+                control: control
+        - conditions:
+            - condition: trigger
+              id:
+                - Cold
+          sequence:
+            - alias: It is cold so back to normal
+              action: script.pellet_feed_enable
+              data:
+                control: release_force
+      default:
+        - alias: Stop interfering if you do not know the state
+          action: script.pellet_feed_enable
+          data:
+            control: release_force
   mode: single
 - id: b202be53-70b2-40c5-b0b8-ef00b5f51a5a
   alias: Fire Break
   description: Shut off the pellets if the timer is going.
   triggers:
-  - trigger: state
-    entity_id:
-    - timer.fire05
-    from:
-    - idle
-    to:
-    - active
-    id: Stall
-  - trigger: state
-    entity_id:
-    - timer.fire15
-    from:
-    - idle
-    to:
-    - active
-    id: Stall
-  - trigger: state
-    entity_id:
-    - timer.fire30
-    from:
-    - idle
-    to:
-    - active
-    id: Stall
-  - trigger: state
-    entity_id:
-    - timer.fire45
-    from:
-    - idle
-    to:
-    - active
-    id: Stall
-  - trigger: state
-    entity_id:
-    - timer.fire60
-    from:
-    - idle
-    to:
-    - active
-    id: Stall
-  - trigger: state
-    entity_id:
-    - timer.fire360
-    from:
-    - idle
-    to:
-    - active
-    id: Stall
-  - trigger: state
-    entity_id:
-    - timer.fire05
-    from:
-    - active
-    to:
-    - idle
-    id: Run
-  - trigger: state
-    entity_id:
-    - timer.fire15
-    from:
-    - active
-    to:
-    - idle
-    id: Run
-  - trigger: state
-    entity_id:
-    - timer.fire30
-    from:
-    - active
-    to:
-    - idle
-    id: Run
-  - trigger: state
-    entity_id:
-    - timer.fire45
-    from:
-    - active
-    to:
-    - idle
-    id: Run
-  - trigger: state
-    entity_id:
-    - timer.fire60
-    from:
-    - active
-    to:
-    - idle
-    id: Run
-  - trigger: state
-    entity_id:
-    - timer.fire360
-    from:
-    - active
-    to:
-    - idle
-    id: Run
+    - trigger: state
+      entity_id:
+        - timer.fire05
+      from:
+        - idle
+      to:
+        - active
+      id: Stall
+    - trigger: state
+      entity_id:
+        - timer.fire10
+      from:
+        - idle
+      to:
+        - active
+      id: Stall
+    - trigger: state
+      entity_id:
+        - timer.fire15
+      from:
+        - idle
+      to:
+        - active
+      id: Stall
+    - trigger: state
+      entity_id:
+        - timer.fire30
+      from:
+        - idle
+      to:
+        - active
+      id: Stall
+    - trigger: state
+      entity_id:
+        - timer.fire45
+      from:
+        - idle
+      to:
+        - active
+      id: Stall
+    - trigger: state
+      entity_id:
+        - timer.fire60
+      from:
+        - idle
+      to:
+        - active
+      id: Stall
+    - trigger: state
+      entity_id:
+        - timer.fire360
+      from:
+        - idle
+      to:
+        - active
+      id: Stall
+    - trigger: state
+      entity_id:
+        - timer.fire05
+      from:
+        - active
+      to:
+        - idle
+      id: Run
+    - trigger: state
+      entity_id:
+        - timer.fire10
+      from:
+        - active
+      to:
+        - idle
+      id: Run
+    - trigger: state
+      entity_id:
+        - timer.fire15
+      from:
+        - active
+      to:
+        - idle
+      id: Run
+    - trigger: state
+      entity_id:
+        - timer.fire30
+      from:
+        - active
+      to:
+        - idle
+      id: Run
+    - trigger: state
+      entity_id:
+        - timer.fire45
+      from:
+        - active
+      to:
+        - idle
+      id: Run
+    - trigger: state
+      entity_id:
+        - timer.fire60
+      from:
+        - active
+      to:
+        - idle
+      id: Run
+    - trigger: state
+      entity_id:
+        - timer.fire360
+      from:
+        - active
+      to:
+        - idle
+      id: Run
   conditions: []
   actions:
-  - choose:
-    - conditions:
-      - condition: trigger
-        id:
-        - Stall
-      sequence:
-      - action: script.pellet_feed_enable
-        metadata: {}
-        data:
-          control: true
-    - conditions:
-      - condition: trigger
-        id:
-        - Run
-      sequence:
-      - action: script.pellet_feed_enable
-        metadata: {}
-        data:
-          control: false
-    default:
-    - action: script.pellet_feed_enable
-      metadata: {}
-      data:
-        control: false
+    - choose:
+        - conditions:
+            - condition: trigger
+              id:
+                - Stall
+          sequence:
+            - action: script.pellet_feed_enable
+              metadata: {}
+              data:
+                control: control
+        - conditions:
+            - condition: trigger
+              id:
+                - Run
+          sequence:
+            - action: script.pellet_feed_enable
+              metadata: {}
+              data:
+                control: release_force
+      default:
+        - action: script.pellet_feed_enable
+          metadata: {}
+          data:
+            control: release_force
   mode: single
 - id: de25db6b-99f5-42fb-973f-58db64ab14c1
   alias: Pellet Hourly Throttle
   description: Cuts the pellet feed on a schedule to prevent pellet build-up
   triggers:
-  - trigger: time_pattern
-    minutes: /12
-    seconds: /12
-    id: TOTH
-    alias: TOTH
-  - trigger: time_pattern
-    minutes: /52
-    seconds: /52
-    id: GOTH
-    alias: GOTH
-  - trigger: time_pattern
-    minutes: /32
-    seconds: /32
-    alias: BOTH
-    id: BOTH
+    - trigger: time_pattern
+      minutes: /12
+      seconds: /12
+      id: TOTH
+      alias: TOTH
+    - trigger: time_pattern
+      minutes: /52
+      seconds: /52
+      id: GOTH
+      alias: GOTH
+    - trigger: time_pattern
+      minutes: /32
+      seconds: /32
+      alias: BOTH
+      id: BOTH
   conditions:
-  - condition: numeric_state
-    entity_id: sensor.furnace_pellet_firebox_temperature
-    below: 480
-    above: 255
-  - condition: time
-    after: 04:30:18
-    before: '22:02:53'
-  - condition: state
-    entity_id: binary_sensor.thermopi_furnace_pellet_stove_disable_2
-    state:
-    - 'off'
+    - condition: numeric_state
+      entity_id: sensor.furnace_pellet_firebox_temperature
+      below: 480
+      above: 255
+    - condition: time
+      after: 04:30:18
+      before: "22:02:53"
+    - condition: state
+      entity_id: binary_sensor.thermopi_furnace_pellet_stove_disable_2
+      state:
+        - "off"
+    - condition: or
+      conditions:
+        - condition: and
+          conditions:
+            - condition: trigger
+              id:
+                - BOTH
+            - condition: numeric_state
+              entity_id: sensor.gw2000b_v2_2_4_outdoor_temperature
+              above: 20
+        - condition: and
+          conditions:
+            - condition: trigger
+              id:
+                - GOTH
+            - condition: numeric_state
+              entity_id: sensor.gw2000b_v2_2_4_outdoor_temperature
+              above: 40
+        - condition: trigger
+          id:
+            - TOTH
   actions:
-  - choose:
-    - conditions:
-      - condition: trigger
-        id:
-        - BOTH
-      - condition: numeric_state
-        entity_id: sensor.gw2000b_v2_2_4_outdoor_temperature
-        above: 20
-      sequence:
-      - action: timer.start
-        metadata: {}
-        target:
-          entity_id: timer.fire05
-        data: {}
-    - conditions:
-      - condition: trigger
-        id:
-        - GOTH
-      - condition: numeric_state
-        entity_id: sensor.gw2000b_v2_2_4_outdoor_temperature
-        above: 40
-      sequence:
-      - action: timer.start
-        metadata: {}
-        target:
-          entity_id: timer.fire05
-        data: {}
-    - conditions:
-      - condition: trigger
-        id:
-        - TOTH
-      sequence:
-      - action: timer.start
-        metadata: {}
-        target:
-          entity_id: timer.fire05
-        data: {}
-    default:
-    - action: timer.start
+    - action: timer.cancel
       metadata: {}
       target:
-        entity_id: timer.fire05
+        entity_id:
+          - timer.fire05
+          - timer.fire10
+          - timer.fire15
+          - timer.fire30
+          - timer.fire45
+          - timer.fire60
       data: {}
+    - choose:
+        - conditions:
+            - condition: trigger
+              id:
+                - BOTH
+          sequence:
+            - &fire_timer_choice
+              choose:
+                - conditions:
+                    - condition: template
+                      value_template: >-
+                        {{ (state_attr('climate.living_room_2', 'current_temperature') | float(0))
+                          >= ((state_attr('climate.living_room_2', 'temperature') | float(0)) + 4) }}
+                  sequence:
+                    - action: timer.start
+                      metadata: {}
+                      target:
+                        entity_id: timer.fire10
+                      data: {}
+              default:
+                - action: timer.start
+                  metadata: {}
+                  target:
+                    entity_id: timer.fire05
+                  data: {}
+        - conditions:
+            - condition: trigger
+              id:
+                - GOTH
+          sequence:
+            - *fire_timer_choice
+        - conditions:
+            - condition: trigger
+              id:
+                - TOTH
+          sequence:
+            - *fire_timer_choice
   mode: single

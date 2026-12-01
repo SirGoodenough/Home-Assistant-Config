@@ -1,15 +1,25 @@
-
 #####################################################
 # Pellet Feed Control                               #
 #####################################################
 
 pellet_feed_enable:
   use_blueprint:
-    path: SirGoodenough/pellet_disable.yaml
+    path: SirGoodenough/thermopi_furnace_control.yaml
     input:
       mqtt_toggle_topic: homeassistant/binary_sensor/107935_pel_stove_disable/state
+      source: "source1"
   alias: Pellet Feed Enable
-  description: 'data: true to stop pellet feed and data: false to allow normal operation'
+  description: "Pass a control action such as control or release_force; the source1 prefix is added automatically."
+  icon: mdi:toggle-switch-off-outline
+
+oil_heat_disable:
+  use_blueprint:
+    path: SirGoodenough/thermopi_furnace_control.yaml
+    input:
+      mqtt_toggle_topic: homeassistant/binary_sensor/107935_oil_heat_disable/state
+      source: "source2"
+  alias: Oil Heat Disable
+  description: "Pass a control action such as control or release_force; the source2 prefix is added automatically."
   icon: mdi:toggle-switch-off-outline
 
 pellet_feed_off:
@@ -18,8 +28,8 @@ pellet_feed_off:
     - alias: Make sure fan is off
       action: mqtt.publish
       data:
-        topic: 'homeassistant/binary_sensor/107935_pel_stove_disable/state'
-        payload: 0
+        topic: "homeassistant/binary_sensor/107935_pel_stove_disable/state"
+        payload: source1_control
 
 pellet_feed_on:
   alias: enable Pellet Feed
@@ -27,8 +37,8 @@ pellet_feed_on:
     - alias: Make sure fan is on
       action: mqtt.publish
       data:
-        topic: 'homeassistant/binary_sensor/107935_pel_stove_disable/state'
-        payload: 1
+        topic: "homeassistant/binary_sensor/107935_pel_stove_disable/state"
+        payload: source1_release_force
 
 pellet_disable_script:
   alias: Enable or Disable the Pellet Stove pellet feed
@@ -44,9 +54,43 @@ pellet_disable_script:
       selector:
         boolean:
   sequence:
-    - alias: et the state
+    - alias: Set the state
       action: mqtt.publish
       data:
-        topic: 'homeassistant/binary_sensor/107935_pel_stove_disable/state'
+        topic: "homeassistant/binary_sensor/107935_pel_stove_disable/state"
         payload: >
-          {{ iif(control, 1, 0, 0)}}
+          {{ 'source1_control' if (control | default(false)) else 'source1_release_force' }}
+
+oil_heat_off:
+  alias: Disable Oil Heat
+  sequence:
+    - action: mqtt.publish
+      data:
+        topic: "homeassistant/binary_sensor/107935_pel_stove_disable/state"
+        payload: source2_control
+
+oil_heat_on:
+  alias: Enable Oil Heat
+  sequence:
+    - action: mqtt.publish
+      data:
+        topic: "homeassistant/binary_sensor/107935_pel_stove_disable/state"
+        payload: source2_release_force
+
+oil_heat_disable_script:
+  alias: Enable or Disable Oil Heat
+  fields:
+    control:
+      name: Control State
+      description: Set to true to hold oil heat off, false to restore normal operation.
+      required: false
+      example: "false"
+      default: false
+      selector:
+        boolean:
+  sequence:
+    - action: mqtt.publish
+      data:
+        topic: "homeassistant/binary_sensor/107935_pel_stove_disable/state"
+        payload: >
+          {{ 'source2_control' if (control | default(false)) else 'source2_release_force' }}

@@ -25,7 +25,7 @@
         - unknown
         - unavailable
     - trigger: state
-      entity_id: binary_sensor.rf_event_garageside
+      entity_id: binary_sensor.g_back_g_back_switch
       to: "on"
       not_from:
         - unknown

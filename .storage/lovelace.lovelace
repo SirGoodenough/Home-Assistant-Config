@@ -569,19 +569,19 @@
                   "entity": "switch.sonic_screwdriver_porch"
                 },
                 {
-                  "entity": "sensor.bidet_downstairs_power"
+                  "entity": "switch.upstairs_bidet"
                 },
                 {
                   "entity": "switch.bidet_downstairs_switch"
                 },
                 {
-                  "entity": "switch.outdoor_double_plug_1"
+                  "entity": "switch.air_compressor_house_switch"
+                },
+                {
+                  "entity": "sensor.bidet_downstairs_power"
                 },
                 {
                   "entity": "sensor.air_compressor_house_power"
-                },
-                {
-                  "entity": "switch.air_compressor_house_switch"
                 }
               ],
               "title": "House",
@@ -1907,6 +1907,18 @@
                 },
                 {
                   "entity": "automation.turn_on_inside_christmas"
+                },
+                {
+                  "entity": "switch.christmas_1_2_b_1"
+                },
+                {
+                  "entity": "switch.christmas_1_2_b_2"
+                },
+                {
+                  "entity": "switch.outdoor_double_plug_1_2"
+                },
+                {
+                  "entity": "switch.outdoor_double_plug_2_2"
                 }
               ],
               "show_header_toggle": true,
@@ -4110,6 +4122,25 @@
                       "name": "Cobra Cluster",
                       "icon": "mdi:snake",
                       "theme": "Dark Pink"
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "square": false,
+                  "columns": 1,
+                  "cards": [
+                    {
+                      "show_state": true,
+                      "show_name": true,
+                      "camera_view": "auto",
+                      "fit_mode": "cover",
+                      "type": "picture-entity",
+                      "entity": "camera.cobra_camera"
+                    },
+                    {
+                      "type": "picture",
+                      "image_entity": "image.cobra_current_file_thumbnail"
                     }
                   ]
                 }

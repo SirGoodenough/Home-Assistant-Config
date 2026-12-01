@@ -23,6 +23,7 @@ esphome:
     - id: light_device
       name: "${friendly_name} Dn Bmt Stairway"
       area_id: ${area}
+      relation: via
 
 wifi:
   manual_ip:

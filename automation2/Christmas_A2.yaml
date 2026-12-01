@@ -67,30 +67,26 @@
       entity_id: binary_sensor.rf_event_blue_remote_a
       from: "off"
       to: "on"
+    - trigger: homeassistant
+      event: start
   conditions:
     - >
       {% from 'logic_chekr.jinja' import true_all %}
-      {{- true_all( ['sensor.xmas_season_enable'] ) | bool -}}
+      {{- true_all( ['binary_sensor.dark_outside',
+        'sensor.xmas_season_enable'] ) | bool -}}
   actions:
     - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
+      metadata: {}
+      target:
+        label_id: outside_christmas
+      data: {}
 
 - id: e457e864-1b80-42e1-991b-902f62109afe
   alias: Turn off Christmas lights at dawn
   initial_state: on
   triggers:
+    - trigger: homeassistant
+      event: start
     - trigger: state
       entity_id: binary_sensor.dark_outside
       from: "on"
@@ -99,48 +95,17 @@
       entity_id: binary_sensor.rf_event_blue_remote_b
       from: "off"
       to: "on"
-  actions:
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-
-- id: 6fb0180a-e42e-45fc-a550-fa95a2726148
-  alias: Power state on HA start-up outside christmas dark
-  initial_state: on
-  triggers:
-    trigger: homeassistant
-    event: start
   conditions:
     - >
-      {% from 'logic_chekr.jinja' import true_all %}
-      {{- true_all( ['sensor.xmas_season_enable',
-        'binary_sensor.dark_outside'] ) | bool -}}
+      {% from 'logic_chekr.jinja' import true_all ,false_all %}
+      {{- true_all( ['sensor.xmas_season_enable'] ) and
+        false_all( ['binary_sensor.dark_outside'] ) | bool -}}
   actions:
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_on
-      entity_id: switch.outside_christmas_2
+    - action: switch.turn_off
+      metadata: {}
+      target:
+        label_id: outside_christmas
+      data: {}
 
 - id: 221db31c-ea90-4db1-9dd4-4ad3f3cd3452
   alias: Power state on HA start-up outside christmas day
@@ -154,19 +119,10 @@
       {{- false_all( ['binary_sensor.dark_outside'] ) | bool -}}
   actions:
     - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
-    - delay: "00:00:30"
-    - action: switch.turn_off
-      entity_id: switch.outside_christmas_2
+      metadata: {}
+      target:
+        label_id: outside_christmas
+      data: {}
 
 ####################################################
 # Seasonally Allow Automations                     #

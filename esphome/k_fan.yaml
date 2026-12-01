@@ -18,6 +18,7 @@ esphome:
     - id: fan_device
       name: "${friendly_name}"
       area_id: ${area}
+      relation: via
 
 wifi:
   manual_ip:

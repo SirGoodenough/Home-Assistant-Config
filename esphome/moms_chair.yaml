@@ -18,6 +18,7 @@ esphome:
     - id: chair_device
       name: "${friendly_name} Outlet"
       area_id: ${area}
+      relation: via
 
 wifi:
   manual_ip:

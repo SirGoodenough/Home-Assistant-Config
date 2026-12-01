@@ -21,9 +21,11 @@ esphome:
     - id: cover_device
       name: "${friendly_name}"
       area_id: ${area}
+      relation: via
     - id: pir_device
       name: "${friendly_name}"
       area_id: Outside
+      relation: via
 
 wifi:
   manual_ip:

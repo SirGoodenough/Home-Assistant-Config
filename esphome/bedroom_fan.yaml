@@ -19,9 +19,11 @@ esphome:
     - id: fan_device
       name: "${friendly_name} Fan"
       area_id: ${area}
+      relation: child
     - id: light_device
       name: "${friendly_name} light"
       area_id: ${area}
+      relation: child
   on_boot: #This toggle thing makes sure the states get restored on reboot
     priority: -100
     then:

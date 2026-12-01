@@ -1,0 +1,117 @@
+blueprint:
+  name: ThermoPI-Furnace Control
+  author: SirGoodenough
+  domain: script
+  homeassistant:
+    min_version: 2023.8.0
+  # source_url:
+  description: >-
+    This script was invented to be used with ThermoPI-Furnace, a python script
+     for a rasPI set up to monitor and control your furnace. The python has an
+     option to control a relay via MQTT commands.
+
+    I use my relay output to enable or disable the pellet feed in my pellet stove,
+     but you can do anything you like with the GPIO signal that is turned on and off.
+
+    NOTE: Mine ie controlling a normally closed relay, so when I state below
+     (shut off the pellets), it is in fact turning the relay on.
+
+    When a control command is supplied, this blueprint publishes it directly.
+     If omitted, it builds the fallback command from the selected source and
+     default action. Named commands replace the old numeric payloads.
+
+    This is so that if the external device is powered down, the stove works as normal.
+
+    You will need to know the MQTT topic that the python program generated
+     and add it here.
+  input:
+    required_inputs:
+      name: "Required inputs \U0001F440"
+      icon: mdi:alert-box
+      collapsed: false
+      description: >-
+        These inputs are required for the blueprint to function and must
+         be filled in.
+      input:
+        mqtt_toggle_topic:
+          name: BS Topic
+          description: >-
+            This is the MQTT Topic needed to change the Binary Sensor.
+
+            It should look similar to:
+
+            ```homeassistant/binary_sensor/107935_pel_stove_disable/state```
+
+            You need to look at **YOUR device** and determine the exact correct topic
+             to send to the broker to make yours work.
+            MQTTExplorer is a good tool to use to figure this out.
+          selector:
+            text:
+        source:
+          name: Source to control
+          description: >-
+            Enter the source identifier used to build the fallback command when
+             no control command is supplied, such as `source1`. Source
+             identifiers are defined by the ThermoPI-Furnace project:
+             https://github.com/SirGoodenough/ThermoPI-Furnace
+          default: source1
+          selector:
+            text:
+    optional_parameters:
+      name: "Optional parameters\U0001F913"
+      icon: mdi:alert-octagon-outline
+      collapsed: true
+      description: >-
+        These inputs set optional parameters that allow you to customize
+         the intended actions.\n  Read the individual descriptions for more details
+
+         The Blueprint will work if no changes are made to this section.
+      input:
+        state_default:
+          name: Default action if control is omitted
+          description: >-
+            Choose the action to apply to the selected source when no control
+             value is provided.
+          default: release_force
+          selector:
+            select:
+              options:
+                - release
+                - control
+                - release_force
+              mode: dropdown
+fields:
+  control:
+    name: Control Action
+    description: >-
+      Select a heat action to combine with the configured source, or choose
+       restart or reboot to publish that command directly.
+    required: false
+    example: control
+    selector:
+      select:
+        options:
+          - label: Stop control at Remote
+            value: release
+          - label: Control remote
+            value: control
+          - label: Stop Control Remote & Home Assistant
+            value: release_force
+          - label: Restart remote Program
+            value: restart
+          - label: Reboot remote PI
+            value: reboot
+        mode: dropdown
+variables:
+  _source: !input source
+  _state_d: !input state_default
+  _action: "{{ control if control is defined else _state_d }}"
+sequence:
+  - alias: Set the state
+    action: mqtt.publish
+    data:
+      topic: !input mqtt_toggle_topic
+      payload: >-
+        {{ _action if _action in ['restart', 'reboot'] else _source ~ '_' ~ _action }}
+icon: mdi:toggle-switch-outline
+ 

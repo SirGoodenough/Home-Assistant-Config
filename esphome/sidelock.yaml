@@ -18,6 +18,7 @@ esphome:
     - id: lock_device
       name: "${friendly_name} Lock"
       area_id: ${area}
+      relation: via
   on_boot:
     priority: -100
     then:

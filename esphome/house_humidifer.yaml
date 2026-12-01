@@ -19,6 +19,7 @@ esphome:
     - id: switch_device
       name: "${friendly_name}"
       area_id: ${area}
+      relation: via
   on_boot:
     priority: -100
     then:

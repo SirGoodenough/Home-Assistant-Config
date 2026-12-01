@@ -40,9 +40,11 @@ esphome:
     - id: light_device
       name: "${friendly_name} Light"
       area_id: ${area}
+      relation: child
     - id: fan_device
       name: "${friendly_name} Fan"
       area_id: ${area}
+      relation: child
 
 wifi:
   manual_ip:
