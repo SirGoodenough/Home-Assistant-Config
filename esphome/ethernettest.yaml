@@ -1,12 +1,16 @@
 substitutions:
   name: "ethernettest"
   friendly_name: Food C
+  room_temperature_source: raw_temperature
+  room_temperature_name: "${friendly_name} Temperature"
+  room_temperature_id: temperature
   frame_type: esp-idf
   board: esp32dev
   model: A crappy ESP32 Dev board from DrZzs that mostly don't work
 
 packages:
   device_base: !include packages/sg_base.yaml
+  room_temperature_filter: !include packages/room_temperature_filter.yaml
 
 wifi:
   manual_ip:
@@ -46,27 +50,40 @@ sensor:
     co2:
       name: "${friendly_name} CO2"
       accuracy_decimals: 1
+      state_class: measurement
     temperature:
-      name: "${friendly_name} Temperature"
+      id: raw_temperature
+      internal: true
       accuracy_decimals: 1
+      state_class: measurement
     humidity:
       name: "${friendly_name} Humidity"
       accuracy_decimals: 1
+      state_class: measurement
+      id: humidity
       filters:
         - offset: -14.0
     temperature_offset: 1.8 °C
     address: 0x61
     update_interval: 68s
 
+  - platform: dew_point
+    name: "${friendly_name} Dew Point"
+    temperature: temperature
+    humidity: humidity
+    state_class: measurement
+
     # GP2Y1010AU0F sensor in the Keyestudio KS0196 PM2.5 Dust Sensor Module.
   - platform: gp2y1010au0f
     name: '${friendly_name} Indoor PM2.5'
+    state_class: measurement
     sensor: aq
     output: led
     update_interval: 58s
 
   - platform: adc
     internal: true
+    state_class: measurement
     name: "${friendly_name} Raw Dust"
     accuracy_decimals: 6
     unit_of_measurement: "volts"

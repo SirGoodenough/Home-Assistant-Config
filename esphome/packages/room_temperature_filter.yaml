@@ -1,0 +1,35 @@
+# Filter an existing sensor before exposing it as a room reading.
+# Set room_temperature_source, room_temperature_name, and room_temperature_id
+# in device substitutions. Mark the source sensor internal and use the filtered
+# ID for derived sensors. Optional bounds/rate substitutions have defaults below.
+
+substitutions:
+  room_temperature_source: raw_room_temperature
+  room_temperature_name: Room Temperature
+  room_temperature_id: filtered_room_temperature
+  room_temperature_min: "-10.0"
+  room_temperature_max: "90.0"
+  room_temperature_max_change: "3.0"
+
+sensor:
+  - platform: copy
+    source_id: ${room_temperature_source}
+    name: "${room_temperature_name}"
+    id: ${room_temperature_id}
+    state_class: measurement
+    filters:
+    - lambda: |-
+        if (isnan(x) || x < ${room_temperature_min}f || x > ${room_temperature_max}f) return {};
+
+        static float last_valid = NAN;
+        static uint32_t last_valid_ms = 0;
+        const uint32_t now = millis();
+        if (!isnan(last_valid)) {
+            const float elapsed_minutes = (now - last_valid_ms) / 60000.0f;
+            const float max_change = ${room_temperature_max_change}f * elapsed_minutes / 5.0f;
+            if (fabsf(x - last_valid) > max_change) return {};
+        }
+
+        last_valid = x;
+        last_valid_ms = now;
+        return x;

@@ -961,10 +961,10 @@
                   "type": "custom:fan-percent-button-row"
                 },
                 {
-                  "entity": "light.mom_office_3"
+                  "entity": "light.front_office_3"
                 },
                 {
-                  "entity": "light.o_track_mom_o_track_mom_light"
+                  "entity": "light.o_track_front_o_track_front_light"
                 },
                 {
                   "entity": "light.light_light"
@@ -1191,8 +1191,8 @@
               "cards": [
                 {
                   "type": "heading",
-                  "heading": "BACKYARD",
-                  "heading_style": "title"
+                  "heading_style": "title",
+                  "heading": "BACKYARD"
                 },
                 {
                   "type": "picture-entity",
@@ -1230,6 +1230,7 @@
               "cards": [
                 {
                   "type": "heading",
+                  "heading_style": "title",
                   "heading": "New section"
                 },
                 {
@@ -1360,10 +1361,17 @@
           "badges": [],
           "cards": [
             {
+              "color": "state",
               "type": "entities",
               "entities": [
                 {
                   "entity": "sensor.lrthermostat_heat_state"
+                },
+                {
+                  "entity": "script.thermopi_restart"
+                },
+                {
+                  "entity": "script.thermopi_reboot"
                 },
                 {
                   "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2"
@@ -1388,9 +1396,14 @@
                 },
                 {
                   "entity": "script.pellet_feed_enable"
+                },
+                {
+                  "entity": "script.oil_heat_disable_script"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_oil_heat_disable"
                 }
               ],
-              "state_color": true,
               "title": "Pellet Fire Control"
             },
             {
@@ -1929,7 +1942,7 @@
             {
               "entities": [
                 {
-                  "entity": "light.o_track_mom_o_track_mom_light"
+                  "entity": "light.o_track_front_o_track_front_light"
                 },
                 {
                   "entity": "light.bench_strip_light_bench_strip_o_track_jim"
@@ -2986,6 +2999,7 @@
           "badges": [],
           "cards": [
             {
+              "type": "entities",
               "entities": [
                 {
                   "entity": "binary_sensor.rf_event_battery_low_backdoori"
@@ -3034,8 +3048,7 @@
                 }
               ],
               "show_header_toggle": false,
-              "title": "Battery",
-              "type": "entities"
+              "title": "Battery"
             },
             {
               "type": "entities",

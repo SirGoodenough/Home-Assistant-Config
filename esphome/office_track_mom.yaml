@@ -1,8 +1,8 @@
 substitutions:
-  name: officetrackmom
-  friendly_name: O-Track Mom
+  name: officetrackfront
+  friendly_name: O-Track Front
   area: office
-  IP: !secret office_track_mom_IP
+  IP: !secret office_track_front_IP
   board: esp01_1m
   model: Sonoff S2X outlet
 

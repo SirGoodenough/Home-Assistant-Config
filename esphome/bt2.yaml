@@ -3,10 +3,18 @@ substitutions:
   friendly_name: Garage
   frame_type: esp-idf
   board: esp32dev
+  update_interval: 198s
+  room_temperature_source: raw_temperature
+  room_temperature_name: "${friendly_name} Temperature"
+  room_temperature_id: temperature
+  room_temperature_min: "-25.0"
+  room_temperature_max: "120.0"
+  room_temperature_max_change: "7.0"
   model: Generic ESP32
 
 packages:
   device_base: !include packages/sg_base.yaml
+  room_temperature_filter: !include packages/room_temperature_filter.yaml
 
 wifi:
   manual_ip:
@@ -43,7 +51,17 @@ sensor:
     temperature:
       name: "${friendly_name} Temperature"
       accuracy_decimals: 1
+      id: raw_temperature
+      internal: true
     humidity:
       name: "${friendly_name} Humidity"
       accuracy_decimals: 1
-    update_interval: 60s
+      id: humidity
+      state_class: measurement
+    update_interval: ${update_interval}
+
+  - platform: dew_point
+    name: "${friendly_name} Dew Point"
+    temperature: temperature
+    humidity: humidity
+    state_class: measurement

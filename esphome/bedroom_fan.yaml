@@ -5,10 +5,14 @@ substitutions:
   area: Bedroom
   IP: !secret bedroom_fan_IP
   update_interval: 62s
+  room_temperature_source: raw_temperature
+  room_temperature_name: "${friendly_name} Temperature"
+  room_temperature_id: temperature
   model: Sonoff Ifan02
 
 packages:
   device_base: !include packages/sg_8266_base.yaml
+  room_temperature_filter: !include packages/room_temperature_filter.yaml
 
 esphome:
   area:
@@ -104,15 +108,13 @@ sensor:
   - platform: dht
     model: Si7021
     pin: GPIO3
-
     humidity:
       name: "${friendly_name} Humidity"
       id: humidity
       state_class: measurement
-
     temperature:
-      name: "${friendly_name} Temperature"
-      id: temperature
+      id: raw_temperature
+      internal: true
       state_class: measurement
     update_interval: ${update_interval}
 

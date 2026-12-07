@@ -4,11 +4,15 @@ substitutions:
   IP: !secret rfbridge_2_IP
   friendly_name: RF Bridge 2
   board: esp01_1m
+  room_temperature_source: raw_temperature
+  room_temperature_name: "${friendly_name} Temperature"
+  room_temperature_id: temperature
   update_interval: 189s
   model: Sonoff RF Bridge rf433 transciever R2V1
 
 packages:
   device_base: !include packages/sg_8266_base.yaml
+  room_temperature_filter: !include packages/room_temperature_filter.yaml
 
 esphome:
   area:
@@ -52,8 +56,8 @@ sensor:
       id: humidity
       state_class: measurement
     temperature:
-      name: "${friendly_name} Temperature"
-      id: temperature
+      id: raw_temperature
+      internal: true
       state_class: measurement
     update_interval: ${update_interval}
 

@@ -2,11 +2,17 @@ substitutions:
   name: "bt3"
   friendly_name: Bathroom2
   frame_type: esp-idf
+  update_interval: 77s
+  room_temperature_source: raw_temperature
+  room_temperature_name: "${friendly_name} Temperature"
+  room_temperature_id: temperature
+  room_temperature_max_change: "7.0"
   board: esp32dev
   model: Generic ESP32
 
 packages:
   device_base: !include packages/sg_base.yaml
+  room_temperature_filter: !include packages/room_temperature_filter.yaml
 
 wifi:
   manual_ip:
@@ -40,9 +46,18 @@ sensor:
     pin: GPIO21
     model: AM2302
     temperature:
-      name: "${friendly_name} Temperature"
+      id: raw_temperature
+      internal: true
       accuracy_decimals: 1
     humidity:
       name: "${friendly_name} Humidity"
+      id: humidity
       accuracy_decimals: 1
-    update_interval: 60s
+      state_class: measurement
+    update_interval: ${update_interval}
+
+  - platform: dew_point
+    name: "${friendly_name} Dew Point"
+    temperature: temperature
+    humidity: humidity
+    state_class: measurement

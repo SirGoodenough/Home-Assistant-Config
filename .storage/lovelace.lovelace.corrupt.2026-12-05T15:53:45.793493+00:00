@@ -1,0 +1,4494 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.lovelace",
+  "data": {
+    "config": {
+      "title": "Control-Central",
+      "views": [
+        {
+          "badges": [],
+          "cards": [
+            {
+              "color": "state",
+              "entities": [
+                {
+                  "entity": "fan.k_fan_k_fan_fan"
+                },
+                {
+                  "entity": "light.food_center"
+                },
+                {
+                  "entity": "sensor.food_c_food_c_temperature",
+                  "secondary_info": "last_updated"
+                },
+                {
+                  "entity": "sensor.yertle_device_temperature"
+                },
+                {
+                  "entity": "sensor.food_c_food_c_humidity"
+                },
+                {
+                  "entity": "sensor.food_c_food_c_co2"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_pm2_5_1"
+                },
+                {
+                  "entity": "fan.winix_dining_room"
+                },
+                {
+                  "entity": "sensor.yertle_last_action_a"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_back_door_pir"
+                },
+                {
+                  "entity": "binary_sensor.rf_back_door"
+                },
+                {
+                  "entity": "switch.house_humidifier_house_humidifier_water_enable"
+                },
+                {
+                  "entity": "switch.house_humidifier_house_humidifier_water_flow"
+                },
+                {
+                  "entity": "input_number.humidifer_duty_cycle_seconds"
+                },
+                {
+                  "entity": "switch.dishwasher"
+                },
+                {
+                  "entity": "light.kitchen_growlight_growlight_light"
+                },
+                {
+                  "entity": "light.jennys_room_grow_window_light"
+                },
+                {
+                  "entity": "script.reset_nag"
+                },
+                {
+                  "entity": "binary_sensor.k_nabu_k_nabu_pir_sensor"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Kitchen",
+              "type": "entities"
+            },
+            {
+              "color": "state",
+              "entities": [
+                {
+                  "entity": "button.moms_button2_2"
+                },
+                {
+                  "entity": "button.moms_button3_2"
+                },
+                {
+                  "entity": "button.moms_button1_2"
+                },
+                {
+                  "entity": "light.moms_chair_moms_chair_light"
+                },
+                {
+                  "entity": "light.lr_light_lr_light_light"
+                },
+                {
+                  "entity": "switch.moms_chair_moms_chair_chair_control"
+                },
+                {
+                  "entity": "sensor.rf_bridge_2_rf_bridge_2_temperature",
+                  "secondary_info": "last_updated"
+                },
+                {
+                  "entity": "sensor.rf_bridge_2_rf_bridge_2_humidity"
+                },
+                {
+                  "entity": "switch.downstairs_printer"
+                },
+                {
+                  "entity": "climate.living_room_2"
+                },
+                {
+                  "entity": "fan.mary_fan_fan",
+                  "IsOffColor": "#2E253F",
+                  "IsOnHiColor": "#D3C5EC",
+                  "IsOnLowColor": "#6A2FD3",
+                  "IsOnMedColor": "#9F7BDF",
+                  "customTheme": true,
+                  "customSetpoints": true,
+                  "hiPercentage": 100,
+                  "name": "Mary",
+                  "type": "custom:fan-percent-button-row"
+                },
+                {
+                  "entity": "light.mary_light_light"
+                },
+                {
+                  "entity": "light.outside_front_porch_light_front_porch_light_light"
+                },
+                {
+                  "entity": "light.outside_back_porch_light_back_porch_light_light"
+                },
+                {
+                  "entity": "sensor.rm02_last_action"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_frontdoori"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_front_door_pir"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Living Room",
+              "type": "entities"
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.ood_orb_ultra_battery_level_2",
+                  "below": 40
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "more-info"
+                },
+                "entity": "sensor.ood_orb_ultra_battery_level_2",
+                "icon": "",
+                "show_state": true,
+                "name": "Dads phone"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.mom_s_ultra_battery_level",
+                  "below": 40
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "more-info"
+                },
+                "entity": "sensor.mom_s_ultra_battery_level",
+                "icon": "",
+                "show_state": true,
+                "name": "Moms Phone"
+              }
+            },
+            {
+              "show_name": true,
+              "show_icon": true,
+              "type": "button",
+              "entity": "button.moms_button1_2",
+              "icon": "mdi:sleep",
+              "show_state": true,
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.moms_button1_2"
+                },
+                "data": {}
+              },
+              "icon_height": "30px",
+              "color": "purple"
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.basement_smoke_alarm",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.basement_smoke_alarm",
+                "name": "Basement Smoke Alarm",
+                "icon": "mdi:smoke-detector-alert"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.stairway_smoke_smoke",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "none"
+                },
+                "entity": "binary_sensor.stairway_smoke_smoke",
+                "name": "UpStairs Smoke Alarm",
+                "icon": "mdi:smoke-detector-alert"
+              }
+            },
+            {
+              "color": "state",
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "light.kitchen_window"
+                },
+                {
+                  "entity": "light.jims_computer_light"
+                },
+                {
+                  "entity": "light.kitchen_cabnetio_cabnetio_light"
+                },
+                {
+                  "entity": "switch.kitchen_d_lights_2"
+                },
+                {
+                  "entity": "light.stair_light_up_stairway_stair_light_light"
+                },
+                {
+                  "entity": "light.memorial"
+                },
+                {
+                  "entity": "switch.kitchen_gosund_for_testing_gosund_for_testing_relay"
+                },
+                {
+                  "entity": "light.dad_lights"
+                },
+                {
+                  "entity": "fan.jens_mist"
+                },
+                {
+                  "entity": "fan.george_fan_fan",
+                  "IsOffColor": "#2E253F",
+                  "IsOnHiColor": "#D3C5EC",
+                  "IsOnLowColor": "#6A2FD3",
+                  "IsOnMedColor": "#9F7BDF",
+                  "customTheme": true,
+                  "customSetpoints": true,
+                  "hiPercentage": 100,
+                  "name": "George",
+                  "type": "custom:fan-percent-button-row"
+                },
+                {
+                  "entity": "light.george_light_light"
+                }
+              ],
+              "title": "Kitchen Lights"
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "plant.my_hoya",
+                      "state": "problem"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "plant.my_pothos",
+                      "state": "problem"
+                    }
+                  ]
+                }
+              ],
+              "card": {
+                "type": "picture",
+                "image": "/local/images/hoya_carnosa_crinkle_8.webp",
+                "tap_action": {
+                  "action": "none"
+                },
+                "hold_action": {
+                  "action": "none"
+                }
+              }
+            },
+            {
+              "type": "glance",
+              "entities": [
+                {
+                  "entity": "sensor.sunlight_pct_2"
+                },
+                {
+                  "entity": "binary_sensor.washer_running_2"
+                },
+                {
+                  "entity": "binary_sensor.dryer_running"
+                },
+                {
+                  "entity": "binary_sensor.aromatherapy_water"
+                },
+                {
+                  "entity": "lock.front_door_lock"
+                },
+                {
+                  "entity": "lock.basement_sidelock_door_sidelock_door_lock"
+                },
+                {
+                  "entity": "lock.backdoor"
+                },
+                {
+                  "entity": "cover.garage_door"
+                },
+                {
+                  "entity": "binary_sensor.front_door_motion"
+                },
+                {
+                  "entity": "binary_sensor.back_door_pir"
+                },
+                {
+                  "entity": "binary_sensor.back_door_open_433"
+                },
+                {
+                  "entity": "binary_sensor.garage_side_door_open"
+                },
+                {
+                  "entity": "binary_sensor.front_door_open_433"
+                },
+                {
+                  "entity": "binary_sensor.side_door_open_433"
+                },
+                {
+                  "entity": "light.outside_garage_side_garage_side_light"
+                },
+                {
+                  "entity": "switch.g_door_g_door_outside_pir"
+                }
+              ],
+              "title": "Glance",
+              "columns": 4
+            },
+            {
+              "type": "plant-status",
+              "entity": "plant.my_hoya",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "plant.my_hoya",
+                  "state": "problem"
+                }
+              ]
+            },
+            {
+              "type": "plant-status",
+              "entity": "plant.my_pothos",
+              "name": "Bathroom Pothos",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "plant.my_pothos",
+                  "state": "problem"
+                }
+              ]
+            },
+            {
+              "color": "state",
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "fan.bed_fan_bed_fan",
+                  "IsOffColor": "#F88416",
+                  "IsOnLowColor": "#E78E85",
+                  "IsOnMedColor": "#E54234",
+                  "IsOnHiColor": "red",
+                  "customTheme": true,
+                  "customSetpoints": true,
+                  "hiPercentage": 100,
+                  "name": "Bedroom Fan",
+                  "type": "custom:fan-percent-button-row"
+                },
+                {
+                  "entity": "binary_sensor.bedroom"
+                },
+                {
+                  "entity": "light.bed_light_bed_light"
+                },
+                {
+                  "entity": "input_boolean.bedroom_cool"
+                },
+                {
+                  "entity": "input_boolean.bedroom_auto_fan"
+                },
+                {
+                  "entity": "input_boolean.suspend"
+                },
+                {
+                  "entity": "input_number.bedroom_auto_temp"
+                },
+                {
+                  "entity": "sensor.bed_bed_temperature"
+                },
+                {
+                  "entity": "sensor.bed_bed_humidity"
+                },
+                {
+                  "entity": "input_boolean.ac_enabled"
+                }
+              ],
+              "title": "Bedroom",
+              "show_header_toggle": false
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.aurora_visibility_visibility",
+              "detail": 2,
+              "theme": "Fluent Blue",
+              "hours_to_show": 24,
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "sensor.aurora_visibility_visibility",
+                  "state_not": "0"
+                }
+              ]
+            },
+            {
+              "square": false,
+              "columns": 2,
+              "type": "grid",
+              "cards": [
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "entity": "script.reset_nag",
+                  "icon": "mdi:volume-off",
+                  "name": "Door Nag",
+                  "icon_height": "40px",
+                  "theme": "Dark Pink"
+                }
+              ]
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.food_c_food_c_co2",
+              "detail": 2,
+              "hours_to_show": 48,
+              "unit": "ppm"
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.chaloupkaabode_weather_pm2_5_1",
+              "detail": 2,
+              "hours_to_show": 48
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_outdoor_temperature",
+                  "name": "Outdoor Temperature"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_humidity",
+                  "name": "Humidity"
+                },
+                {
+                  "entity": "input_boolean.rain"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_max_daily_wind_gust",
+                  "name": "Max Daily Wind Gust"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_indoor_temperature",
+                  "name": "Indoor Temperature"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_temperature_7"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_temperature_8"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_last_lightning_strike",
+                  "name": "Last Lightning strike"
+                },
+                {
+                  "entity": "sensor.aurora_visibility_visibility"
+                }
+              ],
+              "title": "ChaloupkaAbode Weather"
+            },
+            {
+              "show_current": true,
+              "show_forecast": true,
+              "type": "weather-forecast",
+              "entity": "weather.home",
+              "name": "Chaloupka Abode",
+              "secondary_info_attribute": "wind_speed",
+              "forecast_type": "daily",
+              "forecast_slots": 7
+            },
+            {
+              "color": "state",
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "switch.sonic_screwdrive_kitchen"
+                },
+                {
+                  "entity": "switch.sonic_screwdriver"
+                },
+                {
+                  "entity": "switch.sonic_screwdriver_down"
+                },
+                {
+                  "entity": "switch.sonic_screwdriver_porch"
+                },
+                {
+                  "entity": "switch.upstairs_bidet"
+                },
+                {
+                  "entity": "switch.bidet_downstairs_switch"
+                },
+                {
+                  "entity": "switch.air_compressor_house_switch"
+                },
+                {
+                  "entity": "sensor.bidet_downstairs_power"
+                },
+                {
+                  "entity": "sensor.air_compressor_house_power"
+                }
+              ],
+              "title": "House",
+              "theme": "Fluent Slate"
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_mailbox",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_mailbox",
+                "name": "MailBox Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_side_door_inside",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_side_door_inside",
+                "name": "Side Door Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_bedroom_door",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_bedroom_door",
+                "name": "Bathroom Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_back_door",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_back_door",
+                "name": "Back Door Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_front_door_inside",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_front_door_inside",
+                "name": "Front Door Inside Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_garage_door_closed",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_garage_door_closed",
+                "name": "Garage Door Closed Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_garage_door_open",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_garage_door_open",
+                "name": "Garage Door Open Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_garage_side_door",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_garage_side_door",
+                "name": "Garage Side Door Battery",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "binary_sensor.battery_low_bathroom",
+                  "state": "on"
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "python_script.battery_clear",
+                  "service_data": {},
+                  "target": {}
+                },
+                "entity": "binary_sensor.battery_low_bathroom",
+                "name": "Bathroom Battery RF433",
+                "icon": "mdi:battery-alert-variant-outline"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.gertle_battery",
+                  "below": 21
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "more-info"
+                },
+                "entity": "sensor.gertle_battery",
+                "hold_action": {
+                  "action": "none"
+                },
+                "show_state": true,
+                "name": "Gertle Low Battery",
+                "icon": ""
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.stairway_smoke_battery",
+                  "below": 21
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "more-info"
+                },
+                "entity": "sensor.stairway_smoke_battery",
+                "name": "UpSmoke Low Battery",
+                "icon": "",
+                "show_state": true,
+                "hold_action": {
+                  "action": "none"
+                }
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.yertle_battery",
+                  "below": 21
+                }
+              ],
+              "card": {
+                "show_name": true,
+                "show_icon": true,
+                "type": "button",
+                "tap_action": {
+                  "action": "more-info"
+                },
+                "entity": "sensor.yertle_battery",
+                "name": "Yertle Low Battery",
+                "icon": "",
+                "show_state": true,
+                "hold_action": {
+                  "action": "none"
+                }
+              }
+            },
+            {
+              "color": "state",
+              "entities": [
+                {
+                  "entity": "sensor.bt3_bathroom2_temperature"
+                },
+                {
+                  "entity": "switch.bathroom_heater"
+                },
+                {
+                  "entity": "input_boolean.bathroom_heater_auto_on"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_bathroom"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Bathroom",
+              "type": "entities"
+            },
+            {
+              "color": "state",
+              "entities": [
+                {
+                  "entity": "light.g_front_g_front_light"
+                },
+                {
+                  "entity": "light.g_back_g_back_light"
+                },
+                {
+                  "entity": "light.outside_back_porch_light_back_porch_light_light"
+                },
+                {
+                  "entity": "light.outside_front_porch_light_front_porch_light_light"
+                },
+                {
+                  "entity": "script.chill_time"
+                },
+                {
+                  "entity": "sensor.garage_temperature"
+                },
+                {
+                  "entity": "sensor.g_door_g_door_temperature"
+                },
+                {
+                  "entity": "sensor.garage_humidity"
+                },
+                {
+                  "entity": "sensor.g_door_g_door_humidity"
+                },
+                {
+                  "entity": "sensor.g_door_g_door_dew_point"
+                },
+                {
+                  "entity": "binary_sensor.g_door_g_door_pir_button"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_garageside"
+                },
+                {
+                  "entity": "cover.g_door_g_door_overhead"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_garagec"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_garageo"
+                },
+                {
+                  "entity": "light.bench_strip_light_bench_strip_o_track_jim"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Garage",
+              "type": "entities"
+            },
+            {
+              "color": "state",
+              "entities": [
+                {
+                  "entity": "fan.fan_fan",
+                  "IsOffColor": "#F88416",
+                  "IsOnLowColor": "#E78E85",
+                  "IsOnMedColor": "#E54234",
+                  "IsOnHiColor": "red",
+                  "customTheme": true,
+                  "customSetpoints": true,
+                  "hiPercentage": 100,
+                  "name": "Office Fan",
+                  "type": "custom:fan-percent-button-row"
+                },
+                {
+                  "entity": "light.mom_office_3"
+                },
+                {
+                  "entity": "light.o_track_front_o_track_front_light"
+                },
+                {
+                  "entity": "light.light_light"
+                },
+                {
+                  "entity": "light.bench_strip_light_bench_strip_o_track_jim"
+                },
+                {
+                  "entity": "switch.vacuum_sealer_switch"
+                },
+                {
+                  "entity": "switch.bench_strip_strip_bench_strip_bench_test"
+                },
+                {
+                  "entity": "switch.bench_strip_usb_bench_strip_usb_relay"
+                },
+                {
+                  "entity": "switch.bench_strip_strip_bench_strip_solder_iron"
+                },
+                {
+                  "entity": "switch.bench_strip_strip_bench_strip_power_supply"
+                },
+                {
+                  "entity": "sensor.zha_cube_last_action"
+                },
+                {
+                  "entity": "light.3a_smart_home_de_lxt56_ls27lx1_7_light",
+                  "icon": "mdi:lightbulb-spot"
+                },
+                {
+                  "entity": "light.feibit_inc_co_fb56_zcw11hg1_4_light"
+                },
+                {
+                  "entity": "light.studio"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Office",
+              "type": "entities"
+            },
+            {
+              "color": "state",
+              "entities": [
+                {
+                  "entity": "lock.basement_sidelock_door_sidelock_door_lock"
+                },
+                {
+                  "entity": "button.dust_collector_button1_2"
+                },
+                {
+                  "entity": "switch.basement_dust_collector_dust_collector_relay"
+                },
+                {
+                  "entity": "light.b_stair_up_light_dn_bmt_stairway_b_stair_up_light_light"
+                },
+                {
+                  "entity": "light.b_stair_down_light_dn_bmt_stairway_b_stair_down_light_light"
+                },
+                {
+                  "entity": "switch.basement_sidelock_door_sidelock_door_door"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_sidedoori"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_basement_smoke_alarm"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_basement_way_up_pir"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_basement_way_down_pir"
+                },
+                {
+                  "entity": "binary_sensor.washer_running_2"
+                },
+                {
+                  "entity": "sensor.basement_washer_washer_current"
+                },
+                {
+                  "entity": "binary_sensor.dryer_running"
+                },
+                {
+                  "entity": "sensor.dryer_power_current"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Basement",
+              "type": "entities"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "script.reset_garage_serverroom_2"
+                },
+                {
+                  "entity": "switch.moca_reset"
+                },
+                {
+                  "entity": "switch.moca_g"
+                },
+                {
+                  "entity": "device_tracker.moca_g"
+                },
+                {
+                  "entity": "device_tracker.moca_h"
+                }
+              ],
+              "title": "Moca",
+              "theme": "Metro Red",
+              "show_header_toggle": false,
+              "state_color": true
+            }
+          ],
+          "icon": "mdi:home-automation",
+          "id": "home",
+          "path": "default_view",
+          "title": "Home"
+        },
+        {
+          "type": "sections",
+          "theme": "Fluent Purple",
+          "max_columns": 3,
+          "title": "Camera",
+          "path": "camera",
+          "icon": "mdi:cctv",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "FRONT DOOR"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.front_door_fluent",
+                  "camera_image": "camera.front_door_fluent"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.front_door_person"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.front_door_vehicle"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.front_door_visitor"
+                },
+                {
+                  "type": "tile",
+                  "entity": "siren.front_door_siren"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "BACK DOOR"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.back_door_fluent",
+                  "camera_image": "camera.back_door_fluent"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.back_door_person"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.back_door_vehicle"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.back_door_visitor"
+                },
+                {
+                  "type": "tile",
+                  "entity": "siren.back_door_siren"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "SIDE DOOR"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.side_door_fluent",
+                  "camera_image": "camera.side_door_fluent"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.side_door_person"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.side_door_vehicle"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.side_door_visitor"
+                },
+                {
+                  "type": "tile",
+                  "entity": "siren.side_door_siren"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "BACKYARD",
+                  "heading_style": "title"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.backyard_lens_0_fluent_lens_0",
+                  "camera_image": "camera.backyard_lens_0_fluent_lens_0"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.backyard_lens_0_person",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.backyard_lens_0_vehicle",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.backyard_floodlight"
+                },
+                {
+                  "type": "tile",
+                  "entity": "siren.backyard_siren"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.backyard_wi_fi_signal"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "New section"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.backyard_lens_1_fluent_lens_1",
+                  "camera_image": "camera.backyard_lens_1_fluent_lens_1"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.backyard_lens_1_person"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.backyard_lens_1_vehicle"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.backyard_floodlight"
+                },
+                {
+                  "type": "tile",
+                  "entity": "siren.backyard_siren"
+                }
+              ]
+            }
+          ],
+          "cards": [],
+          "header": {
+            "card": {
+              "type": "markdown",
+              "text_only": true,
+              "content": "Camera Panel"
+            }
+          }
+        },
+        {
+          "type": "sections",
+          "max_columns": 4,
+          "title": "HVAC",
+          "path": "hvac",
+          "theme": "Fluent Slate",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "vertical-stack",
+                  "cards": [
+                    {
+                      "type": "thermostat",
+                      "entity": "climate.living_room_2",
+                      "features": [
+                        {
+                          "style": "dropdown",
+                          "hvac_modes": [
+                            "off",
+                            "heat"
+                          ],
+                          "type": "climate-hvac-modes"
+                        }
+                      ],
+                      "show_current_as_primary": true
+                    },
+                    {
+                      "graph": "line",
+                      "type": "sensor",
+                      "entity": "sensor.living_floor_temperature",
+                      "unit": "°F",
+                      "name": "Living Floor Temperature Avg",
+                      "detail": 2,
+                      "hours_to_show": 48
+                    }
+                  ],
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity": "climate.living_room_2",
+                      "state_not": "off"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "vertical-stack",
+                  "cards": [
+                    {
+                      "type": "thermostat",
+                      "entity": "climate.gemodule5384_window_ac",
+                      "name": "Bedroom AC",
+                      "show_current_as_primary": true
+                    },
+                    {
+                      "hours_to_show": 24,
+                      "graph": "line",
+                      "type": "sensor",
+                      "entity": "sensor.gemodule5384_current_temperature",
+                      "name": "Bedroom Temperature",
+                      "unit": "°F",
+                      "detail": 2
+                    },
+                    {
+                      "hours_to_show": 24,
+                      "graph": "line",
+                      "type": "sensor",
+                      "entity": "sensor.bed_bed_temperature",
+                      "name": "Bedroom Ceiling Temperature",
+                      "detail": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [],
+          "header": {
+            "card": {
+              "type": "markdown",
+              "text_only": true,
+              "content": "# Thermostats\n"
+            }
+          }
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.lrthermostat_heat_state"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2"
+                },
+                {
+                  "entity": "timer.fire05"
+                },
+                {
+                  "entity": "timer.fire15"
+                },
+                {
+                  "entity": "timer.fire30"
+                },
+                {
+                  "entity": "timer.fire45"
+                },
+                {
+                  "entity": "timer.fire60"
+                },
+                {
+                  "entity": "timer.fire360"
+                },
+                {
+                  "entity": "script.pellet_feed_enable"
+                }
+              ],
+              "state_color": true,
+              "title": "Pellet Fire Control"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_pellet_firebox_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:fireplace"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_pellet_top_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:fire"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_oil_firebox_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:temperature-fahrenheit"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_oil_top_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:temperature-fahrenheit"
+            },
+            {
+              "graph": "line",
+              "entity": "sensor.rf_bridge_2_rf_bridge_2_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:seat",
+              "name": "Living Room"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_return_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:temperature-fahrenheit"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.furnace_register_temperature",
+              "type": "sensor",
+              "detail": 1,
+              "icon": "mdi:temperature-fahrenheit"
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.lrthermostat",
+              "detail": 1,
+              "name": "Living Room Thermostat"
+            },
+            {
+              "type": "sensor",
+              "entity": "sensor.brthermostat",
+              "graph": "line",
+              "detail": 2,
+              "name": "Bedroom AC Unit"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.food_c_food_c_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:stove"
+            },
+            {
+              "entity": "sensor.bed_bed_temperature",
+              "graph": "line",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "hass:bed",
+              "name": "Bedroom"
+            },
+            {
+              "graph": "line",
+              "entity": "sensor.bt3_bathroom2_temperature",
+              "name": "Bathroom",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:paper-roll-outline"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.g_door_g_door_temperature",
+              "theme": "Dark Yellow",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:garage"
+            },
+            {
+              "graph": "line",
+              "entity": "sensor.basement_dust_collector_dust_collector_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:stairs-down",
+              "name": "Back Basement"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.yertle_device_temperature",
+              "detail": 1
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.garage_temperature",
+              "detail": 2,
+              "theme": "Dark Yellow"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.furnace_oil_firebox_temperature"
+                },
+                {
+                  "entity": "sensor.furnace_oil_top_humidity"
+                },
+                {
+                  "entity": "sensor.furnace_oil_top_temperature"
+                },
+                {
+                  "entity": "sensor.furnace_pellet_firebox_temperature"
+                },
+                {
+                  "entity": "sensor.furnace_pellet_top_temperature"
+                },
+                {
+                  "entity": "sensor.furnace_register_temperature"
+                },
+                {
+                  "entity": "sensor.furnace_return_humidity"
+                },
+                {
+                  "entity": "sensor.furnace_return_temperature"
+                }
+              ],
+              "title": "ThermoPI Furnace"
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.gw2000b_v2_2_4_outdoor_temperature",
+              "detail": 2,
+              "icon": "mdi:home-thermometer-outline",
+              "name": "Outside pole",
+              "theme": "Dark Yellow"
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.gw2000b_v2_2_4_feels_like_temperature",
+              "detail": 2,
+              "name": "outside Feels Like",
+              "icon": "mdi:home-thermometer",
+              "hours_to_show": 1,
+              "theme": "Dark Yellow"
+            }
+          ],
+          "icon": "mdi:thermometer-lines",
+          "path": "temp-central",
+          "title": "Temp Central"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "show_name": true,
+              "show_icon": true,
+              "type": "button",
+              "tap_action": {
+                "action": "toggle"
+              },
+              "entity": "switch.house_humidifier_house_humidifier_water_enable",
+              "name": "Humidifer Power (sw2)",
+              "icon": "mdi:air-humidifier",
+              "icon_height": "50px",
+              "theme": "Dark Pink"
+            },
+            {
+              "type": "humidifier",
+              "entity": "humidifier.chaloupkaabode_humidifier",
+              "features": [
+                {
+                  "type": "humidifier-toggle"
+                }
+              ]
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.humidity_group",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:water-check",
+              "unit": "%",
+              "name": "AVG House Humidity"
+            },
+            {
+              "type": "entity",
+              "entity": "switch.house_humidifier_house_humidifier_water_flow",
+              "name": "Water Flow (sw1)",
+              "icon": "mdi:watering-can",
+              "state_color": true,
+              "theme": "Dark Pink"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.food_c_food_c_humidity",
+              "type": "sensor",
+              "detail": 2
+            },
+            {
+              "type": "tile",
+              "entity": "input_number.humidifer_duty_cycle_seconds"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.furnace_return_humidity",
+              "type": "sensor",
+              "detail": 1
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.rf_bridge_2_rf_bridge_2_humidity",
+              "type": "sensor",
+              "detail": 1,
+              "name": "Living Room Humidity"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.bed_bed_humidity",
+              "type": "sensor",
+              "detail": 1,
+              "name": "Bedroom Humidity"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.furnace_oil_top_humidity",
+              "type": "sensor",
+              "detail": 1
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "type": "sensor",
+              "entity": "sensor.gw2000b_v2_2_4_humidity",
+              "detail": 1,
+              "theme": "Dark Yellow"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.bt3_bathroom2_humidity",
+              "type": "sensor",
+              "detail": 1
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.basement_dust_collector_dust_collector_humidity",
+              "type": "sensor",
+              "detail": 1,
+              "name": "Back Basement Humidity"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.g_door_g_door_dew_point",
+              "type": "sensor",
+              "detail": 1,
+              "name": "Garage Dewpoint",
+              "theme": "Dark Yellow"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "type": "sensor",
+              "entity": "sensor.g_door_g_door_humidity",
+              "detail": 1,
+              "theme": "Dark Yellow"
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.garage_humidity",
+              "detail": 1,
+              "theme": "Dark Yellow"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "type": "sensor",
+              "entity": "sensor.gw2000b_v2_2_4_dewpoint",
+              "detail": 1,
+              "theme": "Dark Yellow"
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.basement_dust_collector_dust_collector_dew_point"
+              ],
+              "hours_to_show": 24
+            }
+          ],
+          "icon": "mdi:water-percent",
+          "title": "Humidity"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "color": "state",
+              "entities": [
+                {
+                  "entity": "light.dad_lights"
+                },
+                {
+                  "entity": "light.jims_computer_light"
+                },
+                {
+                  "entity": "light.kitchen_cabnetio_cabnetio_light"
+                },
+                {
+                  "entity": "light.d_lights"
+                },
+                {
+                  "entity": "light.kitchen_down_lights"
+                },
+                {
+                  "entity": "light.kitchen_window"
+                },
+                {
+                  "entity": "light.kitch"
+                },
+                {
+                  "entity": "light.counter_2"
+                },
+                {
+                  "entity": "light.kitchen_growlight_growlight_light"
+                },
+                {
+                  "entity": "light.jennys_room_grow_window_light"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Kitchen",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "light.g_front_g_front_light"
+                },
+                {
+                  "entity": "light.g_back_g_back_light"
+                },
+                {
+                  "entity": "script.chill_time"
+                },
+                {
+                  "entity": "script.work_time"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Garage",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "light.moms_chair_moms_chair_light"
+                },
+                {
+                  "entity": "light.lr_light_lr_light_light"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Living Room",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "light.outside_front_porch_light_front_porch_light_light"
+                },
+                {
+                  "entity": "light.outside_back_porch_light_back_porch_light_light"
+                },
+                {
+                  "entity": "light.garage_garage_top_garage_top_light"
+                },
+                {
+                  "entity": "light.outside_garage_side_garage_side_light"
+                },
+                {
+                  "entity": "script.party_time"
+                },
+                {
+                  "entity": "script.chill_time"
+                },
+                {
+                  "entity": "binary_sensor.basement_back_porch_light_back_porch_light_switch"
+                },
+                {
+                  "entity": "switch.g_door_g_door_outside_pir"
+                },
+                {
+                  "entity": "binary_sensor.back_door_motion"
+                },
+                {
+                  "entity": "binary_sensor.outside_front_porch_light_front_porch_light_switch"
+                },
+                {
+                  "entity": "binary_sensor.front_door_motion"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Outside",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "light.b_stair_up_light_dn_bmt_stairway_b_stair_up_light_light"
+                },
+                {
+                  "entity": "light.b_stair_down_light_dn_bmt_stairway_b_stair_down_light_light"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Basement",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "light.george_light_light"
+                },
+                {
+                  "entity": "light.memorial"
+                }
+              ],
+              "title": "Jens Room",
+              "type": "entities",
+              "state_color": true
+            },
+            {
+              "entities": [
+                {
+                  "entity": "light.bed_light_bed_light"
+                },
+                {
+                  "entity": "light.stair_light_up_stairway_stair_light_light"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_upstairs_pir"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_basement_way_up_pir"
+                }
+              ],
+              "title": "Upstairs",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "input_boolean.christmas"
+                },
+                {
+                  "entity": "script.inside_christmas"
+                },
+                {
+                  "entity": "script.heavenly_peace"
+                },
+                {
+                  "entity": "automation.in_christmas"
+                },
+                {
+                  "entity": "automation.christmas_enable"
+                },
+                {
+                  "entity": "automation.turn_off_christmas_lights_at_dawn"
+                },
+                {
+                  "entity": "automation.turn_off_inside_christmas"
+                },
+                {
+                  "entity": "automation.turn_on_christmas_lights_at_dark"
+                },
+                {
+                  "entity": "automation.turn_on_inside_christmas"
+                },
+                {
+                  "entity": "switch.christmas_1_2_b_1"
+                },
+                {
+                  "entity": "switch.christmas_1_2_b_2"
+                },
+                {
+                  "entity": "switch.outdoor_double_plug_1_2"
+                },
+                {
+                  "entity": "switch.outdoor_double_plug_2_2"
+                }
+              ],
+              "show_header_toggle": true,
+              "theme": "uglychristmas",
+              "title": "Christmas Lights",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "light.o_track_front_o_track_front_light"
+                },
+                {
+                  "entity": "light.bench_strip_light_bench_strip_o_track_jim"
+                },
+                {
+                  "entity": "light.light_light"
+                },
+                {
+                  "entity": "button.tarantulapro_safe_shutdown"
+                },
+                {
+                  "entity": "switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay"
+                },
+                {
+                  "entity": "light.3a_smart_home_de_lxt56_ls27lx1_7_light"
+                },
+                {
+                  "entity": "light.feibit_inc_co_fb56_zcw11hg1_4_light"
+                },
+                {
+                  "entity": "switch.bambino_switch"
+                },
+                {
+                  "entity": "input_button.bambino_safe"
+                }
+              ],
+              "title": "Office",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "fan.jens_mist"
+                },
+                {
+                  "entity": "light.jens_night_light"
+                },
+                {
+                  "entity": "binary_sensor.aromatherapy_water"
+                }
+              ],
+              "title": "Jens Nebulizer",
+              "type": "entities"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "light.bed_light_bed_light"
+                },
+                {
+                  "entity": "sensor.bedroom_fanspeed"
+                },
+                {
+                  "entity": "climate.gemodule5384_window_ac"
+                }
+              ],
+              "title": "Bedroom"
+            }
+          ],
+          "icon": "mdi:lightbulb-outline",
+          "id": "lights",
+          "path": "lights",
+          "title": "Lights"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "person.julie"
+                },
+                {
+                  "entity": "person.jim"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "People"
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.sg_epoc"
+            }
+          ],
+          "icon": "mdi:human-greeting",
+          "id": "whos_home",
+          "path": "whos_home",
+          "title": "Whos Home"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "entities": [
+                {
+                  "entity": "light.outside_back_porch_light_back_porch_light_light"
+                },
+                {
+                  "entity": "binary_sensor.basement_back_porch_light_back_porch_light_switch"
+                },
+                {
+                  "entity": "binary_sensor.back_door_ding"
+                },
+                {
+                  "entity": "binary_sensor.back_door_motion"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Back Door",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "lock.front_door_lock"
+                },
+                {
+                  "entity": "light.outside_front_porch_light_front_porch_light_light"
+                },
+                {
+                  "entity": "binary_sensor.outside_front_porch_light_front_porch_light_switch"
+                },
+                {
+                  "entity": "binary_sensor.front_door_visitor"
+                },
+                {
+                  "entity": "binary_sensor.front_door_person"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Front Door",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "lock.basement_sidelock_door_sidelock_door_lock"
+                },
+                {
+                  "entity": "light.b_stair_up_light_dn_bmt_stairway_b_stair_up_light_light"
+                },
+                {
+                  "entity": "light.b_stair_down_light_dn_bmt_stairway_b_stair_down_light_light"
+                },
+                {
+                  "entity": "binary_sensor.b_stair_up_light_b_stair_up_light_switch"
+                },
+                {
+                  "entity": "binary_sensor.b_stair_down_light_b_stair_down_light_switch"
+                },
+                {
+                  "entity": "binary_sensor.side_door_visitor"
+                },
+                {
+                  "entity": "binary_sensor.side_door_person"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Side Door",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "binary_sensor.back_door_open_433"
+                },
+                {
+                  "entity": "binary_sensor.front_door_open"
+                },
+                {
+                  "entity": "binary_sensor.front_door_open_433"
+                },
+                {
+                  "entity": "binary_sensor.garage_door_open"
+                },
+                {
+                  "entity": "binary_sensor.garage_side_door_open"
+                },
+                {
+                  "entity": "binary_sensor.side_door_open_433"
+                },
+                {
+                  "entity": "binary_sensor.bathroom"
+                },
+                {
+                  "entity": "binary_sensor.bedroom"
+                }
+              ],
+              "title": "House Door Status",
+              "type": "entities"
+            },
+            {
+              "type": "glance",
+              "entities": [
+                {
+                  "entity": "binary_sensor.back_door_visitor"
+                },
+                {
+                  "entity": "binary_sensor.back_door_person"
+                },
+                {
+                  "entity": "light.outside_back_porch_light_back_porch_light_light"
+                },
+                {
+                  "entity": "binary_sensor.basement_back_porch_light_back_porch_light_switch"
+                }
+              ],
+              "title": "Back Door"
+            },
+            {
+              "type": "glance",
+              "entities": [
+                {
+                  "entity": "binary_sensor.front_door_visitor"
+                },
+                {
+                  "entity": "binary_sensor.front_door_person"
+                },
+                {
+                  "entity": "light.outside_front_porch_light_front_porch_light_light"
+                },
+                {
+                  "entity": "binary_sensor.outside_front_porch_light_front_porch_light_switch"
+                }
+              ],
+              "title": "Front Door"
+            },
+            {
+              "type": "glance",
+              "entities": [
+                {
+                  "entity": "lock.front_door_lock"
+                },
+                {
+                  "entity": "lock.basement_sidelock_door_sidelock_door_lock"
+                },
+                {
+                  "entity": "input_boolean.pad_enable"
+                },
+                {
+                  "entity": "input_number.lock_state"
+                },
+                {
+                  "entity": "input_boolean.pad_enable2"
+                },
+                {
+                  "entity": "input_number.lock_state2"
+                },
+                {
+                  "entity": "input_boolean.pad_enable3"
+                },
+                {
+                  "entity": "input_number.lock_state3"
+                }
+              ],
+              "columns": 3
+            },
+            {
+              "type": "button",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_boolean.turn_on",
+                "service_data": {},
+                "target": {
+                  "entity_id": [
+                    "input_boolean.pad_enable3"
+                  ]
+                }
+              },
+              "entity": "switch.v8",
+              "name": "All Locks - Tap Lock / Hold Unlock",
+              "icon": "mdi:lock",
+              "show_state": false,
+              "icon_height": "80px",
+              "hold_action": {
+                "action": "call-service",
+                "service": "input_boolean.turn_on",
+                "service_data": {},
+                "target": {
+                  "entity_id": "input_boolean.pad_enable2"
+                }
+              }
+            }
+          ],
+          "icon": "mdi:lock-question",
+          "id": "locks",
+          "path": "locks",
+          "title": "Locks"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace"
+                  },
+                  "theme": "Dark Turqoise",
+                  "icon": "mdi:backburger",
+                  "name": "Back"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/tarantula"
+                  },
+                  "name": "Tarantula Tank",
+                  "icon": "mdi:spider",
+                  "theme": "Dark Green"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/bat"
+                  },
+                  "name": "Bat Cloud",
+                  "icon": "mdi:bat",
+                  "theme": "Dark Orange"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/cobra"
+                  },
+                  "name": "Cobra Cluster",
+                  "icon": "mdi:snake",
+                  "theme": "Dark Pink"
+                }
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_bed_temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_nozzle_temperature"
+                },
+                {
+                  "entity": "number.p1s_01p00c4c2100641_bed_target_temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_nozzle_target_temperature"
+                }
+              ],
+              "refresh_interval": 1,
+              "title": "Bambu Bat Temps",
+              "type": "history-graph",
+              "hours_to_show": 8,
+              "logarithmic_scale": false
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                {
+                  "entity": "sensor.cobra_bed_temperature"
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_temperature"
+                },
+                {
+                  "entity": "sensor.cobra_bed_target_temperature"
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_target_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_soc_temperature"
+                }
+              ],
+              "title": "Cobra Temps",
+              "hours_to_show": 8,
+              "refresh_interval": 1
+            },
+            {
+              "entities": [
+                {
+                  "entity": "sensor.tarantulapro_bed_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_bed_target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_soc_temperature"
+                }
+              ],
+              "refresh_interval": 1,
+              "title": "Tarantula Temps",
+              "type": "history-graph",
+              "hours_to_show": 8
+            },
+            {
+              "show_name": true,
+              "show_icon": true,
+              "type": "button",
+              "tap_action": {
+                "action": "toggle"
+              },
+              "entity": "switch.vacuum_sealer_switch",
+              "icon_height": "50px",
+              "icon": "mdi:vacuum",
+              "hold_action": {
+                "action": "call-service",
+                "service": "switch.turn_off",
+                "data": {},
+                "target": {
+                  "entity_id": "switch.vacuum_sealer_switch"
+                }
+              }
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "type": "section",
+                  "label": "Controls"
+                },
+                {
+                  "entity": "button.cobra_cancel_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.cobra_clear_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "switch.cobra_led",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.cobra_pause_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.cobra_resume_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "camera.cobra_camera",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "section",
+                  "label": "Sensors"
+                },
+                {
+                  "entity": "sensor.cobra_machine_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_print_progress",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.cobra_paused",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_current_file",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.cobra_error",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_bed_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_bed_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.cobra_nozzle_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                }
+              ],
+              "title": "Cobra Control Panel"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "type": "section",
+                  "label": "Controls"
+                },
+                {
+                  "entity": "input_select.bambino_safe_shutoff_enable"
+                },
+                {
+                  "entity": "fan.p1s_01p00c4c2100641_aux_fan",
+                  "name": "Aux fan"
+                },
+                {
+                  "entity": "number.p1s_01p00c4c2100641_bed_target_temperature",
+                  "name": "Bed target temperature"
+                },
+                {
+                  "entity": "fan.p1s_01p00c4c2100641_chamber_fan",
+                  "name": "Chamber fan"
+                },
+                {
+                  "entity": "light.p1s_01p00c4c2100641_chamber_light",
+                  "name": "Chamber light"
+                },
+                {
+                  "entity": "fan.p1s_01p00c4c2100641_cooling_fan",
+                  "name": "Cooling fan"
+                },
+                {
+                  "entity": "number.p1s_01p00c4c2100641_nozzle_target_temperature",
+                  "name": "Nozzle target temperature"
+                },
+                {
+                  "entity": "switch.p1s_01p00c4c2100641_enable_camera",
+                  "name": "Enable camera"
+                },
+                {
+                  "entity": "button.p1s_01p00c4c2100641_pause_printing",
+                  "name": "Pause printing"
+                },
+                {
+                  "entity": "button.p1s_01p00c4c2100641_resume_printing",
+                  "name": "Resume printing"
+                },
+                {
+                  "entity": "button.p1s_01p00c4c2100641_stop_printing",
+                  "name": "Stop printing"
+                },
+                {
+                  "type": "section",
+                  "label": "Sensors"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_bed_target_temperature",
+                  "name": "Bed target temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_bed_temperature",
+                  "name": "Bed temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_current_layer",
+                  "name": "Current layer"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_current_stage",
+                  "name": "Current stage"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_end_time",
+                  "name": "End time"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_nozzle_target_temperature",
+                  "name": "Nozzle target temperature"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_print_progress",
+                  "name": "Print progress"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_print_status",
+                  "name": "Print status"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_remaining_time",
+                  "name": "Remaining time"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_speed_profile",
+                  "name": "Speed profile"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_start_time",
+                  "name": "Start time"
+                }
+              ],
+              "title": "Bat Control Panel",
+              "theme": "Fluent Orange"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "type": "section",
+                  "label": "Controls"
+                },
+                {
+                  "entity": "button.tarantulapro_cancel_print",
+                  "name": "Cancel Print"
+                },
+                {
+                  "entity": "switch.tarantulapro_connect_to_printer",
+                  "name": "Connect to printer"
+                },
+                {
+                  "entity": "button.tarantulapro_emergency_stop",
+                  "name": "Emergency Stop"
+                },
+                {
+                  "entity": "switch.tarantulapro_pause_print",
+                  "name": "Pause Print"
+                },
+                {
+                  "entity": "button.tarantulapro_reboot_system",
+                  "name": "Reboot System"
+                },
+                {
+                  "entity": "button.tarantulapro_restart_server",
+                  "name": "Restart Server"
+                },
+                {
+                  "entity": "button.tarantulapro_shutdown_system",
+                  "name": "Shutdown System"
+                },
+                {
+                  "entity": "button.tarantulapro_safe_shutdown"
+                },
+                {
+                  "entity": "select.tarantulapro_auto_shutdown_ctrl"
+                },
+                {
+                  "entity": "button.tarantulapro_aux_1"
+                },
+                {
+                  "entity": "button.tarantulapro_aux_2"
+                },
+                {
+                  "entity": "button.tarantulapro_bed_level"
+                },
+                {
+                  "entity": "button.tarantulapro_home"
+                },
+                {
+                  "entity": "button.tarantulapro_presentation"
+                },
+                {
+                  "entity": "button.tarantulapro_change_filament"
+                },
+                {
+                  "entity": "button.tarantulapro_load_filament"
+                },
+                {
+                  "type": "section",
+                  "label": "Sensors"
+                },
+                {
+                  "entity": "sensor.tarantula_print_file_short"
+                },
+                {
+                  "entity": "sensor.tarantulapro_bed_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_temperature"
+                }
+              ],
+              "title": "TarantulaPro Control Panel",
+              "show_header_toggle": false
+            }
+          ],
+          "path": "3d",
+          "title": "3D"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_absolute_pressure",
+                  "name": "Absolute Pressure"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_daily_rain_rate_piezo"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_dewpoint",
+                  "name": "Dewpoint"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_event_rain_rate_piezo",
+                  "name": "Event Rain Piezo"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_feels_like_temperature",
+                  "name": "Feels like Temperature"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_hourly_rain_rate_piezo",
+                  "name": "Hourly Rain Piezo"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_humidity",
+                  "name": "Humidity"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_temperature_7"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_indoor_dewpoint",
+                  "name": "Indoor Dewpoint"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_indoor_humidity",
+                  "name": "Indoor Humidity"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_indoor_temperature",
+                  "name": "Indoor Temperature"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_last_lightning_strike",
+                  "name": "Last Lightning strike"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_lightning_strike_distance",
+                  "name": "Lightning strike distance"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_lightning_strikes",
+                  "name": "Lightning strikes"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_max_daily_wind_gust",
+                  "name": "Max Daily Wind Gust"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_monthly_rain_rate_piezo",
+                  "name": "Monthly Rain Piezo"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_outdoor_temperature",
+                  "name": "Outdoor Temperature"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_pm2_5_1",
+                  "name": "PM2.5 1"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_pm2_5_24h_average_1",
+                  "name": "PM2.5 24h Average 1"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_rain_rate_piezo",
+                  "name": "Rain Rate Piezo"
+                },
+                {
+                  "entity": "binary_sensor.chaloupkaabode_weather_rain_state_piezo",
+                  "name": "Rain State Piezo"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_relative_pressure",
+                  "name": "Relative Pressure"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_soil_moisture_2",
+                  "name": "Soil Moisture 2"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_soil_moisture_3",
+                  "name": "Soil Moisture 3"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_solar_lux",
+                  "name": "Solar Lux"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_solar_radiation",
+                  "name": "Solar Radiation"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_uv_index",
+                  "name": "UV Index"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_weekly_rain_rate_piezo"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_wind_direction",
+                  "name": "Wind Direction"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_wind_direction_10m_avg",
+                  "name": "Wind Direction 10m Avg"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_wind_gust",
+                  "name": "Wind Gust"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_wind_speed",
+                  "name": "Wind Speed"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_windchill",
+                  "name": "Windchill"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_temperature_8"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_yearly_rain_rate_piezo",
+                  "name": "Yearly Rain Piezo"
+                }
+              ],
+              "title": "ChaloupkaAbode Weather"
+            },
+            {
+              "show_current": true,
+              "show_forecast": true,
+              "type": "weather-forecast",
+              "entity": "weather.home",
+              "theme": "Animated Weather Card",
+              "forecast_type": "daily"
+            },
+            {
+              "chart_type": "line",
+              "period": "hour",
+              "type": "statistics-graph",
+              "entities": [
+                "sensor.chaloupkaabode_weather_soil_moisture_2",
+                "sensor.chaloupkaabode_weather_soil_moisture_3",
+                "sensor.moms_hoya_1_soil_moisture",
+                "sensor.apollo_plt_1b_89a12c_soil_moisture"
+              ],
+              "stat_types": [
+                "mean"
+              ],
+              "title": "Soil Moisture",
+              "days_to_show": 21,
+              "hide_legend": false,
+              "logarithmic_scale": true
+            },
+            {
+              "type": "gauge",
+              "entity": "sensor.rolling_sprinkler",
+              "severity": {
+                "green": 0,
+                "yellow": -1,
+                "red": -2
+              },
+              "needle": true,
+              "min": 0,
+              "max": 120,
+              "unit": "minutes",
+              "name": "Rolling Sprinkler for Tomorrow",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.garden_water",
+                  "state": "on"
+                }
+              ]
+            },
+            {
+              "type": "gauge",
+              "entity": "input_number.sprinkler_time",
+              "max": 120,
+              "needle": true,
+              "unit": "minutes",
+              "name": "Sprinkler This Morning",
+              "severity": {
+                "green": 0,
+                "yellow": -1,
+                "red": -1
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.garden_water",
+                  "state": "on"
+                }
+              ]
+            },
+            {
+              "type": "statistics-graph",
+              "entities": [
+                "sensor.cemetary_lux_illuminance",
+                "sensor.pothos_lux_illuminance",
+                "sensor.0xa4c1389a92338d94_illuminance",
+                "sensor.gw2000b_v2_2_4_solar_lux",
+                "sensor.apollo_plt_1b_89a12c_ltr390_light",
+                "sensor.moms_hoya_1_ltr390_light"
+              ],
+              "title": "light",
+              "days_to_show": 3,
+              "period": "hour",
+              "chart_type": "line",
+              "stat_types": [
+                "mean"
+              ],
+              "hide_legend": true,
+              "logarithmic_scale": false,
+              "max_y_axis": 10000
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "input_boolean.rain"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_daily_rain_rate_piezo"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_weekly_rain_rate_piezo"
+                },
+                {
+                  "entity": "sensor.sunlight_pct_2"
+                },
+                {
+                  "entity": "sensor.sun_state"
+                },
+                {
+                  "entity": "binary_sensor.dark_outside"
+                },
+                {
+                  "entity": "sun.sun"
+                },
+                {
+                  "entity": "binary_sensor.mailbox"
+                },
+                {
+                  "entity": "switch.0xa4c138f8d7d96103"
+                }
+              ],
+              "title": "ChaloupkaAbode Weather",
+              "theme": "Fluent Green",
+              "state_color": true
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                {
+                  "entity": "switch.0xa4c138f8d7d96103"
+                }
+              ],
+              "logarithmic_scale": true,
+              "hours_to_show": 96,
+              "title": "Sprinkler Time",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.garden_water",
+                  "state": "on"
+                }
+              ]
+            },
+            {
+              "type": "vertical-stack",
+              "cards": [
+                {
+                  "type": "plant-status",
+                  "entity": "plant.my_hoya"
+                },
+                {
+                  "type": "plant-status",
+                  "entity": "plant.my_pothos"
+                },
+                {
+                  "type": "plant-status",
+                  "entity": "plant.my_window"
+                },
+                {
+                  "type": "plant-status",
+                  "entity": "plant.my_moms_hoya"
+                },
+                {
+                  "type": "plant-status",
+                  "entity": "plant.my_peace_lily"
+                }
+              ],
+              "title": "Forrest Gump"
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.aurora_visibility_visibility",
+              "detail": 1,
+              "hours_to_show": 96
+            },
+            {
+              "type": "iframe",
+              "url": "https://www.home-assistant.io",
+              "aspect_ratio": "50%"
+            }
+          ],
+          "icon": "mdi:weather-lightning",
+          "id": "exterior",
+          "path": "exterior",
+          "title": "Exterior"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_backdoori"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_frontdoori"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_sidedoori"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_garageside"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_garagec"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_garageo"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_bathroom"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_bedroom"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_mailbox"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_kfreezer"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_pfreezer"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_kfridge"
+                },
+                {
+                  "entity": "binary_sensor.rf_event_battery_low_kfreezer"
+                },
+                {
+                  "entity": "binary_sensor.stairway_smoke_battery_low"
+                },
+                {
+                  "entity": "binary_sensor.backdoor_replace_battery_soon"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Battery",
+              "type": "entities"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.gertle_battery"
+                },
+                {
+                  "entity": "sensor.yertle_battery"
+                },
+                {
+                  "entity": "sensor.mom_button_battery"
+                },
+                {
+                  "entity": "sensor.stairway_smoke_battery"
+                },
+                {
+                  "entity": "sensor.front_door_button_battery"
+                },
+                {
+                  "entity": "sensor.food_center_button_battery"
+                },
+                {
+                  "entity": "sensor.twentyrwomom_battery_state"
+                }
+              ],
+              "title": "Battery State"
+            },
+            {
+              "type": "button",
+              "tap_action": {
+                "action": "call-service",
+                "service": "python_script.battery_clear",
+                "service_data": {},
+                "target": {}
+              },
+              "name": "Clear Battery Low",
+              "icon": "mdi:home-battery-outline"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "binary_sensor.chaloupkaabode_weather_battery_7",
+                  "name": "Battery 7"
+                },
+                {
+                  "entity": "binary_sensor.chaloupkaabode_weather_battery_8",
+                  "name": "Battery 8"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_soil_battery_2",
+                  "name": "Soil Battery 2"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_soil_battery_3",
+                  "name": "Soil Battery 3"
+                },
+                {
+                  "entity": "binary_sensor.chaloupkaabode_weather_wh25_battery",
+                  "name": "WH25 Battery"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_wh57_battery",
+                  "name": "WH57 Battery"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_wh90_battery",
+                  "name": "WH90 Battery"
+                },
+                {
+                  "entity": "sensor.gw2000b_v2_2_4_wh90_capacitor",
+                  "name": "WH90 Capacitor"
+                }
+              ],
+              "title": "ChaloupkaAbode Weather"
+            }
+          ],
+          "icon": "mdi:battery-alert",
+          "id": "batteries",
+          "path": "batteries",
+          "title": "Batteries"
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "entity": "sensor.sun_state",
+              "hours_to_show": 36,
+              "type": "sensor"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "button.ez_restart_button_tasmota"
+                },
+                {
+                  "entity": "button.ez_update_button_tasmota"
+                },
+                {
+                  "entity": "button.tasmota_firsts"
+                },
+                {
+                  "entity": "script.tasmota_ez_button_for_update_and_restart_all_2022_01_07a"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Server Room",
+              "type": "entities"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "automation.in_christmas"
+                },
+                {
+                  "entity": "automation.dust_collector_button_turn_on"
+                },
+                {
+                  "entity": "automation.bathroom_is_overheated"
+                },
+                {
+                  "entity": "automation.bathroom_door_is_open"
+                },
+                {
+                  "entity": "automation.you_ve_got_mail"
+                },
+                {
+                  "entity": "automation.side_doorbell_ding"
+                },
+                {
+                  "entity": "automation.back_doorbell_ding"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Automation",
+              "type": "entities"
+            },
+            {
+              "square": false,
+              "type": "grid",
+              "cards": [
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.aut2b25d3af_e1ba_4e83_beee_3e289f73807comation_count",
+                  "name": "Automat",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.binary_sensor_count",
+                  "name": "BinarySens",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.camera_count",
+                  "name": "Cameras",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.entities_count",
+                  "name": "Entitys",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.group_count",
+                  "name": "Groups",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.lights_count",
+                  "name": "Lights",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.media_player_count",
+                  "name": "MediaPlay",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.script_count",
+                  "name": "Scripts",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.switch_count",
+                  "name": "Switches",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.button_count",
+                  "name": "Buttons",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.inputs_count",
+                  "name": "Helpers",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "hours_to_show": 24,
+                  "graph": "none",
+                  "type": "sensor",
+                  "entity": "sensor.sensor_count",
+                  "name": "Sensors",
+                  "icon": "mdi:check-bold",
+                  "detail": 1
+                },
+                {
+                  "type": "entity",
+                  "entity": "sensor.lines_of_yaml"
+                },
+                {
+                  "type": "entity",
+                  "entity": "sensor.zones_count",
+                  "name": "Zones",
+                  "state_color": false,
+                  "icon": "mdi:check"
+                },
+                {
+                  "type": "entity",
+                  "entity": "sensor.template_count_2",
+                  "name": "Templates",
+                  "icon": "mdi:code-braces"
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "tap_action": {
+                "action": "call-service",
+                "service": "script.page_drzzs",
+                "service_data": {},
+                "target": {}
+              },
+              "entity": "switch.b2_2",
+              "name": "Page DrZzs JIM ONLY",
+              "icon": "mdi:youtube",
+              "icon_height": "40px"
+            },
+            {
+              "entities": [
+                {
+                  "entity": "input_select.doc_messages"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Doc Alert",
+              "type": "entities"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "switch.server_strip_strip_server_strip_1"
+                },
+                {
+                  "entity": "switch.server_strip_strip_server_strip_2"
+                },
+                {
+                  "entity": "switch.server_strip_strip_server_strip_3"
+                },
+                {
+                  "entity": "switch.server_strip_strip_server_strip_4"
+                },
+                {
+                  "entity": "switch.server_strip_usb_server_strip_usb"
+                }
+              ],
+              "title": "Server Strip Strip"
+            }
+          ],
+          "icon": "mdi:brain",
+          "id": "system",
+          "path": "system",
+          "title": "System"
+        },
+        {
+          "title": "YouTube",
+          "path": "YouTube",
+          "icon": "mdi:youtube",
+          "badges": [],
+          "cards": [
+            {
+              "entities": [
+                {
+                  "entity": "light.outside_back_porch_light_back_porch_light_light"
+                },
+                {
+                  "entity": "light.outside_back_porch_light_back_porch_light_light"
+                },
+                {
+                  "entity": "light.garage_garage_top_garage_top_light"
+                },
+                {
+                  "entity": "light.outside_garage_side_garage_side_light",
+                  "secondary_info": "last_changed"
+                },
+                {
+                  "entity": "script.outside_lights_on"
+                },
+                {
+                  "entity": "script.outside_lights_off"
+                },
+                {
+                  "entity": "binary_sensor.back_door_motion"
+                },
+                {
+                  "entity": "switch.g_door_g_door_outside_pir",
+                  "secondary_info": "last_changed"
+                },
+                {
+                  "entity": "binary_sensor.back_door_motion"
+                },
+                {
+                  "entity": "binary_sensor.front_door_motion"
+                },
+                {
+                  "entity": "binary_sensor.front_door_motion"
+                },
+                {
+                  "entity": "script.chill_time"
+                },
+                {
+                  "entity": "script.party_time"
+                },
+                {
+                  "entity": "binary_sensor.dark_outside"
+                }
+              ],
+              "show_header_toggle": true,
+              "title": "Outside",
+              "type": "entities"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.furnace_oil_firebox_temperature",
+                  "name": "Furnace Oil Firebox Temperature"
+                },
+                {
+                  "entity": "sensor.furnace_oil_top_humidity",
+                  "name": "Furnace Oil Top Humidity"
+                },
+                {
+                  "entity": "sensor.furnace_oil_top_temperature",
+                  "name": "Furnace Oil Top Temperature"
+                },
+                {
+                  "entity": "sensor.furnace_pellet_firebox_temperature",
+                  "name": "Furnace Pellet Firebox Temperature"
+                },
+                {
+                  "entity": "sensor.furnace_pellet_top_temperature",
+                  "name": "Furnace Pellet Top Temperature"
+                },
+                {
+                  "entity": "sensor.furnace_register_temperature",
+                  "name": "Furnace Register Temperature"
+                },
+                {
+                  "entity": "sensor.furnace_return_humidity",
+                  "name": "Furnace Return Humidity"
+                },
+                {
+                  "entity": "sensor.furnace_return_temperature",
+                  "name": "Furnace Return Temperature"
+                }
+              ],
+              "title": "ThermoPI Furnace"
+            }
+          ]
+        },
+        {
+          "subview": true,
+          "title": "Tarantula",
+          "path": "tarantula",
+          "icon": "mdi:spider",
+          "badges": [],
+          "cards": [
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.tarantulapro_approximate_completion_time",
+                  "name": "Approximate Completion Time"
+                },
+                {
+                  "entity": "sensor.tarantulapro_approximate_total_print_time",
+                  "name": "Approximate Total Print Time"
+                },
+                {
+                  "entity": "sensor.tarantulapro_bed_target",
+                  "name": "Bed Target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_bed_temperature",
+                  "name": "Bed Temperature"
+                },
+                {
+                  "entity": "binary_sensor.tarantulapro_connected",
+                  "name": "Connected"
+                },
+                {
+                  "entity": "sensor.tarantulapro_current_z",
+                  "name": "Current Z"
+                },
+                {
+                  "entity": "sensor.tarantulapro_last_event",
+                  "name": "Last Event"
+                },
+                {
+                  "entity": "sensor.tarantulapro_print_file",
+                  "name": "Print File"
+                },
+                {
+                  "entity": "sensor.tarantulapro_print_progress",
+                  "name": "Print Progress"
+                },
+                {
+                  "entity": "sensor.tarantulapro_print_status",
+                  "name": "Print Status"
+                },
+                {
+                  "entity": "sensor.tarantulapro_print_time",
+                  "name": "Print Time"
+                },
+                {
+                  "entity": "sensor.tarantulapro_print_time_left",
+                  "name": "Print Time Left"
+                },
+                {
+                  "entity": "binary_sensor.tarantulapro_printing",
+                  "name": "Printing"
+                },
+                {
+                  "entity": "sensor.tarantulapro_soc_temperature",
+                  "name": "SoC Temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_target",
+                  "name": "Tool 0 Target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_temperature",
+                  "name": "Tool 0 Temperature"
+                }
+              ],
+              "title": "TarantulaPro"
+            },
+            {
+              "show_name": true,
+              "show_icon": true,
+              "entity": "switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay",
+              "hold_action": {
+                "action": "call-service",
+                "service": "button.press",
+                "target": {
+                  "entity_id": [
+                    "button.tarantulapro_safe_shutdown"
+                  ]
+                },
+                "data": {}
+              },
+              "icon": "mdi:printer-3d",
+              "name": "Turn Tarantula ON",
+              "tap_action": {
+                "action": "call-service",
+                "service": "switch.turn_on",
+                "target": {
+                  "entity_id": "switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay"
+                },
+                "data": {}
+              },
+              "type": "button",
+              "icon_height": "90px"
+            },
+            {
+              "camera_view": "live",
+              "camera_image": "camera.tarantula_pro",
+              "entities": [
+                {
+                  "entity": "sensor.tarantulapro_print_time_left"
+                },
+                {
+                  "entity": "sensor.tarantula_print_file_short"
+                }
+              ],
+              "entity": "script.show_tarantula_home_hub_video",
+              "tap_action": {
+                "action": "toggle"
+              },
+              "title": "Tarantula",
+              "type": "picture-glance",
+              "image": "!secret Tarantula_Snapshot"
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/3d"
+                  },
+                  "theme": "Dark Turqoise",
+                  "icon": "mdi:backburger",
+                  "name": "Back"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/tarantula"
+                  },
+                  "name": "Tarantula Tank",
+                  "icon": "mdi:spider",
+                  "theme": "Dark Green"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/bat"
+                  },
+                  "name": "Bat Cloud",
+                  "icon": "mdi:bat",
+                  "theme": "Dark Orange"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/cobra"
+                  },
+                  "name": "Cobra Cluster",
+                  "icon": "mdi:snake",
+                  "theme": "Dark Pink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "badges": [],
+          "cards": [
+            {
+              "entities": [
+                {
+                  "entity": "fan.jens_mist"
+                },
+                {
+                  "entity": "switch.jens_neb_speed_control"
+                },
+                {
+                  "entity": "sensor.jens_mist_speed"
+                },
+                {
+                  "entity": "fan.jens_mist",
+                  "isTwoSpeedFan": true,
+                  "reverseButtons": true,
+                  "customTheme": true,
+                  "isOffColor": "#2E252F",
+                  "isOnHiColor": "#ff8500",
+                  "isOnLowColor": "#ff6500",
+                  "buttonInactiveColor": "#050505",
+                  "customSetpoints": true,
+                  "lowPercentage": 50,
+                  "hiPercentage": 100,
+                  "name": "Jens Mist speed",
+                  "type": "custom:fan-percent-button-row"
+                },
+                {
+                  "entity": "light.jensneb_light_mode",
+                  "customOnText": "lock",
+                  "customOffText": "cycle",
+                  "isOnColor": "#ff6500",
+                  "isOffColor": "#050505",
+                  "name": "NightLite Mode",
+                  "type": "custom:toggle-control-button-row",
+                  "customTheme": true
+                },
+                {
+                  "entity": "light.jens_night_light"
+                },
+                {
+                  "entity": "binary_sensor.aromatherapy_water"
+                }
+              ],
+              "show_header_toggle": false,
+              "title": "Jens Nebulizer",
+              "type": "entities"
+            },
+            {
+              "show_name": true,
+              "show_icon": true,
+              "type": "button",
+              "tap_action": {
+                "action": "call-service",
+                "service": "input_boolean.turn_on",
+                "service_data": {},
+                "target": {
+                  "entity_id": "input_boolean.mist_button"
+                }
+              },
+              "entity": "input_boolean.mist_button",
+              "name": "More Mist!",
+              "hold_action": {
+                "action": "call-service",
+                "service": "input_boolean.turn_off",
+                "service_data": {},
+                "target": {
+                  "entity_id": "input_boolean.mist_button"
+                }
+              },
+              "icon_height": "50px"
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "script.tts_stop",
+                    "target": {},
+                    "data": {}
+                  },
+                  "entity": "script.tts_stop",
+                  "icon_height": "30px"
+                }
+              ]
+            }
+          ],
+          "icon": "mdi:alpha-j-box",
+          "id": "jennys_room",
+          "path": "jennys_room",
+          "title": "Jens Room"
+        },
+        {
+          "type": "masonry",
+          "path": "bat",
+          "icon": "mdi:bat",
+          "subview": true,
+          "cards": [
+            {
+              "type": "grid",
+              "square": false,
+              "columns": 1,
+              "cards": [
+                {
+                  "type": "entities",
+                  "entities": [
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_active_tray",
+                      "name": "Active tray"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_aux_fan_speed",
+                      "name": "Aux fan speed"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_bed_target_temperature",
+                      "name": "Bed target temperature"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_bed_temperature",
+                      "name": "Bed temperature"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_chamber_fan_speed",
+                      "name": "Chamber fan speed"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_cooling_fan_speed",
+                      "name": "Cooling fan speed"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_current_layer",
+                      "name": "Current layer"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_current_stage",
+                      "name": "Current stage"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_end_time",
+                      "name": "End time"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_gcode_filename",
+                      "name": "Gcode filename"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_heatbreak_fan_speed",
+                      "name": "Heatbreak fan speed"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_size",
+                      "name": "Nozzle size"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_target_temperature",
+                      "name": "Nozzle target temperature"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_temperature",
+                      "name": "Nozzle temperature"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_nozzle_type",
+                      "name": "Nozzle type"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_print_bed_type",
+                      "name": "Print bed type"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_print_length",
+                      "name": "Print length"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_print_progress",
+                      "name": "Print progress"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_print_status",
+                      "name": "Print status"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_print_type",
+                      "name": "Print type"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_print_weight",
+                      "name": "Print weight"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_printable_objects",
+                      "name": "Printable objects"
+                    },
+                    {
+                      "entity": "binary_sensor.p1s_01p00c4c2100641_recording_timelapse",
+                      "name": "Recording timelapse"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_remaining_time",
+                      "name": "Remaining time"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_skipped_objects",
+                      "name": "Skipped objects"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_speed_profile",
+                      "name": "Speed profile"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_start_time",
+                      "name": "Start time"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_task_name",
+                      "name": "Task name"
+                    },
+                    {
+                      "entity": "sensor.p1s_01p00c4c2100641_total_layer_count",
+                      "name": "Total layer count"
+                    }
+                  ],
+                  "title": "P1S_01P00C4C2100641"
+                },
+                {
+                  "type": "picture",
+                  "image_entity": "image.p1s_01p00c4c2100641_pick_image"
+                }
+              ]
+            },
+            {
+              "show_name": true,
+              "show_icon": true,
+              "type": "button",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "switch.turn_on",
+                "target": {
+                  "entity_id": "switch.bambino_switch"
+                },
+                "data": {}
+              },
+              "entity": "switch.bambino_switch",
+              "icon": "mdi:bat",
+              "name": "Bambino Cloud Release",
+              "show_state": false,
+              "icon_height": "60px",
+              "hold_action": {
+                "action": "perform-action",
+                "perform_action": "",
+                "target": {}
+              },
+              "theme": "Dark Green"
+            },
+            {
+              "show_name": true,
+              "show_icon": true,
+              "type": "button",
+              "tap_action": {
+                "action": "toggle"
+              },
+              "entity": "input_button.bambino",
+              "icon_height": "60px",
+              "name": "Bambino Cloud Caged",
+              "icon": "mdi:bat",
+              "theme": "Dark Orange"
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/3d"
+                  },
+                  "theme": "Dark Turqoise",
+                  "icon": "mdi:backburger",
+                  "name": "Back"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/tarantula"
+                  },
+                  "name": "Tarantula Tank",
+                  "icon": "mdi:spider",
+                  "theme": "Dark Green"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/bat"
+                  },
+                  "name": "Bat Cloud",
+                  "icon": "mdi:bat",
+                  "theme": "Dark Orange"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/cobra"
+                  },
+                  "name": "Cobra Cluster",
+                  "icon": "mdi:snake",
+                  "theme": "Dark Pink"
+                }
+              ]
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "update.p1s_01p00c4c2100641_firmware_update",
+                  "name": "Firmware update"
+                },
+                {
+                  "entity": "button.p1s_01p00c4c2100641_force_refresh_data",
+                  "name": "Force refresh data"
+                },
+                {
+                  "entity": "binary_sensor.p1s_01p00c4c2100641_hms_errors",
+                  "name": "HMS errors"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_ip_address",
+                  "name": "IP address"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_mqtt_connection_mode",
+                  "name": "MQTT connection mode"
+                },
+                {
+                  "entity": "binary_sensor.p1s_01p00c4c2100641_online",
+                  "name": "Online"
+                },
+                {
+                  "entity": "binary_sensor.p1s_01p00c4c2100641_print_error",
+                  "name": "Print error"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_total_usage",
+                  "name": "Total usage"
+                },
+                {
+                  "entity": "sensor.p1s_01p00c4c2100641_wi_fi_signal",
+                  "name": "Wi-Fi signal"
+                }
+              ],
+              "title": "P1S_01P00C4C2100641"
+            },
+            {
+              "type": "grid",
+              "square": false,
+              "columns": 1,
+              "cards": [
+                {
+                  "show_state": true,
+                  "show_name": true,
+                  "camera_view": "auto",
+                  "type": "picture-entity",
+                  "entity": "camera.p1s_01p00c4c2100641_camera"
+                },
+                {
+                  "type": "picture",
+                  "image_entity": "image.p1s_01p00c4c2100641_cover_image"
+                }
+              ]
+            }
+          ],
+          "background": {
+            "opacity": 100,
+            "alignment": "center",
+            "size": "cover",
+            "repeat": "repeat",
+            "attachment": "fixed",
+            "image": "/api/image/serve/2f2d4a56e8c7ade95ee79f3dc35ec7b8/original"
+          },
+          "title": "bat",
+          "theme": "Fluent Orange"
+        },
+        {
+          "icon": "mdi:remote-off",
+          "title": "Remote-PG2",
+          "path": "remote-pg2",
+          "subview": true,
+          "badges": [],
+          "cards": []
+        },
+        {
+          "type": "sections",
+          "title": "Cobra",
+          "path": "cobra",
+          "icon": "mdi:snake",
+          "show_icon_and_title": true,
+          "subview": true,
+          "dense_section_placement": true,
+          "background": {
+            "opacity": 33,
+            "alignment": "center",
+            "size": "cover",
+            "repeat": "no-repeat",
+            "attachment": "fixed",
+            "image": {
+              "media_content_id": "media-source://image_upload/1a643f1586ade33023f50594105b8581",
+              "media_content_type": "image/jpeg",
+              "metadata": {
+                "title": "ad5x.jpeg",
+                "thumbnail": "/api/image/serve/1a643f1586ade33023f50594105b8581/256x256",
+                "media_class": "image",
+                "navigateIds": [
+                  {},
+                  {
+                    "media_content_type": "app",
+                    "media_content_id": "media-source://image_upload"
+                  }
+                ]
+              }
+            }
+          },
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "horizontal-stack",
+                  "cards": [
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/3d"
+                      },
+                      "theme": "Dark Turqoise",
+                      "icon": "mdi:backburger",
+                      "name": "Back"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/tarantula"
+                      },
+                      "name": "Tarantula Tank",
+                      "icon": "mdi:spider",
+                      "theme": "Dark Green"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/bat"
+                      },
+                      "name": "Bat Cloud",
+                      "icon": "mdi:bat",
+                      "theme": "Dark Orange"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/cobra"
+                      },
+                      "name": "Cobra Cluster",
+                      "icon": "mdi:snake",
+                      "theme": "Dark Pink"
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "square": false,
+                  "columns": 1,
+                  "cards": [
+                    {
+                      "show_state": true,
+                      "show_name": true,
+                      "camera_view": "auto",
+                      "fit_mode": "cover",
+                      "type": "picture-entity",
+                      "entity": "camera.cobra_camera"
+                    },
+                    {
+                      "type": "picture",
+                      "image_entity": "image.cobra_current_file_thumbnail"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Cobra",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/config/devices/device/970db89221574806fc0679e3306c618a"
+                  },
+                  "badges": []
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.cobra_online",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.cobra_printing",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "button.cobra_cancel_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "button.cobra_clear_status",
+                  "name": {
+                    "type": "entity"
+                  },
+                  "vertical": false,
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.cobra_led",
+                  "name": {
+                    "type": "entity"
+                  },
+                  "vertical": false,
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "button.cobra_pause_print",
+                  "name": {
+                    "type": "entity"
+                  },
+                  "vertical": false,
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "button.cobra_resume_print",
+                  "name": {
+                    "type": "entity"
+                  },
+                  "vertical": false,
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "camera.cobra_camera",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_bed_temperature",
+                  "name": {
+                    "type": "entity"
+                  },
+                  "features": [
+                    {
+                      "type": "trend-graph"
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_nozzle_temperature",
+                  "name": {
+                    "type": "entity"
+                  },
+                  "features": [
+                    {
+                      "type": "trend-graph"
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_bed_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_nozzle_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.cobra_error",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.cobra_paused",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_current_file",
+                  "name": "",
+                  "show_entity_picture": false,
+                  "hide_state": false,
+                  "state_content": "state",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "image.cobra_current_file_thumbnail",
+                  "name": "",
+                  "show_entity_picture": true,
+                  "hide_state": true,
+                  "vertical": true,
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "rows": "auto"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_active_material_station_slot",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_cooling_fan_speed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_current_layer",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_machine_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_elapsed_time",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.cobra_camera",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_filament_length",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_filament_weight",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "image.cobra_material_station_slot_1",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "image.cobra_material_station_slot_2",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "image.cobra_material_station_slot_3",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "image.cobra_material_station_slot_4",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_nozzle_size",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_print_completion_time",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_print_progress",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_print_speed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_remaining_time",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_total_layers",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_z_axis_offset",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_filament_type",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_lifetime_runtime",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.cobra_lifetime_filament_usage",
+                  "name": {
+                    "type": "entity"
+                  }
+                }
+              ]
+            }
+          ],
+          "header": {
+            "card": {
+              "type": "markdown",
+              "content": "# Cobra Cluster",
+              "text_only": true
+            }
+          },
+          "cards": [],
+          "max_columns": 2
+        },
+        {
+          "type": "panel",
+          "path": "connections",
+          "title": "Connections",
+          "cards": [
+            {
+              "type": "custom:connection-map-card"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

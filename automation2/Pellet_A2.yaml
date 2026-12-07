@@ -1,4 +1,15 @@
 ---
+- id: 2124a51e-8a64-44b2-8e7f-d2e7737ad8b9
+  alias: Reboot Thermopi
+  description: using the button to restart the Thermopi
+  triggers:
+    - trigger: state
+      entity_id: input_button.restart_thermopi
+      id: Button Pressed
+  actions:
+    - sequence:
+        - action: script.thermopi_restart
+
 - id: 3b0e3b88-678d-4bfc-95bb-42ca806987a1
   alias: Pellet Stove Limiter
   description: Stop feeding pellets when the stove is above 500 F
@@ -65,6 +76,59 @@
           data:
             control: release_force
   mode: single
+
+- id: c4c8830e-8584-4c44-950c-f00dd51bba1a
+  alias: Oil Heat Thermostat
+  description: >-
+    Oil heat is enabled when the room is at least heat_on_offset degrees below
+    the thermostat setpoint, and disabled as it rises to within heat_off_offset
+    degrees. heat_on_offset must be greater than heat_off_offset to maintain
+    the threshold gap. If the room sensor is unavailable, its current
+    temperature falls back to the climate's current_temperature attribute,
+    then to 72 if that is also unavailable. The default action is oil_heat_on, so
+    temperatures in the threshold gap command heat on. The target setpoint
+    falls back to 72 if unavailable. If this automation
+    stops working, the relay is normally closed and the thermostat controls
+    oil heat directly at its set temperature.
+  variables:
+    heat_on_offset: 4
+    heat_off_offset: 3.5
+    current_temperature: "{{ states('sensor.lr_average_temp') | float(state_attr('climate.living_room_2', 'current_temperature') | float(72)) }}"
+    target_temperature: "{{ state_attr('climate.living_room_2', 'temperature') | float(72) }}"
+  triggers:
+    - trigger: state
+      entity_id: sensor.lr_average_temp
+      id: Temperature Change
+    - trigger: homeassistant
+      event: start
+      id: HA Start
+  conditions: []
+  actions:
+    - choose:
+        - conditions:
+            - &oil_heat_temperatures_valid
+              condition: template
+              value_template: >-
+                {{ is_number(current_temperature)
+                  and is_number(target_temperature) }}
+            - condition: template
+              value_template: >-
+                {{ (current_temperature | float(72))
+                  <= ((target_temperature | float(72)) - heat_on_offset) }}
+          sequence:
+            - action: script.oil_heat_on
+        - conditions:
+            - *oil_heat_temperatures_valid
+            - condition: template
+              value_template: >-
+                {{ (current_temperature | float(72))
+                    > ((target_temperature | float(72)) - heat_off_offset) }}
+          sequence:
+            - action: script.oil_heat_off
+      default:
+        - action: script.oil_heat_on
+  mode: single
+
 - id: b202be53-70b2-40c5-b0b8-ef00b5f51a5a
   alias: Fire Break
   description: Shut off the pellets if the timer is going.

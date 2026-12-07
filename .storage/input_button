@@ -33,6 +33,11 @@
         "id": "bambino_safe",
         "name": "Bambino Safe",
         "icon": "mdi:printer-3d-off"
+      },
+      {
+        "id": "restart_thermopi",
+        "name": "Restart ThermoPI",
+        "icon": "mdi:fire-circle"
       }
     ]
   }

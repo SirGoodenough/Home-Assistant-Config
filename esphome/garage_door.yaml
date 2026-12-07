@@ -5,10 +5,17 @@ substitutions:
   IP: !secret garage_door_IP
   friendly_name: G Door
   update_interval: 207s
+  room_temperature_source: raw_temperature
+  room_temperature_name: "${friendly_name} Temperature"
+  room_temperature_id: temperature
+  room_temperature_min: "-25.0"
+  room_temperature_max: "120.0"
+  room_temperature_max_change: "7.0"
   model: Sonoff SV
 
 packages:
   device_base: !include packages/sg_8266_base.yaml
+  room_temperature_filter: !include packages/room_temperature_filter.yaml
 
 esphome:
   areas:
@@ -115,8 +122,8 @@ sensor:
       id: humidity
       state_class: measurement
     temperature:
-      name: "${friendly_name} Temperature"
-      id: temperature
+      id: raw_temperature
+      internal: true
       state_class: measurement
     update_interval: ${update_interval}
 
