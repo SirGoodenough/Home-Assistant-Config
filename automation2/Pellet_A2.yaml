@@ -83,22 +83,37 @@
     Oil heat is enabled when the room is at least heat_on_offset degrees below
     the thermostat setpoint, and disabled as it rises to within heat_off_offset
     degrees. heat_on_offset must be greater than heat_off_offset to maintain
-    the threshold gap. If the room sensor is unavailable, its current
+    the threshold gap. The offsets use their matching input_number helpers,
+    defaulting to 4 and 3.5 if unavailable. If the room sensor is unavailable, its current
     temperature falls back to the climate's current_temperature attribute,
     then to 72 if that is also unavailable. The default action is oil_heat_on, so
     temperatures in the threshold gap command heat on. The target setpoint
     falls back to 72 if unavailable. If this automation
     stops working, the relay is normally closed and the thermostat controls
     oil heat directly at its set temperature.
+
+    ⚠️ **If an entity used by these variables is changed, update its matching
+    trigger entity as well; the variables do not automatically configure
+    the triggers.**  ⚠️
+
   variables:
-    heat_on_offset: 4
-    heat_off_offset: 3.5
+    heat_on_offset: "{{ states('input_number.heat_on_offset') | float(4) }}"
+    heat_off_offset: "{{ states('input_number.heat_off_offset') | float(3.5) }}"
     current_temperature: "{{ states('sensor.lr_average_temp') | float(state_attr('climate.living_room_2', 'current_temperature') | float(72)) }}"
     target_temperature: "{{ state_attr('climate.living_room_2', 'temperature') | float(72) }}"
   triggers:
     - trigger: state
       entity_id: sensor.lr_average_temp
       id: Temperature Change
+    - trigger: state
+      entity_id: climate.living_room_2
+      attribute: temperature
+      id: Target Temperature Change
+    - trigger: state
+      entity_id:
+        - input_number.heat_on_offset
+        - input_number.heat_off_offset
+      id: Offset Change
     - trigger: homeassistant
       event: start
       id: HA Start

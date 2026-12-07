@@ -118,6 +118,28 @@
         "mode": "box",
         "unit_of_measurement": "min",
         "step": 1.0
+      },
+      {
+        "id": "heat_on_offset",
+        "min": 0.0,
+        "max": 50.0,
+        "name": "heat on offset",
+        "icon": "mdi:temperature-fahrenheit",
+        "mode": "box",
+        "device_class": "temperature_delta",
+        "unit_of_measurement": "°F",
+        "step": 0.1
+      },
+      {
+        "id": "heat_off_offset",
+        "min": 0.0,
+        "max": 100.0,
+        "name": "heat off offset",
+        "icon": "mdi:temperature-fahrenheit",
+        "mode": "box",
+        "device_class": "temperature_delta",
+        "unit_of_measurement": "°F",
+        "step": 0.1
       }
     ]
   }
