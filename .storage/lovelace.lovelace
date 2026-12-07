@@ -1402,6 +1402,12 @@
                 },
                 {
                   "entity": "binary_sensor.thermopi_furnace_oil_heat_disable"
+                },
+                {
+                  "entity": "input_number.heat_on_offset"
+                },
+                {
+                  "entity": "input_number.heat_off_offset"
                 }
               ],
               "title": "Pellet Fire Control"
@@ -1440,11 +1446,13 @@
             },
             {
               "graph": "line",
-              "entity": "sensor.rf_bridge_2_rf_bridge_2_temperature",
+              "entity": "sensor.lr_average_temp",
               "type": "sensor",
               "detail": 2,
               "icon": "mdi:seat",
-              "name": "Living Room"
+              "name": "Living Room",
+              "color": "amber",
+              "hours_to_show": 36
             },
             {
               "hours_to_show": 24,
