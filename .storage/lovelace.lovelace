@@ -1403,6 +1403,7 @@
                   "entity": "sensor.thermopi_furnace_fan_speed",
                   "name": "Fan Speed",
                   "style": "value",
+                  "icon": "mdi:fan",
                   "row": 3
                 }
               ]

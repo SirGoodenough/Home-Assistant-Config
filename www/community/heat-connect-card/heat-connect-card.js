@@ -1,7 +1,7 @@
 // Furnace status lamps.
 // connect: on is connected (red), off is disconnected (green), otherwise lime.
 // yesno: on/yes is green, off/no is red, otherwise yellow.
-// value: show the sensor state, such as high or low. The lamp stays yellow.
+// value: show the sensor state, such as high or low, with an icon instead of a lamp.
 const HEAT_CONNECT_RED = "#e53935";
 const HEAT_CONNECT_GREEN = "#43a047";
 const HEAT_CONNECT_LIME = "#c6ff00";
@@ -69,6 +69,13 @@ class HeatConnectCard extends HTMLElement {
             border-radius: 50%;
             background: var(--lamp);
             box-shadow: 0 0 8px var(--lamp);
+            flex: 0 0 auto;
+          }
+          .mark {
+            --mdc-icon-size: 22px;
+            width: 22px;
+            height: 22px;
+            color: var(--primary-text-color);
             flex: 0 0 auto;
           }
           .name {
@@ -143,6 +150,7 @@ class HeatConnectCard extends HTMLElement {
         name: row.name || "",
         style: row.style || "connect",
         row: row.row || 1,
+        icon: row.icon || "",
       };
     });
   }
@@ -151,7 +159,7 @@ class HeatConnectCard extends HTMLElement {
     const value = String(state || "").toLowerCase();
     if (style === "value") {
       return {
-        color: HEAT_CONNECT_YELLOW,
+        color: "",
         word: state || "unknown",
         showState: true,
       };
@@ -225,9 +233,16 @@ class HeatConnectCard extends HTMLElement {
         );
       });
 
-      const dot = document.createElement("span");
-      dot.className = "lamp";
-      dot.setAttribute("aria-hidden", "true");
+      const dot = row.icon
+        ? document.createElement("ha-icon")
+        : document.createElement("span");
+      if (row.icon) {
+        dot.className = "mark";
+        dot.setAttribute("icon", row.icon);
+      } else {
+        dot.className = "lamp";
+        dot.setAttribute("aria-hidden", "true");
+      }
 
       const label = document.createElement("span");
       label.className = "name";
