@@ -1455,38 +1455,6 @@
               "title": "Pellet Fire Control"
             },
             {
-              "hours_to_show": 24,
-              "graph": "line",
-              "entity": "sensor.furnace_pellet_firebox_temperature",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:fireplace"
-            },
-            {
-              "hours_to_show": 24,
-              "graph": "line",
-              "entity": "sensor.furnace_pellet_top_temperature",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:fire"
-            },
-            {
-              "hours_to_show": 24,
-              "graph": "line",
-              "entity": "sensor.furnace_oil_firebox_temperature",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:temperature-fahrenheit"
-            },
-            {
-              "hours_to_show": 24,
-              "graph": "line",
-              "entity": "sensor.furnace_oil_top_temperature",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:temperature-fahrenheit"
-            },
-            {
               "graph": "line",
               "entity": "sensor.lr_average_temp",
               "type": "sensor",
@@ -1499,7 +1467,39 @@
             {
               "hours_to_show": 24,
               "graph": "line",
+              "entity": "sensor.furnace_pellet_firebox_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:fireplace"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_oil_firebox_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:temperature-fahrenheit"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
               "entity": "sensor.furnace_return_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:temperature-fahrenheit"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_pellet_top_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:fire"
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_oil_top_temperature",
               "type": "sensor",
               "detail": 2,
               "icon": "mdi:temperature-fahrenheit"
@@ -1520,19 +1520,11 @@
               "name": "Living Room Thermostat"
             },
             {
-              "type": "sensor",
-              "entity": "sensor.brthermostat",
-              "graph": "line",
-              "detail": 2,
-              "name": "Bedroom AC Unit"
-            },
-            {
-              "graph": "line",
               "hours_to_show": 24,
-              "entity": "sensor.food_c_food_c_temperature",
+              "graph": "line",
               "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:stove"
+              "entity": "sensor.yertle_device_temperature",
+              "detail": 1
             },
             {
               "entity": "sensor.bed_bed_temperature",
@@ -1541,6 +1533,14 @@
               "detail": 2,
               "icon": "hass:bed",
               "name": "Bedroom"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.food_c_food_c_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:stove"
             },
             {
               "graph": "line",
@@ -1568,18 +1568,18 @@
               "name": "Back Basement"
             },
             {
-              "hours_to_show": 24,
-              "graph": "line",
-              "type": "sensor",
-              "entity": "sensor.yertle_device_temperature",
-              "detail": 1
-            },
-            {
               "graph": "line",
               "type": "sensor",
               "entity": "sensor.garage_temperature",
               "detail": 2,
               "theme": "Dark Yellow"
+            },
+            {
+              "type": "sensor",
+              "entity": "sensor.brthermostat",
+              "graph": "line",
+              "detail": 2,
+              "name": "Bedroom AC Unit"
             },
             {
               "type": "entities",
