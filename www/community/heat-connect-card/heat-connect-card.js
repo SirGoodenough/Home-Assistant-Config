@@ -1,10 +1,10 @@
 // Furnace status lamps.
-// connect: on is connected (red), off is disconnected (green).
-// yesno: on/yes is green, off/no is red.
-// value: show the sensor state, such as high or low.
-// Any other state is yellow.
+// connect: on is connected (red), off is disconnected (green), otherwise lime.
+// yesno: on/yes is green, off/no is red, otherwise yellow.
+// value: show the sensor state, such as high or low. The lamp stays yellow.
 const HEAT_CONNECT_RED = "#e53935";
 const HEAT_CONNECT_GREEN = "#43a047";
+const HEAT_CONNECT_LIME = "#c6ff00";
 const HEAT_CONNECT_YELLOW = "#f9a825";
 
 class HeatConnectCard extends HTMLElement {
@@ -166,7 +166,7 @@ class HeatConnectCard extends HTMLElement {
       return { color: HEAT_CONNECT_YELLOW, word: state || "unknown", showState: false };
     }
     if (value !== "on" && value !== "off") {
-      return { color: HEAT_CONNECT_YELLOW, word: "unknown", showState: false };
+      return { color: HEAT_CONNECT_LIME, word: "unknown", showState: false };
     }
     const connected = value === this._connectedWhen;
     return {
