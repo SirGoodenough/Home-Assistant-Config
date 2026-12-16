@@ -1422,9 +1422,6 @@
                   "entity": "script.thermopi_reboot"
                 },
                 {
-                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2"
-                },
-                {
                   "entity": "timer.fire05"
                 },
                 {
@@ -1449,19 +1446,10 @@
                   "entity": "script.oil_heat_disable_script"
                 },
                 {
-                  "entity": "binary_sensor.thermopi_furnace_oil_heat_disable"
-                },
-                {
                   "entity": "input_number.heat_on_offset"
                 },
                 {
                   "entity": "input_number.heat_off_offset"
-                },
-                {
-                  "entity": "sensor.chaloupkaabode_weather_oil_offset_on"
-                },
-                {
-                  "entity": "sensor.chaloupkaabode_weather_oil_offset_off"
                 }
               ],
               "title": "Pellet Fire Control"
