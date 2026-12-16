@@ -68,6 +68,7 @@ class HeatConnectCard extends HTMLElement {
       this._rows = this._card.querySelector(".wrap");
       this.appendChild(this._card);
     }
+    this._card.header = config.title || "";
     this._render();
   }
 

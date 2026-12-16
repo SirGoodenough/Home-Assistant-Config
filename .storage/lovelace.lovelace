@@ -1362,6 +1362,7 @@
           "cards": [
             {
               "type": "custom:heat-connect-card",
+              "title": "Heating Enable",
               "connected_when": "on",
               "entities": [
                 {
