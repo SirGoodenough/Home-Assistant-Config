@@ -3820,7 +3820,7 @@
           "cards": [
             {
               "type": "custom:heat-connect-card",
-              "connected_when": "off",
+              "connected_when": "on",
               "entities": [
                 {
                   "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2",

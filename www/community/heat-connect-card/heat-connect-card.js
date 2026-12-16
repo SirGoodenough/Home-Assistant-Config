@@ -1,10 +1,9 @@
-// Indicator lamps for heat sources.
-// connected_when defaults to "off" because the ThermoPI disable sensors
-// are on while that source is held off.
+// Indicator lamps for furnace connection.
+// device_class connectivity: on is Connected, off is Disconnected.
 class HeatConnectCard extends HTMLElement {
   static getStubConfig() {
     return {
-      connected_when: "off",
+      connected_when: "on",
       entities: [
         {
           entity: "binary_sensor.thermopi_furnace_pellet_stove_disable_2",
@@ -29,7 +28,7 @@ class HeatConnectCard extends HTMLElement {
       }
     }
     this._config = config;
-    this._connectedWhen = config.connected_when === "on" ? "on" : "off";
+    this._connectedWhen = config.connected_when === "off" ? "off" : "on";
     if (!this._card) {
       this._card = document.createElement("ha-card");
       this._card.innerHTML = `
@@ -100,7 +99,7 @@ class HeatConnectCard extends HTMLElement {
     const connected = state === this._connectedWhen;
     return connected
       ? { color: "#e53935", word: "connected" }
-      : { color: "#43a047", word: "not connected" };
+      : { color: "#43a047", word: "disconnected" };
   }
 
   _render() {
