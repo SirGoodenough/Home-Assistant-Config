@@ -42,14 +42,19 @@ class HeatConnectCard extends HTMLElement {
           .wrap {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             padding: 8px 16px 16px;
+          }
+          .line {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 8px 22px;
           }
           .item {
             display: flex;
             align-items: center;
             gap: 10px;
-            width: 100%;
             background: none;
             border: 0;
             padding: 0;
@@ -71,7 +76,6 @@ class HeatConnectCard extends HTMLElement {
             line-height: 1.2;
           }
           .state {
-            margin-left: auto;
             font-size: 1.05rem;
             line-height: 1.2;
           }
@@ -138,6 +142,7 @@ class HeatConnectCard extends HTMLElement {
         entity: row.entity,
         name: row.name || "",
         style: row.style || "connect",
+        row: row.row || 1,
       };
     });
   }
@@ -177,7 +182,24 @@ class HeatConnectCard extends HTMLElement {
     }
     const hass = this._hass;
     this._rows.replaceChildren();
+    const lines = new Map();
     for (const row of this._rowsConfig()) {
+      if (!lines.has(row.row)) {
+        lines.set(row.row, []);
+      }
+      lines.get(row.row).push(row);
+    }
+    for (const rowNumber of [...lines.keys()].sort((a, b) => a - b)) {
+      const line = document.createElement("div");
+      line.className = "line";
+      for (const row of lines.get(rowNumber)) {
+        line.append(this._item(hass, row));
+      }
+      this._rows.append(line);
+    }
+  }
+
+  _item(hass, row) {
       const stateObj = hass && hass.states[row.entity];
       const state = stateObj ? stateObj.state : "unavailable";
       const registryName = this._registryNames && this._registryNames[row.entity];
@@ -218,8 +240,7 @@ class HeatConnectCard extends HTMLElement {
         reading.textContent = state;
         button.append(reading);
       }
-      this._rows.append(button);
-    }
+      return button;
   }
 }
 
