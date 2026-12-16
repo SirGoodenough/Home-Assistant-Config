@@ -121,7 +121,7 @@
       },
       {
         "id": "heat_on_offset",
-        "min": 0.0,
+        "min": 0.5,
         "max": 50.0,
         "name": "heat on offset",
         "icon": "mdi:temperature-fahrenheit",

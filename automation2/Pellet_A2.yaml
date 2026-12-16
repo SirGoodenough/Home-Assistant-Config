@@ -12,19 +12,24 @@
 
 - id: 3b0e3b88-678d-4bfc-95bb-42ca806987a1
   alias: Pellet Stove Limiter
-  description: Stop feeding pellets when the stove is above 500 F
+  description: >
+    Stop feeding pellets when the stove is above 600
+      control 	Pellet feed is held off. GPIO 24 goes to 1.
+      release 	Pellet feed returns to the stove. GPIO 24 goes to 0.
+      release_force 	Same pin action as release, and the program publishes
+        release so Home Assistant shows off.
   triggers:
     - trigger: numeric_state
       entity_id:
         - sensor.furnace_pellet_firebox_temperature
-      above: 500
+      above: 600
       id: Hot
     - trigger: numeric_state
       entity_id:
         - sensor.furnace_pellet_firebox_temperature
       for:
         minutes: 5
-      below: 480
+      below: 500
       id: Cold
     - trigger: homeassistant
       event: start
@@ -86,6 +91,9 @@
     the threshold gap. The offsets use their matching input_number helpers,
     defaulting to 4 and 3.5 if unavailable.
 
+    At the 0.5 minimum heat_on_offset, this automation takes no action so the
+    furnace remains under normal thermostat control.
+
     If the room sensor is unavailable, its current temperature falls back
     to the climate's current_temperature attribute, then to 72 if that is
     also unavailable. The default action is oil_heat_on, so temperatures
@@ -97,7 +105,7 @@
 
     The oil furnace is disabled whenever outdoor temperature is above
     outdoor_heat_threshold; normal thermostat control only runs below it.
-    
+
     At the threshold, or if outdoor temperature is unavailable, neither
     outdoor branch runs.
 
@@ -136,6 +144,12 @@
     - choose:
         - conditions:
             - condition: template
+              value_template: "{{ states('input_number.heat_on_offset') | float(4) <= 0.5 }}"
+          sequence:
+            - action: script.oil_heat_on
+            - stop: Heat-on offset is at its minimum; leave furnace control to the thermostat.
+        - conditions:
+            - condition: template
               value_template: >-
                 {{ (outdoor_temperature | float(outdoor_heat_threshold))
                   > outdoor_heat_threshold }}
@@ -171,6 +185,83 @@
               default:
                 - action: script.oil_heat_on
   mode: single
+
+- id: 8c2f6389-2b55-4c7f-9f31-cf4f64f6598a
+  initial_state: true
+  alias: Sync Oil Heat Offsets
+  description: Keep the oil heat offset helpers matched to their compensation sensors.
+  triggers:
+    - trigger: state
+      entity_id: sensor.chaloupkaabode_weather_oil_offset_on
+      id: Heat On Offset Change
+    - trigger: state
+      entity_id: sensor.chaloupkaabode_weather_oil_offset_off
+      id: Heat Off Offset Change
+    - trigger: time
+      at: "00:00:01"
+      id: Midnight
+  conditions: []
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: Heat On Offset Change
+            - condition: template
+              value_template: "{{ is_number(states('sensor.chaloupkaabode_weather_oil_offset_on')) }}"
+          sequence:
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.heat_on_offset
+              data:
+                value: "{{ states('sensor.chaloupkaabode_weather_oil_offset_on') }}"
+        - conditions:
+            - condition: trigger
+              id: Heat Off Offset Change
+            - condition: template
+              value_template: "{{ is_number(states('sensor.chaloupkaabode_weather_oil_offset_off')) }}"
+          sequence:
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.heat_off_offset
+              data:
+                value: "{{ states('sensor.chaloupkaabode_weather_oil_offset_off') }}"
+        - conditions:
+            - condition: trigger
+              id: Midnight
+          sequence:
+            - if:
+                - condition: template
+                  value_template: "{{ is_number(states('sensor.chaloupkaabode_weather_oil_offset_on')) }}"
+              then:
+                - action: input_number.set_value
+                  target:
+                    entity_id: input_number.heat_on_offset
+                  data:
+                    value: "{{ states('sensor.chaloupkaabode_weather_oil_offset_on') }}"
+            - if:
+                - condition: template
+                  value_template: "{{ is_number(states('sensor.chaloupkaabode_weather_oil_offset_off')) }}"
+              then:
+                - action: input_number.set_value
+                  target:
+                    entity_id: input_number.heat_off_offset
+                  data:
+                    value: "{{ states('sensor.chaloupkaabode_weather_oil_offset_off') }}"
+    - if:
+        - condition: template
+          value_template: >-
+            {{ is_number(states('input_number.heat_on_offset'))
+              and is_number(states('input_number.heat_off_offset'))
+              and (states('input_number.heat_off_offset') | float(0))
+                >= (states('input_number.heat_on_offset') | float(0)) }}
+      then:
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.heat_off_offset
+          data:
+            value: >-
+              {{ [0, (states('input_number.heat_on_offset') | float(0)) - 0.5] | max }}
+  mode: queued
 
 - id: b202be53-70b2-40c5-b0b8-ef00b5f51a5a
   alias: Fire Break

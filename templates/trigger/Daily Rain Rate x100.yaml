@@ -1,0 +1,15 @@
+- triggers:
+    - trigger: state
+      entity_id: sensor.gw2000b_v2_2_4_daily_rain_rate_piezo
+  sensor:
+    - name: "Daily Rain Rate x100"
+      unique_id: 66d0288c-89e2-4c27-a74f-5e1e617e10f3
+      state: >-
+        {% set rain_rate = states('sensor.gw2000b_v2_2_4_daily_rain_rate_piezo') %}
+        {% if is_number(rain_rate) %}
+          {{ (rain_rate | float * 100) | round(0) | int }}
+        {% else %}
+          {{ none }}
+        {% endif %}
+      availability: >-
+        {{ is_number(states('sensor.gw2000b_v2_2_4_daily_rain_rate_piezo')) }}

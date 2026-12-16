@@ -44,8 +44,18 @@
       {{ 'Printing is complete' if trigger.id == 'print_complete'
         else ('Online ' ~ trigger.to_state.state) if trigger.id == 'online'
         else ('Paused' if trigger.to_state.state == 'on' else 'UnPaused') if trigger.id == 'paused'
-        else ('Status ' ~ trigger.to_state.state ~ '% complete.') if trigger.id == 'progress'
+        else ('Status ' ~ (trigger.to_state.state | float(0) | round(0) | int) ~ '% complete.') if trigger.id == 'progress'
         else ('Error Detected: ' ~ trigger.to_state.state ~ '.') }}
+    remaining_time_text: >-
+      {% set remaining_seconds = states('sensor.cobra_remaining_time') %}
+      {% if is_number(remaining_seconds) %}
+        {% set total_minutes = ((remaining_seconds | float(0) / 60) | round(0, 'floor') | int) %}
+        {% set hours = (total_minutes // 60) | int %}
+        {% set minutes = (total_minutes % 60) | int %}
+        {{ hours ~ ' h ' ~ minutes ~ ' m' }}
+      {% else %}
+        unavailable
+      {% endif %}
   actions:
     - action: camera.snapshot
       target:
@@ -53,19 +63,31 @@
       data:
         filename: /media/discord/cobra_camera.jpg
       continue_on_error: true
-    - action: image.snapshot
-      target:
-        entity_id: image.cobra_current_file_thumbnail
-      data:
-        filename: /media/discord/cobra_current_file_thumbnail.jpg
-      continue_on_error: true
-    - action: notify.cobra_status
-      data:
-        message: "{{ message }}"
-        data:
-          images:
-            - /media/discord/cobra_camera.jpg
-            - /media/discord/cobra_current_file_thumbnail.jpg
+    - if:
+        - condition: template
+          value_template: "{{ trigger.id == 'progress' and (trigger.to_state.state | float(0)) in [11, 98] }}"
+      then:
+        - action: image.snapshot
+          target:
+            entity_id: image.cobra_current_file_thumbnail
+          data:
+            filename: /media/discord/cobra_current_file_thumbnail.jpg
+          continue_on_error: true
+        - action: notify.cobra_status
+          data:
+            message: "{{ message }} Remaining time: {{ remaining_time_text }}."
+            data:
+              images:
+                - /media/discord/cobra_camera.jpg
+                - /media/discord/cobra_current_file_thumbnail.jpg
+      else:
+        - action: notify.cobra_status
+          data:
+            message: "{{ message ~ (' Remaining time: ' ~ remaining_time_text ~ '.' if trigger.id == 'progress' else '') }}"
+            data:
+              images:
+                - /media/discord/cobra_camera.jpg
+
 - id: 565c235f-bfe5-456c-9cf2-50cfdcd2a5ee
   alias: BAT Status Discord Notification
   description: Notify Discord about P1S status and include current images
@@ -107,9 +129,19 @@
   variables:
     message: >-
       {{ 'Printing is complete' if trigger.id == 'print_complete'
-        else ('Print progress: ' ~ trigger.to_state.state ~ '% complete.') if trigger.id == 'progress'
+        else ('Print progress: ' ~ (trigger.to_state.state | float(0) | round(0) | int) ~ '% complete.') if trigger.id == 'progress'
         else ('Current stage: ' ~ trigger.to_state.state) if trigger.id == 'current_stage'
         else ('Print error detected during ' ~ states('sensor.p1s_01p00c4c2100641_current_stage') ~ '.') }}
+    remaining_time_text: >-
+      {% set remaining_minutes = states('sensor.p1s_01p00c4c2100641_remaining_time') %}
+      {% if is_number(remaining_minutes) %}
+        {% set total_minutes = (remaining_minutes | float(0) | round(0, 'floor') | int) %}
+        {% set hours = (total_minutes // 60) | int %}
+        {% set minutes = (total_minutes % 60) | int %}
+        {{ hours ~ ' h ' ~ minutes ~ ' m' }}
+      {% else %}
+        unavailable
+      {% endif %}
   actions:
     - action: camera.snapshot
       target:
@@ -117,16 +149,118 @@
       data:
         filename: /media/discord/p1s_camera.jpg
       continue_on_error: true
-    - action: image.snapshot
+    - if:
+        - condition: template
+          value_template: "{{ trigger.id == 'progress' and (trigger.to_state.state | float(0)) in [11, 98] }}"
+      then:
+        - action: image.snapshot
+          target:
+            entity_id: image.p1s_01p00c4c2100641_cover_image
+          data:
+            filename: /media/discord/p1s_cover_image.jpg
+          continue_on_error: true
+        - action: notify.bat_status
+          data:
+            message: "{{ message }} Remaining time: {{ remaining_time_text }}."
+            data:
+              images:
+                - /media/discord/p1s_camera.jpg
+                - /media/discord/p1s_cover_image.jpg
+      else:
+        - action: notify.bat_status
+          data:
+            message: "{{ message ~ (' Remaining time: ' ~ remaining_time_text ~ '.' if trigger.id == 'progress' else '') }}"
+            data:
+              images:
+                - /media/discord/p1s_camera.jpg
+
+- id: d9ba4d41-759c-4ac7-a3e8-90d221bc3c6f
+  alias: Puppy Status Discord Notification
+  description: Notify Discord about Puppy printer status and include current images
+  mode: parallel
+  trace:
+    stored_traces: 12
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.puppy_printing
+      from: "off"
+      to: "on"
+      id: online
+    - trigger: state
+      entity_id: binary_sensor.puppy_printing
+      from: "on"
+      to: "off"
+      id: print_complete
+    - trigger: state
+      entity_id: binary_sensor.puppy_paused
+      from: ["off", "on"]
+      to: ["off", "on"]
+      id: paused
+    - trigger: state
+      entity_id: sensor.puppy_print_progress
+      id: progress
+    - trigger: state
+      entity_id: sensor.puppy_error_code
+      from: "unknown"
+      id: error
+  conditions:
+    - condition: template
+      value_template: >-
+        {{ (trigger.id != 'progress' or (trigger.from_state is not none
+            and is_number(trigger.from_state.state)
+            and is_number(trigger.to_state.state)
+            and (trigger.to_state.state | float) > (trigger.from_state.state | float)
+            and ((trigger.to_state.state | float) == 98
+              or ((trigger.to_state.state | float) % 11 == 0
+                and (trigger.to_state.state | float) != 99))))
+          and (trigger.id != 'error' or trigger.to_state.state not in ['unknown', 'unavailable', 'none']) }}
+  variables:
+    message: >-
+      {{ 'Printing is complete' if trigger.id == 'print_complete'
+        else ('Online ' ~ trigger.to_state.state) if trigger.id == 'online'
+        else ('Paused' if trigger.to_state.state == 'on' else 'UnPaused') if trigger.id == 'paused'
+        else ('Status ' ~ (trigger.to_state.state | float(0) | round(0) | int) ~ '% complete.') if trigger.id == 'progress'
+        else ('Error Detected: ' ~ trigger.to_state.state ~ '.') }}
+    remaining_time_text: >-
+      {% set remaining_time = states('sensor.puppy_remaining_time') %}
+      {% set remaining_unit = state_attr('sensor.puppy_remaining_time', 'unit_of_measurement') %}
+      {% if is_number(remaining_time) %}
+        {% set remaining_value = remaining_time | float(0) %}
+        {% set total_minutes = (remaining_value if remaining_unit == 'min' else remaining_value / 60) | round(0, 'floor') | int %}
+        {% set hours = (total_minutes // 60) | int %}
+        {% set minutes = (total_minutes % 60) | int %}
+        {{ (hours ~ ' h ' if hours > 0 else '') ~ minutes ~ ' m' }}
+      {% else %}
+        unavailable
+      {% endif %}
+  actions:
+    - action: camera.snapshot
       target:
-        entity_id: image.p1s_01p00c4c2100641_cover_image
+        entity_id: camera.puppy_camera
       data:
-        filename: /media/discord/p1s_cover_image.jpg
+        filename: /media/discord/puppy_camera.jpg
       continue_on_error: true
-    - action: notify.bat_status
-      data:
-        message: "{{ message }}"
-        data:
-          images:
-            - /media/discord/p1s_camera.jpg
-            - /media/discord/p1s_cover_image.jpg
+    - if:
+        - condition: template
+          value_template: "{{ trigger.id == 'progress' and (trigger.to_state.state | float(0)) in [11, 98] }}"
+      then:
+        - action: image.snapshot
+          target:
+            entity_id: image.puppy_current_file_thumbnail
+          data:
+            filename: /media/discord/puppy_current_file_thumbnail.jpg
+          continue_on_error: true
+        - action: notify.pup_status
+          data:
+            message: "{{ message }} Remaining time: {{ remaining_time_text }}."
+            data:
+              images:
+                - /media/discord/puppy_camera.jpg
+                - /media/discord/puppy_current_file_thumbnail.jpg
+      else:
+        - action: notify.pup_status
+          data:
+            message: "{{ message ~ (' Remaining time: ' ~ remaining_time_text ~ '.' if trigger.id == 'progress' else '') }}"
+            data:
+              images:
+                - /media/discord/puppy_camera.jpg

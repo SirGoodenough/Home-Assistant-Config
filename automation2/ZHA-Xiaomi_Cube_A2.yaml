@@ -11,7 +11,7 @@
       ## Tarantula
       drop:
         - type: turn_on
-          device_id: d99723186c9d0c8de8475bf9646b8373
+          device_id: d32acc6fbc8737cf78138af7f0e25f1b
           entity_id: switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay
           domain: switch
       ## Side 0 studio

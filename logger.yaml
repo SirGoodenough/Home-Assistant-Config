@@ -6,3 +6,4 @@
       - "Failed to execute an ADB command*"
     homeassistant.components.androidtv.entity:
       - "Failed to execute an ADB command*"
+

@@ -1,40 +1,60 @@
-sprinkler_time:
-  unique_id: 729e7199-067b-4caf-b896-2585e7a3a6b8
-  source: sensor.gw2000b_v2_2_4_daily_rain_rate_piezo
-  # Ensure that the sensor's value will not have a state lower than -120.0
-  # when the source sensors value is less than 0.01
-  lower_limit: true
-  # Ensure that the sensor's value will not have a state greater than 0.0
-  # when the source sensors value is greater than .25
-  upper_limit: true
-  data_points:
-    - [0.01, -120.0]
-    - [0.40, 0.0]
-hoya_battery:
-  unique_id: 9ed0bb27-e067-444b-8f91-567fab163cf4
-  source: sensor.chaloupkaabode_weather_soil_battery_2
-  lower_limit: true
-  upper_limit: true
-  data_points:
-    - [0.3, 0.0]
-    - [3.2, 100.0]
-  precision: 1
-  unit_of_measurement: "%"
-cemetery_battery:
-  unique_id: 9c1416042-da15-402b-a284-7935a881632b
-  source: sensor.chaloupkaabode_weather_soil_battery_1
-  lower_limit: true
-  upper_limit: true
-  data_points:
-    - [0.3, 0.0]
-    - [3.2, 100.0]
-  precision: 1
-  unit_of_measurement: "%"
-fire_up:
-  unique_id: d1b5dac7-5ef7-4c9d-b8e5-9a88985aae0b
-  source: sensor.gw2000b_v2_2_4_outdoor_temperature
-  lower_limit: true
-  upper_limit: false
-  data_points:
-    - [60, -15.0]
-    - [240, 32]
+---
+  # sprinkler_time:
+#   unique_id: 729e7199-067b-4caf-b896-2585e7a3a6b8
+#   source: Sprinkler Tiume
+#   # Ensure that the sensor's value will not have a state lower than -120.0
+#   # when the source sensors value is less than 0.01
+#   lower_limit: true
+#   # Ensure that the sensor's value will not have a state greater than 0.0
+#   # when the source sensors value is greater than .25
+#   upper_limit: true
+#   data_points:
+#     - [0.01, -120.0]
+#     - [0.40, 0.0]
+
+# hoya_battery:
+#   unique_id: 9ed0bb27-e067-444b-8f91-567fab163cf4
+#   source: sensor.chaloupkaabode_weather_soil_battery_2
+#   lower_limit: true
+#   upper_limit: true
+#   data_points:
+#     - [0.3, 0.0]
+#     - [3.2, 100.0]
+#   precision: 1
+
+# fire_up:
+#   unique_id: d1b5dac7-5ef7-4c9d-b8e5-9a88985aae0b
+#   source: sensor.gw2000b_v2_2_4_outdoor_temperature
+#   lower_limit: true
+#   upper_limit: false
+#   data_points:
+#     - [60, -15.0]
+#     - [240, 32]
+
+# oil_offset_on:
+#   unique_id: 01a275c5-51c9-769a-8a11-9be324aa934d
+#   source: sensor.gw2000b_v2_2_4_outdoor_temperature
+#   precision: 1
+#   degree: 4
+#   lower_limit: true
+#   upper_limit: true
+#   data_points:
+#     - [10,1]
+#     - [20,2]
+#     - [35,3]
+#     - [45,4]
+#     - [60,10]
+
+# oil_offset_off:
+#   unique_id: 01a275cc-257b-74d9-b24b-e9092c026272
+#   source: sensor.compensation_sensor_oil_offset_on
+#   precision: 1
+#   degree: 4
+#   lower_limit: true
+#   upper_limit: true
+#   data_points:
+#     - [1,0]
+#     - [2,1]
+#     - [3,1.5]
+#     - [4,2]
+#     - [10,8]

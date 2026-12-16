@@ -1408,6 +1408,12 @@
                 },
                 {
                   "entity": "input_number.heat_off_offset"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_oil_offset_on"
+                },
+                {
+                  "entity": "sensor.chaloupkaabode_weather_oil_offset_off"
                 }
               ],
               "title": "Pellet Fire Control"
@@ -2254,7 +2260,7 @@
                   "type": "button",
                   "tap_action": {
                     "action": "navigate",
-                    "navigation_path": "/lovelace"
+                    "navigation_path": "/lovelace/pup"
                   },
                   "theme": "Dark Turqoise",
                   "icon": "mdi:backburger",
@@ -2266,7 +2272,7 @@
                   "type": "button",
                   "tap_action": {
                     "action": "navigate",
-                    "navigation_path": "/lovelace/tarantula"
+                    "navigation_path": "/lovelace/9"
                   },
                   "name": "Tarantula Tank",
                   "icon": "mdi:spider",
@@ -2295,28 +2301,35 @@
                   "name": "Cobra Cluster",
                   "icon": "mdi:snake",
                   "theme": "Dark Pink"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/pup"
+                  },
+                  "name": "Puddle of Puppys",
+                  "icon": "mdi:dog",
+                  "color": "purple",
+                  "theme": "Dark Blue"
                 }
               ]
             },
             {
+              "type": "history-graph",
               "entities": [
                 {
                   "entity": "sensor.p1s_01p00c4c2100641_bed_temperature"
                 },
                 {
                   "entity": "sensor.p1s_01p00c4c2100641_nozzle_temperature"
-                },
-                {
-                  "entity": "number.p1s_01p00c4c2100641_bed_target_temperature"
-                },
-                {
-                  "entity": "sensor.p1s_01p00c4c2100641_nozzle_target_temperature"
                 }
               ],
-              "refresh_interval": 1,
               "title": "Bambu Bat Temps",
-              "type": "history-graph",
               "hours_to_show": 8,
+              "refresh_interval": 1,
               "logarithmic_scale": false
             },
             {
@@ -2327,15 +2340,6 @@
                 },
                 {
                   "entity": "sensor.cobra_nozzle_temperature"
-                },
-                {
-                  "entity": "sensor.cobra_bed_target_temperature"
-                },
-                {
-                  "entity": "sensor.cobra_nozzle_target_temperature"
-                },
-                {
-                  "entity": "sensor.tarantulapro_soc_temperature"
                 }
               ],
               "title": "Cobra Temps",
@@ -2343,27 +2347,27 @@
               "refresh_interval": 1
             },
             {
+              "type": "history-graph",
               "entities": [
                 {
-                  "entity": "sensor.tarantulapro_bed_temperature"
+                  "entity": "sensor.pup_tool_1_temperature"
                 },
                 {
-                  "entity": "sensor.tarantulapro_tool_0_temperature"
+                  "entity": "sensor.pup_tool_2_temperature"
                 },
                 {
-                  "entity": "sensor.tarantulapro_bed_target"
+                  "entity": "sensor.pup_tool_3_temperature"
                 },
                 {
-                  "entity": "sensor.tarantulapro_tool_0_target"
+                  "entity": "sensor.pup_tool_4_temperature"
                 },
                 {
-                  "entity": "sensor.tarantulapro_soc_temperature"
+                  "entity": "sensor.pup_bed_temperature"
                 }
               ],
-              "refresh_interval": 1,
-              "title": "Tarantula Temps",
-              "type": "history-graph",
-              "hours_to_show": 8
+              "title": "Puppy Temps",
+              "hours_to_show": 8,
+              "refresh_interval": 1
             },
             {
               "show_name": true,
@@ -2591,6 +2595,29 @@
               "theme": "Fluent Orange"
             },
             {
+              "entities": [
+                {
+                  "entity": "sensor.tarantulapro_bed_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_temperature"
+                },
+                {
+                  "entity": "sensor.tarantulapro_bed_target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_tool_0_target"
+                },
+                {
+                  "entity": "sensor.tarantulapro_soc_temperature"
+                }
+              ],
+              "refresh_interval": 1,
+              "title": "Tarantula Temps",
+              "type": "history-graph",
+              "hours_to_show": 8
+            },
+            {
               "type": "entities",
               "entities": [
                 {
@@ -2668,10 +2695,419 @@
               ],
               "title": "TarantulaPro Control Panel",
               "show_header_toggle": false
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "type": "section",
+                  "label": "Controls"
+                },
+                {
+                  "entity": "binary_sensor.puppy_printing",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.puppy_cancel_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.puppy_clear_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.puppy_pause_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.puppy_paused",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.puppy_resume_print",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.puppy_error",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "camera.puppy_camera",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "switch.puppy_led",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "section",
+                  "label": "Pup Controls"
+                },
+                {
+                  "entity": "button.pup_preheat_t1",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.pup_preheat_t2",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.pup_preheat_t3",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.pup_preheat_t4",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "number.pup_preheat_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.pup_turn_off_t1_heater",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.pup_turn_off_t2_heater",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.pup_turn_off_t3_heater",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "button.pup_turn_off_t4_heater",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "section",
+                  "label": "Sensors"
+                },
+                {
+                  "entity": "sensor.puppy_current_file",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_print_progress",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_print_completion_time",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_active_material_station_slot",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_cooling_fan_speed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_current_layer",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_machine_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_print_speed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_remaining_time",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.puppy_total_layers",
+                  "name": {
+                    "type": "entity"
+                  }
+                }
+              ],
+              "title": "Puppy Control Panel"
             }
           ],
           "path": "3d",
           "title": "3D"
+        },
+        {
+          "subview": true,
+          "title": "Tarantula",
+          "icon": "mdi:spider",
+          "badges": [],
+          "cards": [],
+          "type": "sections",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "entity": "switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay",
+                  "hold_action": {
+                    "action": "call-service",
+                    "service": "button.press",
+                    "target": {
+                      "entity_id": [
+                        "button.tarantulapro_safe_shutdown"
+                      ]
+                    },
+                    "data": {}
+                  },
+                  "icon": "mdi:printer-3d",
+                  "name": "Turn Tarantula ON",
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "switch.turn_on",
+                    "target": {
+                      "entity_id": "switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay"
+                    },
+                    "data": {}
+                  },
+                  "type": "button",
+                  "icon_height": "90px",
+                  "grid_options": {
+                    "columns": "full"
+                  }
+                },
+                {
+                  "type": "horizontal-stack",
+                  "cards": [
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/3d"
+                      },
+                      "theme": "Dark Turqoise",
+                      "icon": "mdi:backburger",
+                      "name": "Back"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/9"
+                      },
+                      "name": "Tarantula Tank",
+                      "icon": "mdi:spider",
+                      "theme": "Dark Green"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/bat"
+                      },
+                      "name": "Bat Cloud",
+                      "icon": "mdi:bat",
+                      "theme": "Dark Orange"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/cobra"
+                      },
+                      "name": "Cobra Cluster",
+                      "icon": "mdi:snake",
+                      "theme": "Dark Pink"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/pup"
+                      },
+                      "name": "Puddle of Puppys",
+                      "icon": "mdi:dog",
+                      "color": "purple",
+                      "theme": "Dark Blue"
+                    }
+                  ]
+                },
+                {
+                  "camera_view": "live",
+                  "camera_image": "camera.tarantula_pro",
+                  "entities": [
+                    {
+                      "entity": "sensor.tarantulapro_print_time_left"
+                    },
+                    {
+                      "entity": "sensor.tarantula_print_file_short"
+                    }
+                  ],
+                  "entity": "script.show_tarantula_home_hub_video",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "title": "Tarantula",
+                  "type": "picture-glance",
+                  "image": "!secret Tarantula_Snapshot"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title"
+                },
+                {
+                  "type": "entities",
+                  "entities": [
+                    {
+                      "entity": "sensor.tarantulapro_approximate_completion_time",
+                      "name": "Approximate Completion Time"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_approximate_total_print_time",
+                      "name": "Approximate Total Print Time"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_bed_target",
+                      "name": "Bed Target"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_bed_temperature",
+                      "name": "Bed Temperature"
+                    },
+                    {
+                      "entity": "binary_sensor.tarantulapro_connected",
+                      "name": "Connected"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_current_z",
+                      "name": "Current Z"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_last_event",
+                      "name": "Last Event"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_print_file",
+                      "name": "Print File"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_print_progress",
+                      "name": "Print Progress"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_print_status",
+                      "name": "Print Status"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_print_time",
+                      "name": "Print Time"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_print_time_left",
+                      "name": "Print Time Left"
+                    },
+                    {
+                      "entity": "binary_sensor.tarantulapro_printing",
+                      "name": "Printing"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_soc_temperature",
+                      "name": "SoC Temperature"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_tool_0_target",
+                      "name": "Tool 0 Target"
+                    },
+                    {
+                      "entity": "sensor.tarantulapro_tool_0_temperature",
+                      "name": "Tool 0 Temperature"
+                    }
+                  ],
+                  "title": "TarantulaPro"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "New section"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": []
+            }
+          ],
+          "max_columns": 2
         },
         {
           "badges": [],
@@ -3474,184 +3910,6 @@
           ]
         },
         {
-          "subview": true,
-          "title": "Tarantula",
-          "path": "tarantula",
-          "icon": "mdi:spider",
-          "badges": [],
-          "cards": [
-            {
-              "type": "entities",
-              "entities": [
-                {
-                  "entity": "sensor.tarantulapro_approximate_completion_time",
-                  "name": "Approximate Completion Time"
-                },
-                {
-                  "entity": "sensor.tarantulapro_approximate_total_print_time",
-                  "name": "Approximate Total Print Time"
-                },
-                {
-                  "entity": "sensor.tarantulapro_bed_target",
-                  "name": "Bed Target"
-                },
-                {
-                  "entity": "sensor.tarantulapro_bed_temperature",
-                  "name": "Bed Temperature"
-                },
-                {
-                  "entity": "binary_sensor.tarantulapro_connected",
-                  "name": "Connected"
-                },
-                {
-                  "entity": "sensor.tarantulapro_current_z",
-                  "name": "Current Z"
-                },
-                {
-                  "entity": "sensor.tarantulapro_last_event",
-                  "name": "Last Event"
-                },
-                {
-                  "entity": "sensor.tarantulapro_print_file",
-                  "name": "Print File"
-                },
-                {
-                  "entity": "sensor.tarantulapro_print_progress",
-                  "name": "Print Progress"
-                },
-                {
-                  "entity": "sensor.tarantulapro_print_status",
-                  "name": "Print Status"
-                },
-                {
-                  "entity": "sensor.tarantulapro_print_time",
-                  "name": "Print Time"
-                },
-                {
-                  "entity": "sensor.tarantulapro_print_time_left",
-                  "name": "Print Time Left"
-                },
-                {
-                  "entity": "binary_sensor.tarantulapro_printing",
-                  "name": "Printing"
-                },
-                {
-                  "entity": "sensor.tarantulapro_soc_temperature",
-                  "name": "SoC Temperature"
-                },
-                {
-                  "entity": "sensor.tarantulapro_tool_0_target",
-                  "name": "Tool 0 Target"
-                },
-                {
-                  "entity": "sensor.tarantulapro_tool_0_temperature",
-                  "name": "Tool 0 Temperature"
-                }
-              ],
-              "title": "TarantulaPro"
-            },
-            {
-              "show_name": true,
-              "show_icon": true,
-              "entity": "switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay",
-              "hold_action": {
-                "action": "call-service",
-                "service": "button.press",
-                "target": {
-                  "entity_id": [
-                    "button.tarantulapro_safe_shutdown"
-                  ]
-                },
-                "data": {}
-              },
-              "icon": "mdi:printer-3d",
-              "name": "Turn Tarantula ON",
-              "tap_action": {
-                "action": "call-service",
-                "service": "switch.turn_on",
-                "target": {
-                  "entity_id": "switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay"
-                },
-                "data": {}
-              },
-              "type": "button",
-              "icon_height": "90px"
-            },
-            {
-              "camera_view": "live",
-              "camera_image": "camera.tarantula_pro",
-              "entities": [
-                {
-                  "entity": "sensor.tarantulapro_print_time_left"
-                },
-                {
-                  "entity": "sensor.tarantula_print_file_short"
-                }
-              ],
-              "entity": "script.show_tarantula_home_hub_video",
-              "tap_action": {
-                "action": "toggle"
-              },
-              "title": "Tarantula",
-              "type": "picture-glance",
-              "image": "!secret Tarantula_Snapshot"
-            },
-            {
-              "type": "horizontal-stack",
-              "cards": [
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace/3d"
-                  },
-                  "theme": "Dark Turqoise",
-                  "icon": "mdi:backburger",
-                  "name": "Back"
-                },
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace/tarantula"
-                  },
-                  "name": "Tarantula Tank",
-                  "icon": "mdi:spider",
-                  "theme": "Dark Green"
-                },
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace/bat"
-                  },
-                  "name": "Bat Cloud",
-                  "icon": "mdi:bat",
-                  "theme": "Dark Orange"
-                },
-                {
-                  "show_name": true,
-                  "show_icon": true,
-                  "type": "button",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/lovelace/cobra"
-                  },
-                  "name": "Cobra Cluster",
-                  "icon": "mdi:snake",
-                  "theme": "Dark Pink"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "badges": [],
           "cards": [
             {
@@ -3946,7 +4204,7 @@
                   "type": "button",
                   "tap_action": {
                     "action": "navigate",
-                    "navigation_path": "/lovelace/tarantula"
+                    "navigation_path": "/lovelace/9"
                   },
                   "name": "Tarantula Tank",
                   "icon": "mdi:spider",
@@ -3975,6 +4233,19 @@
                   "name": "Cobra Cluster",
                   "icon": "mdi:snake",
                   "theme": "Dark Pink"
+                },
+                {
+                  "show_name": true,
+                  "show_icon": true,
+                  "type": "button",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/lovelace/pup"
+                  },
+                  "name": "Puddle of Puppys",
+                  "icon": "mdi:dog",
+                  "color": "purple",
+                  "theme": "Dark Blue"
                 }
               ]
             },
@@ -4114,7 +4385,7 @@
                       "type": "button",
                       "tap_action": {
                         "action": "navigate",
-                        "navigation_path": "/lovelace/tarantula"
+                        "navigation_path": "/lovelace/9"
                       },
                       "name": "Tarantula Tank",
                       "icon": "mdi:spider",
@@ -4143,6 +4414,19 @@
                       "name": "Cobra Cluster",
                       "icon": "mdi:snake",
                       "theme": "Dark Pink"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/pup"
+                      },
+                      "name": "Puddle of Puppys",
+                      "icon": "mdi:dog",
+                      "color": "purple",
+                      "theme": "Dark Blue"
                     }
                   ]
                 },
@@ -4164,6 +4448,18 @@
                       "image_entity": "image.cobra_current_file_thumbnail"
                     }
                   ]
+                },
+                {
+                  "type": "picture",
+                  "image_entity": "image.cobra_current_file_thumbnail"
+                },
+                {
+                  "type": "picture",
+                  "image_entity": "image.cobra_current_file_thumbnail"
+                },
+                {
+                  "type": "picture",
+                  "image_entity": "image.cobra_current_file_thumbnail"
                 }
               ]
             },
@@ -4505,6 +4801,288 @@
               "type": "custom:connection-map-card"
             }
           ]
+        },
+        {
+          "type": "sections",
+          "theme": "Dark Blue",
+          "title": "Pup",
+          "path": "pup",
+          "icon": "mdi:dog",
+          "subview": true,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "horizontal-stack",
+                  "cards": [
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/3d"
+                      },
+                      "theme": "Dark Turqoise",
+                      "icon": "mdi:backburger",
+                      "name": "Back"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/9"
+                      },
+                      "name": "Tarantula Tank",
+                      "icon": "mdi:spider",
+                      "theme": "Dark Green"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/bat"
+                      },
+                      "name": "Bat Cloud",
+                      "icon": "mdi:bat",
+                      "theme": "Dark Orange"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/cobra"
+                      },
+                      "name": "Cobra Cluster",
+                      "icon": "mdi:snake",
+                      "theme": "Dark Pink"
+                    },
+                    {
+                      "show_name": true,
+                      "show_icon": true,
+                      "type": "button",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace/pup"
+                      },
+                      "name": "Puddle of Puppys",
+                      "icon": "mdi:dog",
+                      "color": "purple",
+                      "theme": "Dark Blue"
+                    }
+                  ]
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.puppy_camera",
+                  "camera_image": "camera.puppy_camera"
+                },
+                {
+                  "type": "picture",
+                  "image_entity": "image.puppy_current_file_thumbnail"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Puppy",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/config/devices/device/bf1b2bd6ec0acecd29adf6d551d60e75"
+                  },
+                  "badges": []
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_print_progress",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_current_file",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_print_completion_time",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_current_layer",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.puppy_error",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_machine_status",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_cooling_fan_speed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_print_speed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_filament_type",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.puppy_printing",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_bed_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_bed_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_1_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_1_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_2_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_2_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_3_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_3_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_4_target_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.puppy_tool_4_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                }
+              ]
+            },
+            {
+              "strategy": {
+                "type": "device",
+                "device_id": "04fb52d7b27c782d3b98325dc3be7688"
+              }
+            }
+          ],
+          "background": {
+            "opacity": 33,
+            "alignment": "center",
+            "size": "cover",
+            "repeat": "repeat",
+            "attachment": "fixed",
+            "image": {
+              "media_content_id": "media-source://image_upload/e5e72706cabc5e1d490e8a442653ea0d",
+              "media_content_type": "image/jpeg",
+              "metadata": {
+                "title": "creator5.jpg",
+                "thumbnail": "/api/image/serve/e5e72706cabc5e1d490e8a442653ea0d/256x256",
+                "media_class": "image",
+                "navigateIds": [
+                  {},
+                  {
+                    "media_content_type": "app",
+                    "media_content_id": "media-source://image_upload"
+                  }
+                ]
+              }
+            }
+          },
+          "cards": [],
+          "max_columns": 2,
+          "header": {
+            "card": {
+              "type": "markdown",
+              "text_only": true,
+              "content": "# Puppy Puddle"
+            }
+          }
         }
       ]
     }
