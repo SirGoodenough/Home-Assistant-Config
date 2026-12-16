@@ -33,6 +33,11 @@
         "id": "216a617256344c20a4021ab52a10d813",
         "url": "/local/community/ha-connection-map-card/ha-connection-map-card.js?v=1458264792-v0.8.10",
         "type": "module"
+      },
+      {
+        "id": "c4e8a1b27d5f4e0a9b6c3d2e1f0a8b71",
+        "url": "/local/community/heat-connect-card/heat-connect-card.js?v=1",
+        "type": "module"
       }
     ]
   }

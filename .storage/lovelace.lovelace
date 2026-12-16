@@ -3819,6 +3819,20 @@
           "badges": [],
           "cards": [
             {
+              "type": "custom:heat-connect-card",
+              "connected_when": "off",
+              "entities": [
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2",
+                  "name": "pellet"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_oil_heat_disable",
+                  "name": "oil"
+                }
+              ]
+            },
+            {
               "entities": [
                 {
                   "entity": "light.outside_back_porch_light_back_porch_light_light"
