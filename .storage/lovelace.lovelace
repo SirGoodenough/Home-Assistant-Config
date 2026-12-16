@@ -1372,6 +1372,26 @@
                 {
                   "entity": "binary_sensor.thermopi_furnace_oil_heat_disable",
                   "name": "oil"
+                },
+                {
+                  "entity": "sensor.thermopi_furnace_fan_speed",
+                  "style": "value"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_oil",
+                  "style": "yesno"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_feed",
+                  "style": "yesno"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_wood",
+                  "style": "yesno"
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_wood_fan",
+                  "style": "yesno"
                 }
               ]
             },

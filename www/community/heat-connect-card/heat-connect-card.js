@@ -1,8 +1,16 @@
-// Indicator lamps for furnace connection.
-// device_class connectivity: on is Connected, off is Disconnected.
+// Furnace status lamps.
+// connect: on is connected (red), off is disconnected (green).
+// yesno: on/yes is green, off/no is red.
+// value: show the sensor state, such as high or low.
+// Any other state is yellow.
+const HEAT_CONNECT_RED = "#e53935";
+const HEAT_CONNECT_GREEN = "#43a047";
+const HEAT_CONNECT_YELLOW = "#f9a825";
+
 class HeatConnectCard extends HTMLElement {
   static getStubConfig() {
     return {
+      title: "Heating Enable",
       connected_when: "on",
       entities: [
         {
@@ -35,19 +43,21 @@ class HeatConnectCard extends HTMLElement {
         <style>
           .wrap {
             display: flex;
-            flex-wrap: wrap;
-            gap: 16px 28px;
-            padding: 16px;
+            flex-direction: column;
+            gap: 12px;
+            padding: 8px 16px 16px;
           }
           .item {
             display: flex;
             align-items: center;
             gap: 10px;
+            width: 100%;
             background: none;
             border: 0;
             padding: 0;
             color: var(--primary-text-color);
             font: inherit;
+            text-align: left;
             cursor: pointer;
           }
           .lamp {
@@ -60,7 +70,12 @@ class HeatConnectCard extends HTMLElement {
           }
           .name {
             font-size: 1.05rem;
-            line-height: 1;
+            line-height: 1.2;
+          }
+          .state {
+            margin-left: auto;
+            font-size: 1.05rem;
+            line-height: 1.2;
           }
         </style>
         <div class="wrap"></div>
@@ -78,29 +93,50 @@ class HeatConnectCard extends HTMLElement {
   }
 
   getCardSize() {
-    return 1;
+    const count = this._config && this._config.entities ? this._config.entities.length : 1;
+    return Math.max(2, Math.ceil(count / 2));
   }
 
   _rowsConfig() {
     return this._config.entities.map((row) => {
       if (typeof row === "string") {
-        return { entity: row, name: row };
+        return { entity: row, name: "", style: "connect" };
       }
       return {
         entity: row.entity,
-        name: row.name || row.entity,
+        name: row.name || "",
+        style: row.style || "connect",
       };
     });
   }
 
-  _lamp(state) {
-    if (state !== "on" && state !== "off") {
-      return { color: "#9e9e9e", word: "unknown" };
+  _appearance(style, state) {
+    const value = String(state || "").toLowerCase();
+    if (style === "value") {
+      return {
+        color: HEAT_CONNECT_YELLOW,
+        word: state || "unknown",
+        showState: true,
+      };
     }
-    const connected = state === this._connectedWhen;
-    return connected
-      ? { color: "#e53935", word: "connected" }
-      : { color: "#43a047", word: "disconnected" };
+    if (style === "yesno") {
+      if (value === "yes" || value === "on") {
+        return { color: HEAT_CONNECT_GREEN, word: "yes", showState: false };
+      }
+      if (value === "no" || value === "off") {
+        return { color: HEAT_CONNECT_RED, word: "no", showState: false };
+      }
+      return { color: HEAT_CONNECT_YELLOW, word: state || "unknown", showState: false };
+    }
+    if (value !== "on" && value !== "off") {
+      return { color: HEAT_CONNECT_YELLOW, word: "unknown", showState: false };
+    }
+    const connected = value === this._connectedWhen;
+    return {
+      color: connected ? HEAT_CONNECT_RED : HEAT_CONNECT_GREEN,
+      word: connected ? "connected" : "disconnected",
+      showState: false,
+    };
   }
 
   _render() {
@@ -112,15 +148,17 @@ class HeatConnectCard extends HTMLElement {
     for (const row of this._rowsConfig()) {
       const stateObj = hass && hass.states[row.entity];
       const state = stateObj ? stateObj.state : "unavailable";
-      const lamp = this._lamp(state);
+      const name =
+        row.name ||
+        (stateObj && stateObj.attributes && stateObj.attributes.friendly_name) ||
+        row.entity;
+      const lamp = this._appearance(row.style, state);
       const button = document.createElement("button");
       button.className = "item";
       button.type = "button";
       button.style.setProperty("--lamp", lamp.color);
-      button.setAttribute("aria-label", `${row.name} ${lamp.word}`);
-      button.title = stateObj
-        ? `${row.name}: ${lamp.word}`
-        : `${row.name}: entity not found`;
+      button.setAttribute("aria-label", `${name} ${lamp.word}`);
+      button.title = `${name}: ${lamp.word}`;
       button.addEventListener("click", () => {
         this.dispatchEvent(
           new CustomEvent("hass-more-info", {
@@ -135,11 +173,17 @@ class HeatConnectCard extends HTMLElement {
       dot.className = "lamp";
       dot.setAttribute("aria-hidden", "true");
 
-      const name = document.createElement("span");
-      name.className = "name";
-      name.textContent = row.name;
+      const label = document.createElement("span");
+      label.className = "name";
+      label.textContent = name;
 
-      button.append(dot, name);
+      button.append(dot, label);
+      if (lamp.showState) {
+        const reading = document.createElement("span");
+        reading.className = "state";
+        reading.textContent = state;
+        button.append(reading);
+      }
       this._rows.append(button);
     }
   }
@@ -151,5 +195,5 @@ window.customCards = window.customCards || [];
 window.customCards.push({
   type: "heat-connect-card",
   name: "Heat connect lights",
-  description: "Red when a heat source is connected, green when it is not.",
+  description: "Furnace connection and status lamps.",
 });
