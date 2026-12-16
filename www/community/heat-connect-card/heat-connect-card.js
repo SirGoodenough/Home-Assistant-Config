@@ -15,11 +15,9 @@ class HeatConnectCard extends HTMLElement {
       entities: [
         {
           entity: "binary_sensor.thermopi_furnace_pellet_stove_disable_2",
-          name: "pellet",
         },
         {
           entity: "binary_sensor.thermopi_furnace_oil_heat_disable",
-          name: "oil",
         },
       ],
     };
@@ -89,7 +87,41 @@ class HeatConnectCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    this._ensureNames();
     this._render();
+  }
+
+  _ensureNames() {
+    if (!this._hass || !this._hass.callWS || !this._config) {
+      return;
+    }
+    const ids = this._rowsConfig()
+      .map((row) => row.entity)
+      .join("|");
+    if (this._nameKey === ids) {
+      return;
+    }
+    this._nameKey = ids;
+    const hass = this._hass;
+    Promise.all(
+      this._rowsConfig().map(async (row) => {
+        try {
+          const entry = await hass.callWS({
+            type: "config/entity_registry/get",
+            entity_id: row.entity,
+          });
+          return [row.entity, entry.name || entry.original_name || ""];
+        } catch (_err) {
+          return [row.entity, ""];
+        }
+      })
+    ).then((pairs) => {
+      if (this._nameKey !== ids) {
+        return;
+      }
+      this._registryNames = Object.fromEntries(pairs);
+      this._render();
+    });
   }
 
   getCardSize() {
@@ -148,8 +180,10 @@ class HeatConnectCard extends HTMLElement {
     for (const row of this._rowsConfig()) {
       const stateObj = hass && hass.states[row.entity];
       const state = stateObj ? stateObj.state : "unavailable";
+      const registryName = this._registryNames && this._registryNames[row.entity];
       const name =
         row.name ||
+        registryName ||
         (stateObj && stateObj.attributes && stateObj.attributes.friendly_name) ||
         row.entity;
       const lamp = this._appearance(row.style, state);

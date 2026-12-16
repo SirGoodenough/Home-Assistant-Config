@@ -1366,12 +1366,10 @@
               "connected_when": "on",
               "entities": [
                 {
-                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2",
-                  "name": "pellet"
+                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2"
                 },
                 {
-                  "entity": "binary_sensor.thermopi_furnace_oil_heat_disable",
-                  "name": "oil"
+                  "entity": "binary_sensor.thermopi_furnace_oil_heat_disable"
                 },
                 {
                   "entity": "sensor.thermopi_furnace_fan_speed",
