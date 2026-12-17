@@ -26,7 +26,7 @@
       },
       {
         "id": "95a73709be764c5fb2a7001de1a269b8",
-        "url": "/bambu_lab/ha-bambulab-cards.js?v=1.0.3",
+        "url": "/bambu_lab/ha-bambulab-cards.js?v=1.0.6",
         "type": "module"
       },
       {
@@ -36,7 +36,7 @@
       },
       {
         "id": "24fb0c62c2d04ce48af5e6223be5ad48",
-        "url": "/local/community/Furnace-Status-Card/heat-connect-card.js?v=1499907727-bf56c0e",
+        "url": "/local/community/Furnace-Status-Card/heat-connect-card.js?v=1499907727-v2026.12.17",
         "type": "module"
       }
     ]
