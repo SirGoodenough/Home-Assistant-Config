@@ -1394,6 +1394,18 @@
                   "row": 2
                 },
                 {
+                  "entity": "input_number.heat_on_offset",
+                  "name": "on",
+                  "style": "number",
+                  "row": 2
+                },
+                {
+                  "entity": "input_number.heat_off_offset",
+                  "name": "off",
+                  "style": "number",
+                  "row": 2
+                },
+                {
                   "entity": "binary_sensor.thermopi_furnace_wood_fan",
                   "name": "Wood Fan",
                   "style": "yesno",
@@ -1407,6 +1419,24 @@
                   "row": 3
                 }
               ]
+            },
+            {
+              "graph": "line",
+              "entity": "sensor.lr_average_temp",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:seat",
+              "name": "Living Room",
+              "color": "amber",
+              "hours_to_show": 36
+            },
+            {
+              "hours_to_show": 24,
+              "graph": "line",
+              "entity": "sensor.furnace_pellet_firebox_temperature",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:fireplace"
             },
             {
               "color": "state",
@@ -1455,35 +1485,9 @@
               "title": "Pellet Fire Control"
             },
             {
-              "graph": "line",
-              "entity": "sensor.lr_average_temp",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:seat",
-              "name": "Living Room",
-              "color": "amber",
-              "hours_to_show": 36
-            },
-            {
-              "hours_to_show": 24,
-              "graph": "line",
-              "entity": "sensor.furnace_pellet_firebox_temperature",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:fireplace"
-            },
-            {
               "hours_to_show": 24,
               "graph": "line",
               "entity": "sensor.furnace_oil_firebox_temperature",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:temperature-fahrenheit"
-            },
-            {
-              "hours_to_show": 24,
-              "graph": "line",
-              "entity": "sensor.furnace_return_temperature",
               "type": "sensor",
               "detail": 2,
               "icon": "mdi:temperature-fahrenheit"
@@ -1505,11 +1509,11 @@
               "icon": "mdi:temperature-fahrenheit"
             },
             {
-              "graph": "line",
               "hours_to_show": 24,
-              "entity": "sensor.furnace_register_temperature",
+              "graph": "line",
+              "entity": "sensor.furnace_return_temperature",
               "type": "sensor",
-              "detail": 1,
+              "detail": 2,
               "icon": "mdi:temperature-fahrenheit"
             },
             {
@@ -1518,6 +1522,14 @@
               "entity": "sensor.lrthermostat",
               "detail": 1,
               "name": "Living Room Thermostat"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.furnace_register_temperature",
+              "type": "sensor",
+              "detail": 1,
+              "icon": "mdi:temperature-fahrenheit"
             },
             {
               "hours_to_show": 24,
@@ -1552,20 +1564,28 @@
             },
             {
               "graph": "line",
-              "hours_to_show": 24,
-              "entity": "sensor.g_door_g_door_temperature",
-              "theme": "Dark Yellow",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:garage"
-            },
-            {
-              "graph": "line",
               "entity": "sensor.basement_dust_collector_dust_collector_temperature",
               "type": "sensor",
               "detail": 2,
               "icon": "mdi:stairs-down",
               "name": "Back Basement"
+            },
+            {
+              "type": "sensor",
+              "entity": "sensor.brthermostat",
+              "graph": "line",
+              "detail": 2,
+              "name": "Bedroom AC Unit"
+            },
+            {
+              "graph": "line",
+              "type": "sensor",
+              "entity": "sensor.gw2000b_v2_2_4_feels_like_temperature",
+              "detail": 2,
+              "name": "outside Feels Like",
+              "icon": "mdi:home-thermometer",
+              "hours_to_show": 1,
+              "theme": "Dark Yellow"
             },
             {
               "graph": "line",
@@ -1575,11 +1595,13 @@
               "theme": "Dark Yellow"
             },
             {
-              "type": "sensor",
-              "entity": "sensor.brthermostat",
               "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.g_door_g_door_temperature",
+              "theme": "Dark Yellow",
+              "type": "sensor",
               "detail": 2,
-              "name": "Bedroom AC Unit"
+              "icon": "mdi:garage"
             },
             {
               "type": "entities",
@@ -1618,16 +1640,6 @@
               "detail": 2,
               "icon": "mdi:home-thermometer-outline",
               "name": "Outside pole",
-              "theme": "Dark Yellow"
-            },
-            {
-              "graph": "line",
-              "type": "sensor",
-              "entity": "sensor.gw2000b_v2_2_4_feels_like_temperature",
-              "detail": 2,
-              "name": "outside Feels Like",
-              "icon": "mdi:home-thermometer",
-              "hours_to_show": 1,
               "theme": "Dark Yellow"
             }
           ],

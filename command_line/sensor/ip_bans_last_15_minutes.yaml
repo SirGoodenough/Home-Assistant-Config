@@ -1,0 +1,6 @@
+name: IP bans last 15 minutes
+unique_id: ip_bans_last_15_minutes
+scan_interval: 420
+command_timeout: 10
+command: >-
+  python3 -c "import datetime,yaml; d=yaml.safe_load(open('/config/ip_bans.yaml')) or {}; n=datetime.datetime.now(datetime.timezone.utc); print(sum(1 for e in d.values() if isinstance(e,dict) and e.get('banned_at') and 0 <= (n-datetime.datetime.fromisoformat(str(e['banned_at']).replace('Z','+00:00')).astimezone(datetime.timezone.utc)).total_seconds() <= 900))"
