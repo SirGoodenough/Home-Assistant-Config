@@ -1,0 +1,17 @@
+- triggers:
+    - trigger: state
+      entity_id:
+        - sensor.chaloupkaabode_weather_pellet_limit_high
+        - sensor.chaloupkaabode_weather_pellet_limit_low
+    - trigger: homeassistant
+      event: start
+  sensor:
+    - name: "Pellet Limit Low"
+      unique_id: 01a2a96f-9293-7686-bfe6-bb9b8540b831
+      availability: >-
+        {{ is_number(states('sensor.chaloupkaabode_weather_pellet_limit_high'))
+           and is_number(states('sensor.chaloupkaabode_weather_pellet_limit_low')) }}
+      state: >-
+        {% set high = states('sensor.chaloupkaabode_weather_pellet_limit_high') | float(600) %}
+        {% set low = states('sensor.chaloupkaabode_weather_pellet_limit_low') | float(100) %}
+        {{ high - low }}

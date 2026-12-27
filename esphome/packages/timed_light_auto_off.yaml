@@ -1,9 +1,12 @@
 
-# This is required to call this package and start the auto-off:
+# Set auto_off_enabled: "true" in the calling configuration to enable this (defaults to off).
+# For PIR retriggers, call this script on every detection as well as on the light's initial turn-on.
 #       - script.execute: light_auto_off
 # ${num_hlpr_minutes} is the Home Assistant input_number entity that holds the delay in minutes.  This is used to allow changing the delay without having to recompile and upload the ESPHome firmware.
 # ${this_light is the internal id of the light to control here.
 
+substitutions:
+  auto_off_enabled: "false"
 
 esphome:
   on_boot:
@@ -21,14 +24,18 @@ globals:
 script:
   - id: light_auto_off
     mode: restart
-    then: 
-      - delay: !lambda |-
-          const float minutes = id(delay_minutes_saved);
-          if (isnan(minutes) || minutes <= 0.0f) {
-            return 8UL * 60UL * 1000UL;
-          }
-          return static_cast<uint32_t>(minutes * 60.0f * 1000.0f);
-      - light.turn_off: ${this_light}
+    then:
+      - if:
+          condition:
+            lambda: return ${auto_off_enabled};
+          then:
+            - delay: !lambda |-
+                const float minutes = id(delay_minutes_saved);
+                if (isnan(minutes) || minutes <= 0.0f) {
+                  return 8UL * 60UL * 1000UL;
+                }
+                return static_cast<uint32_t>(minutes * 60.0f * 1000.0f);
+            - light.turn_off: ${this_light}
 
 sensor:
   - platform: homeassistant

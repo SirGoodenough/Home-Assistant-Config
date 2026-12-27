@@ -13,24 +13,32 @@
 - id: 3b0e3b88-678d-4bfc-95bb-42ca806987a1
   alias: Pellet Stove Limiter
   description: >
-    Stop feeding pellets when the stove is above 600
+    Stop feeding pellets when the stove is above high limit
       control 	Pellet feed is held off. GPIO 24 goes to 1.
       release 	Pellet feed returns to the stove. GPIO 24 goes to 0.
       release_force 	Same pin action as release, and the program publishes
         release so Home Assistant shows off.
   triggers:
-    - trigger: numeric_state
-      entity_id:
-        - sensor.furnace_pellet_firebox_temperature
-      above: 600
-      id: Hot
-    - trigger: numeric_state
-      entity_id:
-        - sensor.furnace_pellet_firebox_temperature
+    - alias: Pellet Limit Control value
+      trigger: template
+      value_template: >-
+        {{ is_number(states('sensor.furnace_pellet_firebox_temperature'))
+          and is_number(states('sensor.chaloupkaabode_weather_pellet_limit_high'))
+          and (states('sensor.furnace_pellet_firebox_temperature') | float(0))
+            > (states('sensor.chaloupkaabode_weather_pellet_limit_high') | float(600)) }}
+      id: Pellet Limit Control value
+    - alias: Pellet Limit Release value
+      trigger: template
+      value_template: >-
+        {{ is_number(states('sensor.furnace_pellet_firebox_temperature'))
+          and is_number(states('sensor.chaloupkaabode_weather_pellet_limit_high'))
+          and is_number(states('sensor.chaloupkaabode_weather_pellet_limit_low'))
+          and (states('sensor.furnace_pellet_firebox_temperature') | float(0))
+            < ((states('sensor.chaloupkaabode_weather_pellet_limit_high') | float(600))
+              - (states('sensor.chaloupkaabode_weather_pellet_limit_low') | float(100))) }}
       for:
         minutes: 5
-      below: 500
-      id: Cold
+      id: Pellet Limit Release value
     - trigger: homeassistant
       event: start
       id: HA Start
@@ -60,7 +68,7 @@
         - conditions:
             - condition: trigger
               id:
-                - Hot
+                - Pellet Limit Control value
           sequence:
             - alias: It is Hot so stop feeding fuel
               action: script.pellet_feed_enable
@@ -69,9 +77,9 @@
         - conditions:
             - condition: trigger
               id:
-                - Cold
+                - Pellet Limit Release value
           sequence:
-            - alias: It is cold so back to normal
+            - alias: It is cold so back to normal and tell Home Assistant
               action: script.pellet_feed_enable
               data:
                 control: release_force

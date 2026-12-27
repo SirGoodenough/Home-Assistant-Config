@@ -8,6 +8,7 @@ substitutions:
   follow_this: light.b_stair_down_light_dn_bmt_stairway_b_stair_down_light_light
   this_light: light_1
   num_hlpr_minutes: input_number.stair_delay_minutes
+  auto_off_enabled: "true"
 
 packages:
   device_base: !include packages/sg_8266_base.yaml

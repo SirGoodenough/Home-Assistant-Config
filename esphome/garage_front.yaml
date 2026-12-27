@@ -7,6 +7,7 @@ substitutions:
   follow_this: light.g_back_g_back_light
   this_light: light_1
   num_hlpr_minutes: input_number.garage_delay_minutes
+  auto_off_enabled: "true"
   model: Sonoff Mini
 
 packages:

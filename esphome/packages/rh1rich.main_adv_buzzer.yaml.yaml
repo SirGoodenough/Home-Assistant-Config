@@ -141,6 +141,7 @@ light:
     id: light_comp
     output: light_relay
     device_id: light_device
+    restore_mode: RESTORE_DEFAULT_ON
 
 fan:
   - platform: speed
