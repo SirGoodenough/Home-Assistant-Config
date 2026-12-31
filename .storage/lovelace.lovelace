@@ -1605,40 +1605,97 @@
               "theme": "Dark Yellow"
             },
             {
-              "graph": "line",
-              "hours_to_show": 24,
-              "entity": "sensor.g_door_g_door_temperature",
-              "theme": "Dark Yellow",
-              "type": "sensor",
-              "detail": 2,
-              "icon": "mdi:garage"
-            },
-            {
               "type": "entities",
               "entities": [
                 {
-                  "entity": "sensor.furnace_oil_firebox_temperature"
+                  "entity": "sensor.thermopi_furnace_fan_speed",
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
-                  "entity": "sensor.furnace_oil_top_humidity"
+                  "entity": "sensor.furnace_oil_firebox_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
-                  "entity": "sensor.furnace_oil_top_temperature"
+                  "entity": "sensor.furnace_oil_top_humidity",
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
-                  "entity": "sensor.furnace_pellet_firebox_temperature"
+                  "entity": "sensor.furnace_oil_top_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
-                  "entity": "sensor.furnace_pellet_top_temperature"
+                  "entity": "sensor.furnace_pellet_firebox_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
-                  "entity": "sensor.furnace_register_temperature"
+                  "entity": "sensor.furnace_pellet_top_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
-                  "entity": "sensor.furnace_return_humidity"
+                  "entity": "sensor.furnace_register_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
-                  "entity": "sensor.furnace_return_temperature"
+                  "entity": "sensor.furnace_return_humidity",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "sensor.furnace_return_temperature",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_oil",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_oil_heat_disable",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_feed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_wood",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_wood_fan",
+                  "name": {
+                    "type": "entity"
+                  }
                 }
               ],
               "title": "ThermoPI Furnace"
@@ -1651,6 +1708,15 @@
               "icon": "mdi:home-thermometer-outline",
               "name": "Outside pole",
               "theme": "Dark Yellow"
+            },
+            {
+              "graph": "line",
+              "hours_to_show": 24,
+              "entity": "sensor.g_door_g_door_temperature",
+              "theme": "Dark Yellow",
+              "type": "sensor",
+              "detail": 2,
+              "icon": "mdi:garage"
             }
           ],
           "icon": "mdi:thermometer-lines",
@@ -3931,36 +3997,94 @@
               "type": "entities",
               "entities": [
                 {
+                  "entity": "sensor.thermopi_furnace_fan_speed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
                   "entity": "sensor.furnace_oil_firebox_temperature",
-                  "name": "Furnace Oil Firebox Temperature"
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
                   "entity": "sensor.furnace_oil_top_humidity",
-                  "name": "Furnace Oil Top Humidity"
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
                   "entity": "sensor.furnace_oil_top_temperature",
-                  "name": "Furnace Oil Top Temperature"
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
                   "entity": "sensor.furnace_pellet_firebox_temperature",
-                  "name": "Furnace Pellet Firebox Temperature"
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
                   "entity": "sensor.furnace_pellet_top_temperature",
-                  "name": "Furnace Pellet Top Temperature"
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
                   "entity": "sensor.furnace_register_temperature",
-                  "name": "Furnace Register Temperature"
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
                   "entity": "sensor.furnace_return_humidity",
-                  "name": "Furnace Return Humidity"
+                  "name": {
+                    "type": "entity"
+                  }
                 },
                 {
                   "entity": "sensor.furnace_return_temperature",
-                  "name": "Furnace Return Temperature"
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_oil",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_oil_heat_disable",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_stove_disable_2",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_pellet_feed",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_wood",
+                  "name": {
+                    "type": "entity"
+                  }
+                },
+                {
+                  "entity": "binary_sensor.thermopi_furnace_wood_fan",
+                  "name": {
+                    "type": "entity"
+                  }
                 }
               ],
               "title": "ThermoPI Furnace"

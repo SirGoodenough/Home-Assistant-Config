@@ -3,7 +3,7 @@ cube_color_control_bp:
   use_blueprint:
     path: SirGoodenough/color_control_4_magic_cube.yaml
     input: {}
-  mode: single
+  mode: queued
 volume4cube:
   alias: Volume4Cube
   use_blueprint:
@@ -14,7 +14,7 @@ cube_long_short_control_bp:
   use_blueprint:
     path: SirGoodenough/long_short_toggle_4_magic_cube.yaml
     input: {}
-  mode: single
+  mode: queued
   icon: mdi:toggle-switch-variant
 
 cube_dimmer_control_bp:
@@ -23,5 +23,5 @@ cube_dimmer_control_bp:
     path: SirGoodenough/dimmer_control_4_magic_cube.yaml
     input:
       transition_i: 1
-  mode: single
+  mode: queued
   icon: mdi:lightbulb-on-30

@@ -11,7 +11,7 @@
   actions:
     - action: light.turn_on
       data:
-        kelvin: 1700
+        color_temp_kelvin: 1700
         brightness: 96.9
         entity_id: "{{ trigger.entity_id }}"
 

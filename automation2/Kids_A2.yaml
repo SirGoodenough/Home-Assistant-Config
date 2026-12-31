@@ -5,61 +5,60 @@
   alias: Kids flip the lights 3
   description: Fun with light colors for the kiddos
   triggers:
-  - alias: single button push
-    domain: mqtt
-    device_id: 958de5a2c34439317065b05c3ac8421e
-    type: action
-    subtype: single
-    trigger: device
-    id: single
-  - alias: double button push
-    domain: mqtt
-    device_id: 958de5a2c34439317065b05c3ac8421e
-    type: action
-    subtype: double
-    trigger: device
-    id: double
-  - alias: hold button push
-    domain: mqtt
-    device_id: 958de5a2c34439317065b05c3ac8421e
-    type: action
-    subtype: hold
-    trigger: device
-    id: hold
+    - alias: single button push
+      domain: mqtt
+      device_id: 958de5a2c34439317065b05c3ac8421e
+      type: action
+      subtype: single
+      trigger: device
+      id: single
+    - alias: double button push
+      domain: mqtt
+      device_id: 958de5a2c34439317065b05c3ac8421e
+      type: action
+      subtype: double
+      trigger: device
+      id: double
+    - alias: hold button push
+      domain: mqtt
+      device_id: 958de5a2c34439317065b05c3ac8421e
+      type: action
+      subtype: hold
+      trigger: device
+      id: hold
   conditions:
   actions:
-  - choose:
-    - conditions:
-      - condition: trigger
-        id:
-        - single
-      sequence:
-      - action: script.random_color
-        data:
-          light: light.kitch
-    - conditions:
-      - condition: trigger
-        id:
-        - double
-      sequence:
-      - action: light.turn_off
-        target:
-          entity_id: light.kitch
-        data: {}
-    - conditions:
-      - condition: trigger
-        id:
-        - hold
-      sequence:
-      - action: light.turn_on
-        target:
-          entity_id: light.kitch
-        data:
-          kelvin: 1700
-          brightness: 96.9
+    - choose:
+        - conditions:
+            - condition: trigger
+              id:
+                - single
+          sequence:
+            - action: script.random_color
+              data:
+                light: light.kitch
+        - conditions:
+            - condition: trigger
+              id:
+                - double
+          sequence:
+            - action: light.turn_off
+              target:
+                entity_id: light.kitch
+              data: {}
+        - conditions:
+            - condition: trigger
+              id:
+                - hold
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.kitch
+              data:
+                color_temp_kelvin: 1700
+                brightness: 96.9
   mode: queued
   initial_state: true
-
 # ####################################################
 # # Silence Mady's Speakers                          #
 # ####################################################
