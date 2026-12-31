@@ -46,6 +46,7 @@
       - updater # Don't save updater
       - weather
     entities:
+      - binary_sensor.rassilon_pending_notices_present # Attributes are too large for recorder
       - automation.rfbridge_1_demultiplexer # Very noisy if automations are on
       - sensor.date # Don't record date and time
       - sensor.time # Don't care time
