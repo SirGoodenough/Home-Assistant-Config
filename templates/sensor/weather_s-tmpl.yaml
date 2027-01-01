@@ -42,7 +42,6 @@
 
     - name: "sunburn_risk_uv-r"
       unique_id: 975cd394-17f3-4b88-b311-74d5f87be892
-      unit_of_measurement: "UV-Risk"
       state: >-
         {% set uv_index = states('sensor.gw2000b_v2_2_4_uv_index') | float(0) %}
         {% if uv_index < 3 %}

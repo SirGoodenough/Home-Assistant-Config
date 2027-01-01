@@ -56,10 +56,17 @@
 
   - name: "Humidity group"
     unique_id: f1f87e72-a9db-4848-bf40-dafd63ece4b3
-    state: "{{ states('sensor.house_humidity_group') | default(41.8) | float(41.9) }}"
+    state: >-
+      {% set humidity = states('sensor.house_humidity_group') %}
+      {% if is_number(humidity) %}
+        {{ humidity | float }}
+      {% elif is_number(this.state) %}
+        {{ this.state | float }}
+      {% else %}
+        unknown
+      {% endif %}
     availability: >-
-      {% from 'availability_template.jinja' import avail %}
-      {{- avail(['sensor.house_humidity_group']) | bool -}}
+      {{ is_number(states('sensor.house_humidity_group')) or is_number(this.state) }}
     device_class: humidity
     unit_of_measurement: "%"
     attributes:

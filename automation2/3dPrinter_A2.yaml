@@ -24,7 +24,6 @@
     trigger: state
     entity_id:
       - switch.3d_tarantula_tarantula_outlet_3d_tarantula_relay
-      - switch.sonoff_s40lite_switch_2
       - switch.bambino_switch
       - switch.office_cobra
     from: "on"

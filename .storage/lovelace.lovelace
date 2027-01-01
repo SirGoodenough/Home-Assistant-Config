@@ -1056,6 +1056,7 @@
               "type": "entities"
             },
             {
+              "color": "state",
               "type": "entities",
               "entities": [
                 {
@@ -1063,9 +1064,6 @@
                 },
                 {
                   "entity": "switch.moca_reset"
-                },
-                {
-                  "entity": "switch.moca_g"
                 },
                 {
                   "entity": "device_tracker.moca_g"
@@ -1076,8 +1074,7 @@
               ],
               "title": "Moca",
               "theme": "Metro Red",
-              "show_header_toggle": false,
-              "state_color": true
+              "show_header_toggle": false
             }
           ],
           "icon": "mdi:home-automation",
@@ -4547,6 +4544,15 @@
               "type": "grid",
               "cards": [
                 {
+                  "type": "tile",
+                  "entity": "switch.office_cobra",
+                  "features": [
+                    {
+                      "type": "toggle"
+                    }
+                  ]
+                },
+                {
                   "type": "horizontal-stack",
                   "cards": [
                     {
@@ -4630,18 +4636,6 @@
                       "image_entity": "image.cobra_current_file_thumbnail"
                     }
                   ]
-                },
-                {
-                  "type": "picture",
-                  "image_entity": "image.cobra_current_file_thumbnail"
-                },
-                {
-                  "type": "picture",
-                  "image_entity": "image.cobra_current_file_thumbnail"
-                },
-                {
-                  "type": "picture",
-                  "image_entity": "image.cobra_current_file_thumbnail"
                 }
               ]
             },
@@ -4995,6 +4989,15 @@
             {
               "type": "grid",
               "cards": [
+                {
+                  "type": "tile",
+                  "entity": "switch.puppy",
+                  "features": [
+                    {
+                      "type": "toggle"
+                    }
+                  ]
+                },
                 {
                   "type": "horizontal-stack",
                   "cards": [
